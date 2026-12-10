@@ -135,12 +135,13 @@ class _HistoryEntryState extends ConsumerState<_HistoryEntry> {
     final storedTitle = scan['title']?.toString() ?? '';
     final title = PlantInferenceService.englishDiseaseName(
       storedTitle.isNotEmpty
-        ? storedTitle
-        : localDisease.isNotEmpty
-        ? localDisease
-        : 'Plant scan',
+          ? storedTitle
+          : localDisease.isNotEmpty
+          ? localDisease
+          : 'Plant scan',
     );
     final score = scan['maizeScore'];
+    final stageBScore = scan['stageBScore'];
     final imagePath =
         scan['imagePath']?.toString() ?? scan['imageUrl']?.toString();
 
@@ -185,7 +186,14 @@ class _HistoryEntryState extends ConsumerState<_HistoryEntry> {
                 if (score is num) ...[
                   const SizedBox(height: 4),
                   Text(
-                    'Model 1 score: ${score.toStringAsFixed(3)}',
+                    'Stage A score: ${score.toStringAsFixed(3)}',
+                    style: Theme.of(context).textTheme.bodyMedium,
+                  ),
+                ],
+                if (stageBScore is num) ...[
+                  const SizedBox(height: 4),
+                  Text(
+                    'Stage B score: ${stageBScore.toStringAsFixed(3)}',
                     style: Theme.of(context).textTheme.bodyMedium,
                   ),
                 ],

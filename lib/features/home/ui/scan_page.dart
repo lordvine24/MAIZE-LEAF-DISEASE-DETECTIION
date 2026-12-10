@@ -134,10 +134,7 @@ class _ScanPageState extends ConsumerState<ScanPage>
 
   Future<void> _restoreInitialImage(XFile image) async {
     try {
-      final croppedImage = await _cropSelectedImage(image);
-      if (croppedImage != null) {
-        await _adoptImage(croppedImage, ImageSource.camera);
-      }
+      await _adoptImage(image, ImageSource.camera);
     } catch (error) {
       if (!mounted) return;
       setState(() => _pageError = 'Could not recover camera photo: $error');
@@ -158,30 +155,31 @@ class _ScanPageState extends ConsumerState<ScanPage>
         imageQuality: 95,
       );
       if (image == null) return;
-      final croppedImage = await _cropSelectedImage(image);
-      if (croppedImage != null) await _adoptImage(croppedImage, source);
+      await _adoptImage(image, source);
     } catch (error) {
       if (!mounted) return;
       setState(() => _pageError = 'Could not open that image: $error');
     }
   }
 
-  Future<XFile?> _cropSelectedImage(XFile image) async {
-    final bytes = await image.readAsBytes();
-    if (!mounted) return null;
+  Future<void> _adjustCropAndRetry() async {
+    final imageBytes = _imageBytes;
+    if (imageBytes == null || _isAnalyzing || _isSaving) return;
     final croppedBytes = await Navigator.of(context).push<Uint8List>(
       MaterialPageRoute<Uint8List>(
-        builder: (_) => LeafCropPage(imageBytes: bytes),
+        builder: (_) => LeafCropPage(imageBytes: imageBytes),
       ),
     );
-    if (croppedBytes == null) return null;
+    if (croppedBytes == null || !mounted) return;
 
-    final baseName = image.name.replaceFirst(RegExp(r'\.[^.]+$'), '');
-    return XFile.fromData(
+    final imageName = _selectedImage?.name ?? 'maize_leaf.jpg';
+    final baseName = imageName.replaceFirst(RegExp(r'\.[^.]+$'), '');
+    final croppedImage = XFile.fromData(
       croppedBytes,
       name: '${baseName}_leaf.jpg',
       mimeType: 'image/jpeg',
     );
+    await _adoptImage(croppedImage, _imageSource ?? ImageSource.gallery);
   }
 
   Future<void> _adoptImage(XFile image, ImageSource source) async {
@@ -217,7 +215,7 @@ class _ScanPageState extends ConsumerState<ScanPage>
       _isAnalyzing = true;
       _result = null;
       _pageError = null;
-      _progressMessage = 'Checking whether this is maize...';
+      _progressMessage = 'Finding and checking the maize leaf...';
     });
 
     final PlantInferenceResult result;
@@ -254,7 +252,29 @@ class _ScanPageState extends ConsumerState<ScanPage>
       } else {
         final profileRepository = ref.read(profileRepositoryProvider);
         final scanId = profileRepository.createScanId(user.uid);
-        final localImagePath = _localImagePath;
+        var localImagePath = _localImagePath;
+        var imageName = image.name;
+        final processedBytes = result.processedImageBytes;
+        if (processedBytes != null) {
+          final baseName = image.name.replaceFirst(RegExp(r'\.[^.]+$'), '');
+          imageName = '${baseName}_isolated_leaf.jpg';
+          localImagePath = await saveImageLocally(
+            folder: 'scan_captures',
+            filename: '${DateTime.now().microsecondsSinceEpoch}_$imageName',
+            bytes: processedBytes,
+          );
+          if (mounted) {
+            setState(() {
+              _imageBytes = processedBytes;
+              _localImagePath = localImagePath;
+              _selectedImage = XFile.fromData(
+                processedBytes,
+                name: imageName,
+                mimeType: 'image/jpeg',
+              );
+            });
+          }
+        }
         if (localImagePath == null) {
           throw StateError('The selected image is not saved on this device.');
         }
@@ -272,10 +292,12 @@ class _ScanPageState extends ConsumerState<ScanPage>
             'confidence': result.confidence,
             'maizeScore': result.maizeScore,
             'maizeThreshold': result.maizeThreshold,
+            'stageBScore': result.stageBScore,
+            'stageBThreshold': result.stageBThreshold,
             'guidance': result.guidance,
             if (result.advice != null) 'advice': result.advice!.toMap(),
             'imagePath': localImagePath,
-            'imageName': image.name,
+            'imageName': imageName,
             'source': _imageSource == ImageSource.camera ? 'camera' : 'gallery',
           },
         );
@@ -347,7 +369,7 @@ class _ScanPageState extends ConsumerState<ScanPage>
               ).animate().fadeIn(duration: 400.ms).slideY(begin: -0.1),
               const SizedBox(height: 4),
               Text(
-                'After taking a photo, crop the frame around one maize leaf before scanning.',
+                'Choose a clear, close-up photo showing one leaf.',
                 style: Theme.of(context).textTheme.bodyMedium,
               ).animate().fadeIn(delay: 100.ms),
               const SizedBox(height: 20),
@@ -412,6 +434,17 @@ class _ScanPageState extends ConsumerState<ScanPage>
                   speechError: _speechError,
                   onSpeechTap: _readResultAloud,
                 ).animate().fadeIn(delay: 100.ms).slideY(begin: 0.1),
+                if (result.stage == 1) ...[
+                  const SizedBox(height: 12),
+                  SizedBox(
+                    width: double.infinity,
+                    child: OutlinedButton.icon(
+                      onPressed: _adjustCropAndRetry,
+                      icon: const Icon(Icons.crop),
+                      label: const Text('Adjust crop and retry'),
+                    ),
+                  ),
+                ],
               ],
             ],
           ),
@@ -713,9 +746,11 @@ class _ScanResultPanel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final stageLabel = result.stage == 1
-        ? 'STAGE 1  ·  MAIZE GATEKEEPER'
-        : 'STAGE 2  ·  DISEASE CLASSIFIER';
+    final stageLabel = switch (result.stage) {
+      1 => 'STAGE 1  ·  HSV GREEN FILTER',
+      2 => 'STAGE 2  ·  HYBRID SVM GATEKEEPER',
+      _ => 'STAGE 3  ·  DISEASE CLASSIFIER',
+    };
 
     return Container(
       width: double.infinity,
@@ -826,12 +861,22 @@ class _ScanResultPanel extends StatelessWidget {
                 ),
                 const SizedBox(height: 6),
                 Text(
-                  'Score: ${result.maizeScore.toStringAsFixed(3)}  ·  Cutoff: ${result.maizeThreshold.toStringAsFixed(1)}',
+                  'Green: ${(result.greenRatio * 100).toStringAsFixed(2)}%  ·  Cutoff: ${(result.greenThreshold * 100).toStringAsFixed(0)}%',
                   style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                     fontSize: 12,
                     color: AppTheme.textMuted,
                   ),
                 ),
+                if (result.stage >= 2) ...[
+                  const SizedBox(height: 4),
+                  Text(
+                    'Stage A: ${result.maizeScore.toStringAsFixed(4)}  ·  Cutoff: ${result.maizeThreshold.toStringAsFixed(4)}\nStage B: ${result.stageBScore.toStringAsFixed(4)}  ·  Cutoff: ${result.stageBThreshold.toStringAsFixed(4)}',
+                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                      fontSize: 12,
+                      color: AppTheme.textMuted,
+                    ),
+                  ),
+                ],
 
                 // Confidence bar
                 if (result.localDisease.isNotEmpty) ...[

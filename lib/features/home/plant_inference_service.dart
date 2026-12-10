@@ -1,10 +1,13 @@
-import 'dart:convert';
 import 'dart:math' as math;
+import 'dart:typed_data';
 
-import 'package:flutter/foundation.dart' show debugPrint, kDebugMode;
+import 'package:flutter/foundation.dart' show compute, debugPrint, kDebugMode;
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:image/image.dart' as img;
+import 'package:onnxruntime/onnxruntime.dart'
+    if (dart.library.html) 'onnxruntime_stub.dart'
+    as ort;
 import 'package:tflite_flutter/tflite_flutter.dart'
     if (dart.library.html) 'tflite_flutter_stub.dart'
     as tflite;
@@ -28,8 +31,13 @@ class PlantInferenceResult {
   final String localDisease;
   final String symptoms;
   final double confidence;
+  final double greenRatio;
+  final double greenThreshold;
   final double maizeScore;
   final double maizeThreshold;
+  final double stageBScore;
+  final double stageBThreshold;
+  final Uint8List? processedImageBytes;
   final String guidance;
   final PlantAdvice? advice;
 
@@ -42,8 +50,13 @@ class PlantInferenceResult {
     required this.localDisease,
     required this.symptoms,
     required this.confidence,
+    required this.greenRatio,
+    required this.greenThreshold,
     required this.maizeScore,
     required this.maizeThreshold,
+    required this.stageBScore,
+    required this.stageBThreshold,
+    this.processedImageBytes,
     required this.guidance,
     this.advice,
   });
@@ -71,9 +84,16 @@ class PlantAdvice {
 }
 
 class PlantInferenceService {
-  static const _gatekeeperAsset = 'assets/models/model1_gatekeeper.tflite';
+  static const _maizeDetectorAsset = 'assets/models/hybrid_maize_detector.onnx';
   static const _classifierAsset = 'assets/models/model2_classifier.tflite';
-  static const _svmAsset = 'assets/models/ocsvm_params.json';
+  static const _greenThreshold = maizeLeafGreenThreshold;
+  static const _minimumSourceGreenThreshold = maizeSourceGreenThreshold;
+  static const _stageAThreshold = -0.3615;
+  static const _stageBThreshold = 0.4545;
+  static const _maizeDetectorInput = 'backbone_input_image';
+  static const _stageAScoreOutput = 'stageA_scores';
+  static const _stageBScoreOutput = 'score_B';
+  static const _ttaAngles = [0, 90, 180, 270];
   static const _classNames = [
     'Bercak Daun',
     'Daun Sehat',
@@ -95,97 +115,162 @@ class PlantInferenceService {
     _ => name,
   };
 
-  late final tflite.Interpreter _gatekeeper;
+  late final ort.OrtSession _maizeDetector;
   late final tflite.Interpreter _classifier;
-  late final tflite.IsolateInterpreter _gatekeeperWorker;
   late final tflite.IsolateInterpreter _classifierWorker;
-  late final List<List<double>> _supportVectors;
-  late final List<double> _dualCoefficients;
-  late final double _svmGamma;
-  late final double _svmIntercept;
-  late final double _svmThreshold;
   Future<void>? _loadFuture;
 
   Future<void> _ensureLoaded() => _loadFuture ??= _load();
 
   Future<void> _load() async {
     final timer = Stopwatch()..start();
-    final json =
-        jsonDecode(await rootBundle.loadString(_svmAsset))
-            as Map<String, dynamic>;
-    _supportVectors = (json['support_vectors'] as List)
-        .map(
-          (row) =>
-              (row as List).map((value) => (value as num).toDouble()).toList(),
-        )
-        .toList();
-    _dualCoefficients = ((json['dual_coef'] as List).first as List)
-        .map((value) => (value as num).toDouble())
-        .toList();
-    _svmGamma = (json['gamma'] as num).toDouble();
-    _svmIntercept = ((json['intercept'] as List).first as num).toDouble();
-    _svmThreshold = (json['threshold'] as num).toDouble();
-
-    _gatekeeper = await tflite.Interpreter.fromAsset(_gatekeeperAsset);
-    _gatekeeperWorker = await tflite.IsolateInterpreter.create(
-      address: _gatekeeper.address,
+    final modelData = await rootBundle.load(_maizeDetectorAsset);
+    final modelBytes = modelData.buffer.asUint8List(
+      modelData.offsetInBytes,
+      modelData.lengthInBytes,
     );
+    final sessionOptions = ort.OrtSessionOptions();
+    try {
+      _maizeDetector = ort.OrtSession.fromBuffer(modelBytes, sessionOptions);
+    } finally {
+      sessionOptions.release();
+    }
+    if (!_maizeDetector.inputNames.contains(_maizeDetectorInput) ||
+        !_maizeDetector.outputNames.contains(_stageAScoreOutput) ||
+        !_maizeDetector.outputNames.contains(_stageBScoreOutput)) {
+      _maizeDetector.release();
+      throw StateError(
+        'The maize ONNX model does not expose the expected input and score outputs.',
+      );
+    }
     _classifier = await tflite.Interpreter.fromAsset(_classifierAsset);
     _classifierWorker = await tflite.IsolateInterpreter.create(
       address: _classifier.address,
     );
     timer.stop();
-    _logTiming('Load gatekeeper and classifier models', timer);
+    _logTiming('Load ONNX maize detector and disease classifier', timer);
   }
 
   Future<PlantInferenceResult> classify(Uint8List imageBytes) async {
     final totalTimer = Stopwatch()..start();
-    await _ensureLoaded();
-    _logTiming('Wait for gatekeeper and classifier models', totalTimer);
     final decodeTimer = Stopwatch()..start();
-    final decoded = img.decodeImage(imageBytes);
-    if (decoded == null) {
-      throw const FormatException('The selected image could not be opened.');
+    final preparation = await compute(isolateMaizeLeaf, imageBytes);
+    final sourceGreenRatio = preparation['sourceGreenRatio']! as double;
+
+    if (preparation['accepted'] != true) {
+      totalTimer.stop();
+      final rejection = preparation['rejection'];
+      final insufficientSourceGreen = rejection == 'insufficientGreen';
+      final insufficientCandidateGreen =
+          rejection == 'insufficientCandidateGreen';
+      final insufficientGreen =
+          insufficientSourceGreen || insufficientCandidateGreen;
+      _logTiming(
+        insufficientGreen
+            ? 'Total inference (insufficient green vegetation)'
+            : 'Total inference (unclear leaf)',
+        totalTimer,
+      );
+      return PlantInferenceResult(
+        isMaize: false,
+        isUncertain: false,
+        stage: 1,
+        status: insufficientSourceGreen
+            ? 'REJECTED: Not enough green vegetation was detected.'
+            : insufficientCandidateGreen
+            ? 'REJECTED: The isolated crop contains too little green vegetation.'
+            : 'REJECTED: A clear, single leaf could not be isolated.',
+        title: insufficientSourceGreen
+            ? 'No maize leaf detected'
+            : insufficientCandidateGreen
+            ? 'Leaf not clear enough'
+            : 'Leaf not clear enough',
+        localDisease: '',
+        symptoms: '',
+        confidence: 0,
+        greenRatio: insufficientCandidateGreen
+            ? preparation['candidateGreenRatio']! as double
+            : sourceGreenRatio,
+        greenThreshold: insufficientCandidateGreen
+            ? _greenThreshold
+            : _minimumSourceGreenThreshold,
+        maizeScore: 0,
+        maizeThreshold: _stageAThreshold,
+        stageBScore: 0,
+        stageBThreshold: _stageBThreshold,
+        guidance: insufficientGreen
+            ? 'Choose a clear, well-lit photo with a visible maize leaf.'
+            : 'Retake the photo with one maize leaf in focus, separated from soil and other plants.',
+      );
     }
 
+    final preparedBytes = preparation['imageBytes']! as Uint8List;
+    final greenRatio = preparation['candidateGreenRatio']! as double;
+    final decoded = img.decodeImage(preparedBytes);
+    if (decoded == null) {
+      throw const FormatException(
+        'The isolated leaf image could not be opened.',
+      );
+    }
     final resized = img.copyResize(
-      centerCropToSquare(decoded),
+      decoded,
       width: 224,
       height: 224,
       interpolation: img.Interpolation.linear,
     );
     decodeTimer.stop();
-    _logTiming('Decode, center-crop, and resize input image', decodeTimer);
+    _logTiming('Isolate leaf and resize model input', decodeTimer);
+
+    await _ensureLoaded();
+    _logTiming('Wait for ONNX detector and classifier models', totalTimer);
 
     final preprocessTimer = Stopwatch()..start();
-    final input = _preprocess(resized);
+    final input = preprocessMaizeDetectorInput(resized);
     preprocessTimer.stop();
-    _logTiming('Prepare gatekeeper input', preprocessTimer);
+    _logTiming('Prepare ONNX detector input', preprocessTimer);
 
-    final featuresOutput = <List<double>>[List<double>.filled(576, 0)];
     final gatekeeperTimer = Stopwatch()..start();
-    await _gatekeeperWorker.run(input, featuresOutput);
+    var stageAScoreTotal = 0.0;
+    var stageBScoreTotal = 0.0;
+    for (final angle in _ttaAngles) {
+      final rotated = angle == 0
+          ? resized
+          : img.copyRotate(resized, angle: angle);
+      final detectorInput = angle == 0
+          ? input
+          : preprocessMaizeDetectorInput(rotated);
+      final scores = await _runMaizeDetector(detectorInput);
+      stageAScoreTotal += scores.$1;
+      stageBScoreTotal += scores.$2;
+    }
+    final stageAScore = stageAScoreTotal / _ttaAngles.length;
+    final stageBScore = stageBScoreTotal / _ttaAngles.length;
     gatekeeperTimer.stop();
-    _logTiming('Run maize gatekeeper', gatekeeperTimer);
+    _logTiming('Run ONNX maize detector with 4-angle TTA', gatekeeperTimer);
 
-    final svmTimer = Stopwatch()..start();
-    final maizeScore = _decisionScore(featuresOutput.first);
-    svmTimer.stop();
-    _logTiming('Calculate maize score', svmTimer);
-    if (maizeScore < _svmThreshold) {
+    final passedStageA = stageAScore >= _stageAThreshold;
+    final passedStageB = stageBScore >= _stageBThreshold;
+    if (!passedStageA || !passedStageB) {
       totalTimer.stop();
       _logTiming('Total inference (non-maize result)', totalTimer);
       return PlantInferenceResult(
         isMaize: false,
         isUncertain: false,
-        stage: 1,
-        status: 'REJECTED: Image is not recognized as a Maize leaf.',
+        stage: 2,
+        status: !passedStageA
+            ? 'REJECTED: Stage A did not recognize a maize-like leaf structure.'
+            : 'REJECTED: Stage B did not recognize a maize leaf.',
         title: 'Not a maize leaf',
         localDisease: '',
         symptoms: '',
         confidence: 0,
-        maizeScore: maizeScore,
-        maizeThreshold: _svmThreshold,
+        greenRatio: greenRatio,
+        greenThreshold: _greenThreshold,
+        maizeScore: stageAScore,
+        maizeThreshold: _stageAThreshold,
+        stageBScore: stageBScore,
+        stageBThreshold: _stageBThreshold,
+        processedImageBytes: preparedBytes,
         guidance: 'Choose a clear photo of one maize leaf and try again.',
       );
     }
@@ -240,7 +325,7 @@ class PlantInferenceService {
     return PlantInferenceResult(
       isMaize: true,
       isUncertain: isUncertain,
-      stage: 2,
+      stage: 3,
       status: isUncertain
           ? 'UNCERTAIN: Image Not Correctly Classified'
           : 'PASSED: Verified Maize Leaf',
@@ -250,13 +335,65 @@ class PlantInferenceService {
       localDisease: localDisease,
       symptoms: symptomsForDisease(localDisease),
       confidence: confidence * 100,
-      maizeScore: maizeScore,
-      maizeThreshold: _svmThreshold,
+      greenRatio: greenRatio,
+      greenThreshold: _greenThreshold,
+      maizeScore: stageAScore,
+      maizeThreshold: _stageAThreshold,
+      stageBScore: stageBScore,
+      stageBThreshold: _stageBThreshold,
+      processedImageBytes: preparedBytes,
       guidance: isUncertain
           ? 'The image is not classified confidently. Take another close, well-lit photo; do not treat the plant based on this result.'
           : _guidanceFor(predictedIndex),
       advice: advice,
     );
+  }
+
+  Future<(double, double)> _runMaizeDetector(Float32List inputData) async {
+    final input = ort.OrtValueTensor.createTensorWithDataList(inputData, [
+      1,
+      3,
+      224,
+      224,
+    ]);
+    final runOptions = ort.OrtRunOptions();
+    List<ort.OrtValue?>? outputs;
+    try {
+      outputs = await _maizeDetector.runAsync(
+        runOptions,
+        {_maizeDetectorInput: input},
+        [_stageAScoreOutput, _stageBScoreOutput],
+      );
+      if (outputs == null || outputs.length != 2) {
+        throw StateError('The maize ONNX model returned unexpected outputs.');
+      }
+      return (
+        _readFirstScore(outputs[0], _stageAScoreOutput, expectedWidth: 1),
+        _readFirstScore(outputs[1], _stageBScoreOutput, expectedWidth: 2),
+      );
+    } finally {
+      outputs?.forEach((output) => output?.release());
+      input.release();
+      runOptions.release();
+    }
+  }
+
+  double _readFirstScore(
+    ort.OrtValue? output,
+    String outputName, {
+    required int expectedWidth,
+  }) {
+    final value = output?.value;
+    if (value is! List ||
+        value.length != 1 ||
+        value.first is! List ||
+        (value.first as List).length != expectedWidth ||
+        (value.first as List).any((score) => score is! num)) {
+      throw StateError(
+        'The maize ONNX output "$outputName" has an invalid shape.',
+      );
+    }
+    return ((value.first as List).first as num).toDouble();
   }
 
   void _logTiming(String label, Stopwatch timer) {
@@ -282,30 +419,6 @@ class PlantInferenceService {
         }),
       ),
     ];
-  }
-
-  double _decisionScore(List<double> features) {
-    var score = _svmIntercept;
-    for (
-      var vectorIndex = 0;
-      vectorIndex < _supportVectors.length;
-      vectorIndex++
-    ) {
-      var squaredDistance = 0.0;
-      final supportVector = _supportVectors[vectorIndex];
-      for (
-        var featureIndex = 0;
-        featureIndex < features.length;
-        featureIndex++
-      ) {
-        final difference = features[featureIndex] - supportVector[featureIndex];
-        squaredDistance += difference * difference;
-      }
-      score +=
-          _dualCoefficients[vectorIndex] *
-          math.exp(-_svmGamma * squaredDistance);
-    }
-    return score;
   }
 
   List<double> _softmax(List<double> logits) {
@@ -403,9 +516,8 @@ class PlantInferenceService {
   Future<void> dispose() async {
     if (_loadFuture == null) return;
     await _loadFuture;
-    await _gatekeeperWorker.close();
     await _classifierWorker.close();
-    _gatekeeper.close();
+    _maizeDetector.release();
     _classifier.close();
   }
 }
