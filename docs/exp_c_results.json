@@ -1,0 +1,4545 @@
+{
+  "experiment": "Exp C: Unified 5-Class Cosine/SupCon Classifier",
+  "backbone": "efficientnet_b0",
+  "cosine_scale": 16.0,
+  "supcon_weight": 0.25,
+  "best_epoch": 21,
+  "val_acc": 0.9124,
+  "val_macro_f1": 0.9083,
+  "temperature": 1.2836,
+  "val_nll_before": 0.3578,
+  "val_nll_after": 0.3383,
+  "train_count": 553,
+  "val_count": 137,
+  "online_summary": {
+    "total": 82,
+    "tp": 21,
+    "fn": 16,
+    "fp": 18,
+    "tn": 27,
+    "stage1_accuracy": 0.5854,
+    "maize_tpr": 0.5676,
+    "non_maize_fpr": 0.4,
+    "precision": 0.5385,
+    "f1": 0.5526,
+    "confident_fp_max_maize_ge_0.6": 8,
+    "confident_fp_p_maize_ge_0.6": 15,
+    "confident_fp_rate_max_maize_ge_0.6": 0.1778,
+    "confident_fp_rate_p_maize_ge_0.6": 0.3333,
+    "maize_4class_acc_disease_only": 0.4324,
+    "maize_4class_acc_e2e": 0.2973,
+    "per_class_recall": {
+      "Bercak Daun": {
+        "n": 5,
+        "stage1_tpr": 0.6,
+        "disease_only_recall": 0.2,
+        "e2e_recall": 0.2
+      },
+      "Daun Sehat": {
+        "n": 12,
+        "stage1_tpr": 0.0,
+        "disease_only_recall": 0.3333,
+        "e2e_recall": 0.0
+      },
+      "Hawar Daun": {
+        "n": 10,
+        "stage1_tpr": 1.0,
+        "disease_only_recall": 0.6,
+        "e2e_recall": 0.6
+      },
+      "Karat Daun": {
+        "n": 10,
+        "stage1_tpr": 0.8,
+        "disease_only_recall": 0.5,
+        "e2e_recall": 0.4
+      }
+    },
+    "confusion_matrix_5class": {
+      "Daun Sehat": {
+        "Non-Maize": 12
+      },
+      "Karat Daun": {
+        "Non-Maize": 2,
+        "Bercak Daun": 2,
+        "Karat Daun": 4,
+        "Hawar Daun": 2
+      },
+      "Hawar Daun": {
+        "Hawar Daun": 6,
+        "Daun Sehat": 3,
+        "Karat Daun": 1
+      },
+      "Bercak Daun": {
+        "Hawar Daun": 1,
+        "Non-Maize": 2,
+        "Bercak Daun": 1,
+        "Karat Daun": 1
+      }
+    },
+    "threshold_sweep": [
+      {
+        "threshold": 0.3,
+        "acc": 0.5732,
+        "tpr": 0.7027,
+        "fpr": 0.5333
+      },
+      {
+        "threshold": 0.4,
+        "acc": 0.5976,
+        "tpr": 0.6757,
+        "fpr": 0.4667
+      },
+      {
+        "threshold": 0.5,
+        "acc": 0.6098,
+        "tpr": 0.6486,
+        "fpr": 0.4222
+      },
+      {
+        "threshold": 0.6,
+        "acc": 0.6463,
+        "tpr": 0.6216,
+        "fpr": 0.3333
+      },
+      {
+        "threshold": 0.7,
+        "acc": 0.6463,
+        "tpr": 0.5676,
+        "fpr": 0.2889
+      },
+      {
+        "threshold": 0.8,
+        "acc": 0.6463,
+        "tpr": 0.4595,
+        "fpr": 0.2
+      }
+    ],
+    "by_category": {
+      "maize_common_rust": {
+        "count": 10,
+        "is_maize": true,
+        "pred_maize": 8,
+        "conf_ge_0.60_max_maize": 6,
+        "mean_p_maize": 0.8913,
+        "disease_only_correct": 5,
+        "e2e_correct": 4,
+        "pred_distribution": {
+          "Non-Maize": 2,
+          "Bercak Daun": 2,
+          "Karat Daun": 4,
+          "Hawar Daun": 2
+        }
+      },
+      "maize_gray_leaf_spot": {
+        "count": 5,
+        "is_maize": true,
+        "pred_maize": 3,
+        "conf_ge_0.60_max_maize": 2,
+        "mean_p_maize": 0.6209,
+        "disease_only_correct": 1,
+        "e2e_correct": 1,
+        "pred_distribution": {
+          "Hawar Daun": 1,
+          "Non-Maize": 2,
+          "Bercak Daun": 1,
+          "Karat Daun": 1
+        }
+      },
+      "maize_healthy": {
+        "count": 12,
+        "is_maize": true,
+        "pred_maize": 0,
+        "conf_ge_0.60_max_maize": 0,
+        "mean_p_maize": 0.187,
+        "disease_only_correct": 4,
+        "e2e_correct": 0,
+        "pred_distribution": {
+          "Non-Maize": 12
+        }
+      },
+      "maize_northern_blight": {
+        "count": 10,
+        "is_maize": true,
+        "pred_maize": 10,
+        "conf_ge_0.60_max_maize": 7,
+        "mean_p_maize": 0.939,
+        "disease_only_correct": 6,
+        "e2e_correct": 6,
+        "pred_distribution": {
+          "Hawar Daun": 6,
+          "Daun Sehat": 3,
+          "Karat Daun": 1
+        }
+      },
+      "non_maize_general": {
+        "count": 12,
+        "is_maize": false,
+        "pred_maize": 2,
+        "conf_ge_0.60_max_maize": 0,
+        "mean_p_maize": 0.2994,
+        "disease_only_correct": null,
+        "e2e_correct": null,
+        "pred_distribution": {
+          "Non-Maize": 10,
+          "Hawar Daun": 1,
+          "Daun Sehat": 1
+        }
+      },
+      "non_maize_green_clutter": {
+        "count": 9,
+        "is_maize": false,
+        "pred_maize": 5,
+        "conf_ge_0.60_max_maize": 2,
+        "mean_p_maize": 0.5451,
+        "disease_only_correct": null,
+        "e2e_correct": null,
+        "pred_distribution": {
+          "Daun Sehat": 2,
+          "Non-Maize": 4,
+          "Bercak Daun": 1,
+          "Hawar Daun": 1,
+          "Karat Daun": 1
+        }
+      },
+      "non_maize_monocot_leaves": {
+        "count": 12,
+        "is_maize": false,
+        "pred_maize": 7,
+        "conf_ge_0.60_max_maize": 3,
+        "mean_p_maize": 0.5024,
+        "disease_only_correct": null,
+        "e2e_correct": null,
+        "pred_distribution": {
+          "Hawar Daun": 1,
+          "Non-Maize": 5,
+          "Daun Sehat": 6
+        }
+      },
+      "non_maize_other_plants": {
+        "count": 12,
+        "is_maize": false,
+        "pred_maize": 4,
+        "conf_ge_0.60_max_maize": 3,
+        "mean_p_maize": 0.307,
+        "disease_only_correct": null,
+        "e2e_correct": null,
+        "pred_distribution": {
+          "Non-Maize": 8,
+          "Daun Sehat": 3,
+          "Hawar Daun": 1
+        }
+      }
+    }
+  },
+  "drive_bercak_summary": {
+    "total": 60,
+    "tp": 60,
+    "fn": 0,
+    "fp": 0,
+    "tn": 0,
+    "stage1_accuracy": 1.0,
+    "maize_tpr": 1.0,
+    "non_maize_fpr": 0.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "confident_fp_max_maize_ge_0.6": 0,
+    "confident_fp_p_maize_ge_0.6": 0,
+    "confident_fp_rate_max_maize_ge_0.6": null,
+    "confident_fp_rate_p_maize_ge_0.6": null,
+    "maize_4class_acc_disease_only": 0.9333,
+    "maize_4class_acc_e2e": 0.9333,
+    "per_class_recall": {
+      "Bercak Daun": {
+        "n": 60,
+        "stage1_tpr": 1.0,
+        "disease_only_recall": 0.9333,
+        "e2e_recall": 0.9333
+      }
+    },
+    "confusion_matrix_5class": {
+      "Bercak Daun": {
+        "Karat Daun": 4,
+        "Bercak Daun": 56
+      }
+    },
+    "threshold_sweep": [
+      {
+        "threshold": 0.3,
+        "acc": 1.0,
+        "tpr": 1.0,
+        "fpr": 0.0
+      },
+      {
+        "threshold": 0.4,
+        "acc": 1.0,
+        "tpr": 1.0,
+        "fpr": 0.0
+      },
+      {
+        "threshold": 0.5,
+        "acc": 1.0,
+        "tpr": 1.0,
+        "fpr": 0.0
+      },
+      {
+        "threshold": 0.6,
+        "acc": 1.0,
+        "tpr": 1.0,
+        "fpr": 0.0
+      },
+      {
+        "threshold": 0.7,
+        "acc": 1.0,
+        "tpr": 1.0,
+        "fpr": 0.0
+      },
+      {
+        "threshold": 0.8,
+        "acc": 1.0,
+        "tpr": 1.0,
+        "fpr": 0.0
+      }
+    ],
+    "by_category": {
+      "drive_Bercak Daun": {
+        "count": 60,
+        "is_maize": true,
+        "pred_maize": 60,
+        "conf_ge_0.60_max_maize": 59,
+        "mean_p_maize": 0.9909,
+        "disease_only_correct": 56,
+        "e2e_correct": 56,
+        "pred_distribution": {
+          "Karat Daun": 4,
+          "Bercak Daun": 56
+        }
+      }
+    }
+  },
+  "online_records": [
+    {
+      "category": "maize_healthy",
+      "is_maize": true,
+      "expected_disease": "Daun Sehat",
+      "path": "maize_healthy/000.jpg",
+      "source": "inaturalist",
+      "title": "Zea mays (obs 191060161)",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/335077118/medium.jpeg",
+      "pred_5_idx": 4,
+      "pred_5_class": "Non-Maize",
+      "pred_is_maize": false,
+      "p_maize": 0.0328,
+      "p_non_maize": 0.9672,
+      "pred_disease": "Bercak Daun",
+      "max_maize_prob": 0.0152,
+      "disease_cond_conf": 0.4643,
+      "probs": {
+        "Bercak Daun": 0.0152,
+        "Daun Sehat": 0.0137,
+        "Hawar Daun": 0.0021,
+        "Karat Daun": 0.0018,
+        "Non-Maize": 0.9672
+      },
+      "raw_probs": {
+        "Bercak Daun": 0.0048,
+        "Daun Sehat": 0.0042,
+        "Hawar Daun": 0.0004,
+        "Karat Daun": 0.0003,
+        "Non-Maize": 0.9903
+      }
+    },
+    {
+      "category": "maize_healthy",
+      "is_maize": true,
+      "expected_disease": "Daun Sehat",
+      "path": "maize_healthy/001.jpg",
+      "source": "inaturalist",
+      "title": "Zea mays (obs 19359677)",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/29767647/medium.jpeg",
+      "pred_5_idx": 4,
+      "pred_5_class": "Non-Maize",
+      "pred_is_maize": false,
+      "p_maize": 0.542,
+      "p_non_maize": 0.458,
+      "pred_disease": "Daun Sehat",
+      "max_maize_prob": 0.3672,
+      "disease_cond_conf": 0.6775,
+      "probs": {
+        "Bercak Daun": 0.0033,
+        "Daun Sehat": 0.3672,
+        "Hawar Daun": 0.0249,
+        "Karat Daun": 0.1466,
+        "Non-Maize": 0.458
+      },
+      "raw_probs": {
+        "Bercak Daun": 0.0009,
+        "Daun Sehat": 0.3745,
+        "Hawar Daun": 0.0118,
+        "Karat Daun": 0.1153,
+        "Non-Maize": 0.4975
+      }
+    },
+    {
+      "category": "maize_healthy",
+      "is_maize": true,
+      "expected_disease": "Daun Sehat",
+      "path": "maize_healthy/002.jpg",
+      "source": "inaturalist",
+      "title": "Zea mays (obs 66236346)",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/106728041/medium.jpg",
+      "pred_5_idx": 4,
+      "pred_5_class": "Non-Maize",
+      "pred_is_maize": false,
+      "p_maize": 0.0098,
+      "p_non_maize": 0.9902,
+      "pred_disease": "Hawar Daun",
+      "max_maize_prob": 0.0033,
+      "disease_cond_conf": 0.3381,
+      "probs": {
+        "Bercak Daun": 0.0027,
+        "Daun Sehat": 0.0031,
+        "Hawar Daun": 0.0033,
+        "Karat Daun": 0.0007,
+        "Non-Maize": 0.9902
+      },
+      "raw_probs": {
+        "Bercak Daun": 0.0005,
+        "Daun Sehat": 0.0006,
+        "Hawar Daun": 0.0007,
+        "Karat Daun": 0.0001,
+        "Non-Maize": 0.9981
+      }
+    },
+    {
+      "category": "maize_healthy",
+      "is_maize": true,
+      "expected_disease": "Daun Sehat",
+      "path": "maize_healthy/003.jpg",
+      "source": "inaturalist",
+      "title": "Zea mays (obs 256971751)",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/460872066/medium.jpg",
+      "pred_5_idx": 4,
+      "pred_5_class": "Non-Maize",
+      "pred_is_maize": false,
+      "p_maize": 0.1194,
+      "p_non_maize": 0.8806,
+      "pred_disease": "Daun Sehat",
+      "max_maize_prob": 0.1021,
+      "disease_cond_conf": 0.8553,
+      "probs": {
+        "Bercak Daun": 0.005,
+        "Daun Sehat": 0.1021,
+        "Hawar Daun": 0.0099,
+        "Karat Daun": 0.0023,
+        "Non-Maize": 0.8806
+      },
+      "raw_probs": {
+        "Bercak Daun": 0.0012,
+        "Daun Sehat": 0.059,
+        "Hawar Daun": 0.003,
+        "Karat Daun": 0.0005,
+        "Non-Maize": 0.9364
+      }
+    },
+    {
+      "category": "maize_healthy",
+      "is_maize": true,
+      "expected_disease": "Daun Sehat",
+      "path": "maize_healthy/004.jpg",
+      "source": "inaturalist",
+      "title": "Zea mays (obs 147859438)",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/254504966/medium.jpeg",
+      "pred_5_idx": 4,
+      "pred_5_class": "Non-Maize",
+      "pred_is_maize": false,
+      "p_maize": 0.0127,
+      "p_non_maize": 0.9873,
+      "pred_disease": "Daun Sehat",
+      "max_maize_prob": 0.0075,
+      "disease_cond_conf": 0.5902,
+      "probs": {
+        "Bercak Daun": 0.0019,
+        "Daun Sehat": 0.0075,
+        "Hawar Daun": 0.0011,
+        "Karat Daun": 0.0023,
+        "Non-Maize": 0.9873
+      },
+      "raw_probs": {
+        "Bercak Daun": 0.0003,
+        "Daun Sehat": 0.0019,
+        "Hawar Daun": 0.0002,
+        "Karat Daun": 0.0004,
+        "Non-Maize": 0.9972
+      }
+    },
+    {
+      "category": "maize_healthy",
+      "is_maize": true,
+      "expected_disease": "Daun Sehat",
+      "path": "maize_healthy/005.jpg",
+      "source": "inaturalist",
+      "title": "Zea mays (obs 135832901)",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/231734941/medium.jpg",
+      "pred_5_idx": 4,
+      "pred_5_class": "Non-Maize",
+      "pred_is_maize": false,
+      "p_maize": 0.1912,
+      "p_non_maize": 0.8088,
+      "pred_disease": "Daun Sehat",
+      "max_maize_prob": 0.1557,
+      "disease_cond_conf": 0.8146,
+      "probs": {
+        "Bercak Daun": 0.0033,
+        "Daun Sehat": 0.1557,
+        "Hawar Daun": 0.0102,
+        "Karat Daun": 0.0219,
+        "Non-Maize": 0.8088
+      },
+      "raw_probs": {
+        "Bercak Daun": 0.0008,
+        "Daun Sehat": 0.1063,
+        "Hawar Daun": 0.0032,
+        "Karat Daun": 0.0086,
+        "Non-Maize": 0.8811
+      }
+    },
+    {
+      "category": "maize_common_rust",
+      "is_maize": true,
+      "expected_disease": "Karat Daun",
+      "path": "maize_common_rust/000.jpg",
+      "source": "inaturalist",
+      "title": "Puccinia sorghi (obs 234709844)",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/417189840/medium.jpg",
+      "pred_5_idx": 4,
+      "pred_5_class": "Non-Maize",
+      "pred_is_maize": false,
+      "p_maize": 0.7067,
+      "p_non_maize": 0.2933,
+      "pred_disease": "Bercak Daun",
+      "max_maize_prob": 0.2323,
+      "disease_cond_conf": 0.3288,
+      "probs": {
+        "Bercak Daun": 0.2323,
+        "Daun Sehat": 0.1832,
+        "Hawar Daun": 0.0862,
+        "Karat Daun": 0.205,
+        "Non-Maize": 0.2933
+      },
+      "raw_probs": {
+        "Bercak Daun": 0.2371,
+        "Daun Sehat": 0.1747,
+        "Hawar Daun": 0.0664,
+        "Karat Daun": 0.202,
+        "Non-Maize": 0.3197
+      }
+    },
+    {
+      "category": "maize_common_rust",
+      "is_maize": true,
+      "expected_disease": "Karat Daun",
+      "path": "maize_common_rust/001.jpg",
+      "source": "inaturalist",
+      "title": "Puccinia sorghi (obs 131861229)",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/224464242/medium.jpeg",
+      "pred_5_idx": 0,
+      "pred_5_class": "Bercak Daun",
+      "pred_is_maize": true,
+      "p_maize": 0.983,
+      "p_non_maize": 0.017,
+      "pred_disease": "Bercak Daun",
+      "max_maize_prob": 0.8402,
+      "disease_cond_conf": 0.8547,
+      "probs": {
+        "Bercak Daun": 0.8402,
+        "Daun Sehat": 0.0372,
+        "Hawar Daun": 0.0389,
+        "Karat Daun": 0.0668,
+        "Non-Maize": 0.017
+      },
+      "raw_probs": {
+        "Bercak Daun": 0.9233,
+        "Daun Sehat": 0.0169,
+        "Hawar Daun": 0.0179,
+        "Karat Daun": 0.0358,
+        "Non-Maize": 0.0062
+      }
+    },
+    {
+      "category": "maize_common_rust",
+      "is_maize": true,
+      "expected_disease": "Karat Daun",
+      "path": "maize_common_rust/002.jpg",
+      "source": "inaturalist",
+      "title": "Puccinia sorghi (obs 97639234)",
+      "url": "https://static.inaturalist.org/photos/162416809/medium.jpeg",
+      "pred_5_idx": 3,
+      "pred_5_class": "Karat Daun",
+      "pred_is_maize": true,
+      "p_maize": 0.9902,
+      "p_non_maize": 0.0098,
+      "pred_disease": "Karat Daun",
+      "max_maize_prob": 0.963,
+      "disease_cond_conf": 0.9726,
+      "probs": {
+        "Bercak Daun": 0.0084,
+        "Daun Sehat": 0.0005,
+        "Hawar Daun": 0.0184,
+        "Karat Daun": 0.963,
+        "Non-Maize": 0.0098
+      },
+      "raw_probs": {
+        "Bercak Daun": 0.0022,
+        "Daun Sehat": 0.0001,
+        "Hawar Daun": 0.0061,
+        "Karat Daun": 0.9888,
+        "Non-Maize": 0.0027
+      }
+    },
+    {
+      "category": "maize_common_rust",
+      "is_maize": true,
+      "expected_disease": "Karat Daun",
+      "path": "maize_common_rust/003.jpg",
+      "source": "inaturalist",
+      "title": "Puccinia sorghi (obs 179573238)",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/312651725/medium.png",
+      "pred_5_idx": 0,
+      "pred_5_class": "Bercak Daun",
+      "pred_is_maize": true,
+      "p_maize": 0.9638,
+      "p_non_maize": 0.0362,
+      "pred_disease": "Bercak Daun",
+      "max_maize_prob": 0.899,
+      "disease_cond_conf": 0.9328,
+      "probs": {
+        "Bercak Daun": 0.899,
+        "Daun Sehat": 0.0514,
+        "Hawar Daun": 0.0072,
+        "Karat Daun": 0.0062,
+        "Non-Maize": 0.0362
+      },
+      "raw_probs": {
+        "Bercak Daun": 0.9566,
+        "Daun Sehat": 0.0243,
+        "Hawar Daun": 0.0019,
+        "Karat Daun": 0.0016,
+        "Non-Maize": 0.0155
+      }
+    },
+    {
+      "category": "maize_common_rust",
+      "is_maize": true,
+      "expected_disease": "Karat Daun",
+      "path": "maize_common_rust/004.jpg",
+      "source": "inaturalist",
+      "title": "Puccinia sorghi (obs 125274546)",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/212434635/medium.jpg",
+      "pred_5_idx": 3,
+      "pred_5_class": "Karat Daun",
+      "pred_is_maize": true,
+      "p_maize": 0.9911,
+      "p_non_maize": 0.0089,
+      "pred_disease": "Karat Daun",
+      "max_maize_prob": 0.8966,
+      "disease_cond_conf": 0.9046,
+      "probs": {
+        "Bercak Daun": 0.0567,
+        "Daun Sehat": 0.0212,
+        "Hawar Daun": 0.0166,
+        "Karat Daun": 0.8966,
+        "Non-Maize": 0.0089
+      },
+      "raw_probs": {
+        "Bercak Daun": 0.0276,
+        "Daun Sehat": 0.0078,
+        "Hawar Daun": 0.0057,
+        "Karat Daun": 0.9563,
+        "Non-Maize": 0.0026
+      }
+    },
+    {
+      "category": "maize_common_rust",
+      "is_maize": true,
+      "expected_disease": "Karat Daun",
+      "path": "maize_common_rust/005.jpg",
+      "source": "inaturalist",
+      "title": "Puccinia sorghi (obs 200251236)",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/353271487/medium.jpeg",
+      "pred_5_idx": 4,
+      "pred_5_class": "Non-Maize",
+      "pred_is_maize": false,
+      "p_maize": 0.6211,
+      "p_non_maize": 0.3789,
+      "pred_disease": "Karat Daun",
+      "max_maize_prob": 0.3227,
+      "disease_cond_conf": 0.5196,
+      "probs": {
+        "Bercak Daun": 0.2302,
+        "Daun Sehat": 0.0026,
+        "Hawar Daun": 0.0656,
+        "Karat Daun": 0.3227,
+        "Non-Maize": 0.3789
+      },
+      "raw_probs": {
+        "Bercak Daun": 0.2154,
+        "Daun Sehat": 0.0007,
+        "Hawar Daun": 0.043,
+        "Karat Daun": 0.3324,
+        "Non-Maize": 0.4084
+      }
+    },
+    {
+      "category": "maize_common_rust",
+      "is_maize": true,
+      "expected_disease": "Karat Daun",
+      "path": "maize_common_rust/006.jpg",
+      "source": "inaturalist",
+      "title": "Puccinia sorghi (obs 339978612)",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/618587387/medium.jpg",
+      "pred_5_idx": 3,
+      "pred_5_class": "Karat Daun",
+      "pred_is_maize": true,
+      "p_maize": 0.9697,
+      "p_non_maize": 0.0303,
+      "pred_disease": "Karat Daun",
+      "max_maize_prob": 0.9111,
+      "disease_cond_conf": 0.9396,
+      "probs": {
+        "Bercak Daun": 0.0501,
+        "Daun Sehat": 0.0035,
+        "Hawar Daun": 0.005,
+        "Karat Daun": 0.9111,
+        "Non-Maize": 0.0303
+      },
+      "raw_probs": {
+        "Bercak Daun": 0.0233,
+        "Daun Sehat": 0.0008,
+        "Hawar Daun": 0.0012,
+        "Karat Daun": 0.9625,
+        "Non-Maize": 0.0122
+      }
+    },
+    {
+      "category": "maize_common_rust",
+      "is_maize": true,
+      "expected_disease": "Karat Daun",
+      "path": "maize_common_rust/007.jpg",
+      "source": "inaturalist",
+      "title": "Puccinia sorghi (obs 172408454)",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/299293836/medium.jpg",
+      "pred_5_idx": 2,
+      "pred_5_class": "Hawar Daun",
+      "pred_is_maize": true,
+      "p_maize": 0.9966,
+      "p_non_maize": 0.0034,
+      "pred_disease": "Hawar Daun",
+      "max_maize_prob": 0.5258,
+      "disease_cond_conf": 0.5276,
+      "probs": {
+        "Bercak Daun": 0.017,
+        "Daun Sehat": 0.0053,
+        "Hawar Daun": 0.5258,
+        "Karat Daun": 0.4486,
+        "Non-Maize": 0.0034
+      },
+      "raw_probs": {
+        "Bercak Daun": 0.0067,
+        "Daun Sehat": 0.0015,
+        "Hawar Daun": 0.5458,
+        "Karat Daun": 0.4452,
+        "Non-Maize": 0.0008
+      }
+    },
+    {
+      "category": "maize_common_rust",
+      "is_maize": true,
+      "expected_disease": "Karat Daun",
+      "path": "maize_common_rust/008.jpg",
+      "source": "inaturalist",
+      "title": "Puccinia sorghi (obs 32088649)",
+      "url": "https://static.inaturalist.org/photos/50294760/medium.jpeg",
+      "pred_5_idx": 2,
+      "pred_5_class": "Hawar Daun",
+      "pred_is_maize": true,
+      "p_maize": 0.9982,
+      "p_non_maize": 0.0018,
+      "pred_disease": "Hawar Daun",
+      "max_maize_prob": 0.4575,
+      "disease_cond_conf": 0.4584,
+      "probs": {
+        "Bercak Daun": 0.1141,
+        "Daun Sehat": 0.0127,
+        "Hawar Daun": 0.4575,
+        "Karat Daun": 0.4138,
+        "Non-Maize": 0.0018
+      },
+      "raw_probs": {
+        "Bercak Daun": 0.0817,
+        "Daun Sehat": 0.0049,
+        "Hawar Daun": 0.4859,
+        "Karat Daun": 0.4271,
+        "Non-Maize": 0.0004
+      }
+    },
+    {
+      "category": "maize_common_rust",
+      "is_maize": true,
+      "expected_disease": "Karat Daun",
+      "path": "maize_common_rust/009.jpg",
+      "source": "inaturalist",
+      "title": "Puccinia sorghi (obs 308322258)",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/556246366/medium.jpg",
+      "pred_5_idx": 3,
+      "pred_5_class": "Karat Daun",
+      "pred_is_maize": true,
+      "p_maize": 0.6925,
+      "p_non_maize": 0.3075,
+      "pred_disease": "Karat Daun",
+      "max_maize_prob": 0.6592,
+      "disease_cond_conf": 0.9519,
+      "probs": {
+        "Bercak Daun": 0.0072,
+        "Daun Sehat": 0.0026,
+        "Hawar Daun": 0.0235,
+        "Karat Daun": 0.6592,
+        "Non-Maize": 0.3075
+      },
+      "raw_probs": {
+        "Bercak Daun": 0.0022,
+        "Daun Sehat": 0.0006,
+        "Hawar Daun": 0.0099,
+        "Karat Daun": 0.7176,
+        "Non-Maize": 0.2697
+      }
+    },
+    {
+      "category": "maize_northern_blight",
+      "is_maize": true,
+      "expected_disease": "Hawar Daun",
+      "path": "maize_northern_blight/000.jpg",
+      "source": "inaturalist",
+      "title": "Exserohilum turcicum (obs 95162906)",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/157951651/medium.jpg",
+      "pred_5_idx": 2,
+      "pred_5_class": "Hawar Daun",
+      "pred_is_maize": true,
+      "p_maize": 0.942,
+      "p_non_maize": 0.058,
+      "pred_disease": "Hawar Daun",
+      "max_maize_prob": 0.8278,
+      "disease_cond_conf": 0.8787,
+      "probs": {
+        "Bercak Daun": 0.0039,
+        "Daun Sehat": 0.0273,
+        "Hawar Daun": 0.8278,
+        "Karat Daun": 0.083,
+        "Non-Maize": 0.058
+      },
+      "raw_probs": {
+        "Bercak Daun": 0.001,
+        "Daun Sehat": 0.0114,
+        "Hawar Daun": 0.9101,
+        "Karat Daun": 0.0475,
+        "Non-Maize": 0.03
+      }
+    },
+    {
+      "category": "maize_northern_blight",
+      "is_maize": true,
+      "expected_disease": "Hawar Daun",
+      "path": "maize_northern_blight/001.jpg",
+      "source": "inaturalist",
+      "title": "Exserohilum turcicum (obs 55508761)",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/88393012/medium.jpg",
+      "pred_5_idx": 2,
+      "pred_5_class": "Hawar Daun",
+      "pred_is_maize": true,
+      "p_maize": 0.9972,
+      "p_non_maize": 0.0028,
+      "pred_disease": "Hawar Daun",
+      "max_maize_prob": 0.7116,
+      "disease_cond_conf": 0.7136,
+      "probs": {
+        "Bercak Daun": 0.027,
+        "Daun Sehat": 0.1615,
+        "Hawar Daun": 0.7116,
+        "Karat Daun": 0.0971,
+        "Non-Maize": 0.0028
+      },
+      "raw_probs": {
+        "Bercak Daun": 0.0121,
+        "Daun Sehat": 0.1199,
+        "Hawar Daun": 0.8049,
+        "Karat Daun": 0.0624,
+        "Non-Maize": 0.0007
+      }
+    },
+    {
+      "category": "maize_northern_blight",
+      "is_maize": true,
+      "expected_disease": "Hawar Daun",
+      "path": "maize_northern_blight/002.jpg",
+      "source": "inaturalist",
+      "title": "Exserohilum turcicum (obs 60438466)",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/96642712/medium.jpg",
+      "pred_5_idx": 1,
+      "pred_5_class": "Daun Sehat",
+      "pred_is_maize": true,
+      "p_maize": 0.9862,
+      "p_non_maize": 0.0138,
+      "pred_disease": "Daun Sehat",
+      "max_maize_prob": 0.9307,
+      "disease_cond_conf": 0.9437,
+      "probs": {
+        "Bercak Daun": 0.0025,
+        "Daun Sehat": 0.9307,
+        "Hawar Daun": 0.0039,
+        "Karat Daun": 0.0491,
+        "Non-Maize": 0.0138
+      },
+      "raw_probs": {
+        "Bercak Daun": 0.0005,
+        "Daun Sehat": 0.972,
+        "Hawar Daun": 0.0009,
+        "Karat Daun": 0.0223,
+        "Non-Maize": 0.0044
+      }
+    },
+    {
+      "category": "maize_gray_leaf_spot",
+      "is_maize": true,
+      "expected_disease": "Bercak Daun",
+      "path": "maize_gray_leaf_spot/000.jpg",
+      "source": "wikimedia",
+      "title": "File:Conidiophores of corn gray leaf spot fungus.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Conidiophores_of_corn_gray_leaf_spot_fungus.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "pred_5_idx": 2,
+      "pred_5_class": "Hawar Daun",
+      "pred_is_maize": true,
+      "p_maize": 0.994,
+      "p_non_maize": 0.006,
+      "pred_disease": "Hawar Daun",
+      "max_maize_prob": 0.9528,
+      "disease_cond_conf": 0.9586,
+      "probs": {
+        "Bercak Daun": 0.0041,
+        "Daun Sehat": 0.0209,
+        "Hawar Daun": 0.9528,
+        "Karat Daun": 0.0162,
+        "Non-Maize": 0.006
+      },
+      "raw_probs": {
+        "Bercak Daun": 0.0009,
+        "Daun Sehat": 0.0073,
+        "Hawar Daun": 0.985,
+        "Karat Daun": 0.0053,
+        "Non-Maize": 0.0015
+      }
+    },
+    {
+      "category": "non_maize_monocot_leaves",
+      "is_maize": false,
+      "expected_disease": null,
+      "path": "non_maize_monocot_leaves/000.jpg",
+      "source": "inaturalist",
+      "title": "Sorghum bicolor verticilliflorum (obs 147459041)",
+      "url": "https://static.inaturalist.org/photos/253743240/medium.jpeg",
+      "pred_5_idx": 2,
+      "pred_5_class": "Hawar Daun",
+      "pred_is_maize": true,
+      "p_maize": 0.8125,
+      "p_non_maize": 0.1875,
+      "pred_disease": "Hawar Daun",
+      "max_maize_prob": 0.7024,
+      "disease_cond_conf": 0.8644,
+      "probs": {
+        "Bercak Daun": 0.0495,
+        "Daun Sehat": 0.056,
+        "Hawar Daun": 0.7024,
+        "Karat Daun": 0.0047,
+        "Non-Maize": 0.1875
+      },
+      "raw_probs": {
+        "Bercak Daun": 0.0264,
+        "Daun Sehat": 0.0309,
+        "Hawar Daun": 0.7954,
+        "Karat Daun": 0.0013,
+        "Non-Maize": 0.146
+      }
+    },
+    {
+      "category": "non_maize_monocot_leaves",
+      "is_maize": false,
+      "expected_disease": null,
+      "path": "non_maize_monocot_leaves/001.jpg",
+      "source": "inaturalist",
+      "title": "Sorghum bicolor bicolor (obs 251915136)",
+      "url": "https://static.inaturalist.org/photos/450847166/medium.jpg",
+      "pred_5_idx": 4,
+      "pred_5_class": "Non-Maize",
+      "pred_is_maize": false,
+      "p_maize": 0.0428,
+      "p_non_maize": 0.9572,
+      "pred_disease": "Daun Sehat",
+      "max_maize_prob": 0.0252,
+      "disease_cond_conf": 0.5879,
+      "probs": {
+        "Bercak Daun": 0.0132,
+        "Daun Sehat": 0.0252,
+        "Hawar Daun": 0.0029,
+        "Karat Daun": 0.0015,
+        "Non-Maize": 0.9572
+      },
+      "raw_probs": {
+        "Bercak Daun": 0.0041,
+        "Daun Sehat": 0.0092,
+        "Hawar Daun": 0.0006,
+        "Karat Daun": 0.0002,
+        "Non-Maize": 0.9859
+      }
+    },
+    {
+      "category": "non_maize_monocot_leaves",
+      "is_maize": false,
+      "expected_disease": null,
+      "path": "non_maize_monocot_leaves/002.jpg",
+      "source": "inaturalist",
+      "title": "Sorghum bicolor (obs 315889956)",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/570686112/medium.jpg",
+      "pred_5_idx": 4,
+      "pred_5_class": "Non-Maize",
+      "pred_is_maize": false,
+      "p_maize": 0.068,
+      "p_non_maize": 0.932,
+      "pred_disease": "Bercak Daun",
+      "max_maize_prob": 0.0342,
+      "disease_cond_conf": 0.5024,
+      "probs": {
+        "Bercak Daun": 0.0342,
+        "Daun Sehat": 0.0078,
+        "Hawar Daun": 0.0233,
+        "Karat Daun": 0.0028,
+        "Non-Maize": 0.932
+      },
+      "raw_probs": {
+        "Bercak Daun": 0.014,
+        "Daun Sehat": 0.0021,
+        "Hawar Daun": 0.0085,
+        "Karat Daun": 0.0006,
+        "Non-Maize": 0.9748
+      }
+    },
+    {
+      "category": "non_maize_monocot_leaves",
+      "is_maize": false,
+      "expected_disease": null,
+      "path": "non_maize_monocot_leaves/003.jpg",
+      "source": "inaturalist",
+      "title": "Sorghum bicolor (obs 398191183)",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/730418760/medium.jpg",
+      "pred_5_idx": 1,
+      "pred_5_class": "Daun Sehat",
+      "pred_is_maize": true,
+      "p_maize": 0.613,
+      "p_non_maize": 0.387,
+      "pred_disease": "Daun Sehat",
+      "max_maize_prob": 0.5713,
+      "disease_cond_conf": 0.932,
+      "probs": {
+        "Bercak Daun": 0.002,
+        "Daun Sehat": 0.5713,
+        "Hawar Daun": 0.021,
+        "Karat Daun": 0.0188,
+        "Non-Maize": 0.387
+      },
+      "raw_probs": {
+        "Bercak Daun": 0.0004,
+        "Daun Sehat": 0.612,
+        "Hawar Daun": 0.0088,
+        "Karat Daun": 0.0076,
+        "Non-Maize": 0.3712
+      }
+    },
+    {
+      "category": "non_maize_monocot_leaves",
+      "is_maize": false,
+      "expected_disease": null,
+      "path": "non_maize_monocot_leaves/004.jpg",
+      "source": "inaturalist",
+      "title": "Sorghum bicolor (obs 352081052)",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/642582893/medium.jpg",
+      "pred_5_idx": 4,
+      "pred_5_class": "Non-Maize",
+      "pred_is_maize": false,
+      "p_maize": 0.0271,
+      "p_non_maize": 0.9729,
+      "pred_disease": "Daun Sehat",
+      "max_maize_prob": 0.018,
+      "disease_cond_conf": 0.6633,
+      "probs": {
+        "Bercak Daun": 0.0043,
+        "Daun Sehat": 0.018,
+        "Hawar Daun": 0.0007,
+        "Karat Daun": 0.0041,
+        "Non-Maize": 0.9729
+      },
+      "raw_probs": {
+        "Bercak Daun": 0.0009,
+        "Daun Sehat": 0.0059,
+        "Hawar Daun": 0.0001,
+        "Karat Daun": 0.0009,
+        "Non-Maize": 0.9922
+      }
+    },
+    {
+      "category": "non_maize_monocot_leaves",
+      "is_maize": false,
+      "expected_disease": null,
+      "path": "non_maize_monocot_leaves/005.jpg",
+      "source": "inaturalist",
+      "title": "Sorghum bicolor (obs 32676753)",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/51269599/medium.jpeg",
+      "pred_5_idx": 4,
+      "pred_5_class": "Non-Maize",
+      "pred_is_maize": false,
+      "p_maize": 0.2799,
+      "p_non_maize": 0.7201,
+      "pred_disease": "Karat Daun",
+      "max_maize_prob": 0.1932,
+      "disease_cond_conf": 0.6903,
+      "probs": {
+        "Bercak Daun": 0.0017,
+        "Daun Sehat": 0.069,
+        "Hawar Daun": 0.016,
+        "Karat Daun": 0.1932,
+        "Non-Maize": 0.7201
+      },
+      "raw_probs": {
+        "Bercak Daun": 0.0003,
+        "Daun Sehat": 0.0397,
+        "Hawar Daun": 0.0061,
+        "Karat Daun": 0.1487,
+        "Non-Maize": 0.8052
+      }
+    },
+    {
+      "category": "non_maize_monocot_leaves",
+      "is_maize": false,
+      "expected_disease": null,
+      "path": "non_maize_monocot_leaves/006.jpg",
+      "source": "inaturalist",
+      "title": "Saccharum officinarum (obs 35688563)",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/56305397/medium.jpeg",
+      "pred_5_idx": 1,
+      "pred_5_class": "Daun Sehat",
+      "pred_is_maize": true,
+      "p_maize": 0.7192,
+      "p_non_maize": 0.2808,
+      "pred_disease": "Daun Sehat",
+      "max_maize_prob": 0.5313,
+      "disease_cond_conf": 0.7388,
+      "probs": {
+        "Bercak Daun": 0.0315,
+        "Daun Sehat": 0.5313,
+        "Hawar Daun": 0.0909,
+        "Karat Daun": 0.0655,
+        "Non-Maize": 0.2808
+      },
+      "raw_probs": {
+        "Bercak Daun": 0.0162,
+        "Daun Sehat": 0.6099,
+        "Hawar Daun": 0.0632,
+        "Karat Daun": 0.0416,
+        "Non-Maize": 0.269
+      }
+    },
+    {
+      "category": "non_maize_monocot_leaves",
+      "is_maize": false,
+      "expected_disease": null,
+      "path": "non_maize_monocot_leaves/007.jpg",
+      "source": "inaturalist",
+      "title": "Saccharum officinarum (obs 123114389)",
+      "url": "https://static.inaturalist.org/photos/208529312/medium.jpeg",
+      "pred_5_idx": 1,
+      "pred_5_class": "Daun Sehat",
+      "pred_is_maize": true,
+      "p_maize": 0.9736,
+      "p_non_maize": 0.0264,
+      "pred_disease": "Daun Sehat",
+      "max_maize_prob": 0.9577,
+      "disease_cond_conf": 0.9837,
+      "probs": {
+        "Bercak Daun": 0.0007,
+        "Daun Sehat": 0.9577,
+        "Hawar Daun": 0.0019,
+        "Karat Daun": 0.0133,
+        "Non-Maize": 0.0264
+      },
+      "raw_probs": {
+        "Bercak Daun": 0.0001,
+        "Daun Sehat": 0.9857,
+        "Hawar Daun": 0.0003,
+        "Karat Daun": 0.0041,
+        "Non-Maize": 0.0098
+      }
+    },
+    {
+      "category": "non_maize_monocot_leaves",
+      "is_maize": false,
+      "expected_disease": null,
+      "path": "non_maize_monocot_leaves/008.jpg",
+      "source": "inaturalist",
+      "title": "Saccharum officinarum (obs 42797785)",
+      "url": "https://static.inaturalist.org/photos/67965375/medium.jpg",
+      "pred_5_idx": 1,
+      "pred_5_class": "Daun Sehat",
+      "pred_is_maize": true,
+      "p_maize": 0.918,
+      "p_non_maize": 0.082,
+      "pred_disease": "Daun Sehat",
+      "max_maize_prob": 0.8478,
+      "disease_cond_conf": 0.9236,
+      "probs": {
+        "Bercak Daun": 0.0043,
+        "Daun Sehat": 0.8478,
+        "Hawar Daun": 0.0047,
+        "Karat Daun": 0.0612,
+        "Non-Maize": 0.082
+      },
+      "raw_probs": {
+        "Bercak Daun": 0.001,
+        "Daun Sehat": 0.9204,
+        "Hawar Daun": 0.0012,
+        "Karat Daun": 0.0315,
+        "Non-Maize": 0.0459
+      }
+    },
+    {
+      "category": "non_maize_monocot_leaves",
+      "is_maize": false,
+      "expected_disease": null,
+      "path": "non_maize_monocot_leaves/009.jpg",
+      "source": "inaturalist",
+      "title": "Saccharum officinarum (obs 42497421)",
+      "url": "https://static.inaturalist.org/photos/67479325/medium.jpg",
+      "pred_5_idx": 4,
+      "pred_5_class": "Non-Maize",
+      "pred_is_maize": false,
+      "p_maize": 0.4978,
+      "p_non_maize": 0.5022,
+      "pred_disease": "Daun Sehat",
+      "max_maize_prob": 0.4806,
+      "disease_cond_conf": 0.9653,
+      "probs": {
+        "Bercak Daun": 0.0083,
+        "Daun Sehat": 0.4806,
+        "Hawar Daun": 0.0046,
+        "Karat Daun": 0.0044,
+        "Non-Maize": 0.5022
+      },
+      "raw_probs": {
+        "Bercak Daun": 0.0026,
+        "Daun Sehat": 0.4834,
+        "Hawar Daun": 0.0012,
+        "Karat Daun": 0.0012,
+        "Non-Maize": 0.5115
+      }
+    },
+    {
+      "category": "non_maize_monocot_leaves",
+      "is_maize": false,
+      "expected_disease": null,
+      "path": "non_maize_monocot_leaves/010.jpg",
+      "source": "inaturalist",
+      "title": "Saccharum officinarum (obs 253428516)",
+      "url": "https://static.inaturalist.org/photos/453770823/medium.jpeg",
+      "pred_5_idx": 1,
+      "pred_5_class": "Daun Sehat",
+      "pred_is_maize": true,
+      "p_maize": 0.5405,
+      "p_non_maize": 0.4595,
+      "pred_disease": "Daun Sehat",
+      "max_maize_prob": 0.5335,
+      "disease_cond_conf": 0.9871,
+      "probs": {
+        "Bercak Daun": 0.0019,
+        "Daun Sehat": 0.5335,
+        "Hawar Daun": 0.0015,
+        "Karat Daun": 0.0037,
+        "Non-Maize": 0.4595
+      },
+      "raw_probs": {
+        "Bercak Daun": 0.0004,
+        "Daun Sehat": 0.5469,
+        "Hawar Daun": 0.0003,
+        "Karat Daun": 0.0009,
+        "Non-Maize": 0.4515
+      }
+    },
+    {
+      "category": "non_maize_monocot_leaves",
+      "is_maize": false,
+      "expected_disease": null,
+      "path": "non_maize_monocot_leaves/011.jpg",
+      "source": "inaturalist",
+      "title": "Oryza sativa (obs 69421399)",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/112632629/medium.jpeg",
+      "pred_5_idx": 1,
+      "pred_5_class": "Daun Sehat",
+      "pred_is_maize": true,
+      "p_maize": 0.5363,
+      "p_non_maize": 0.4637,
+      "pred_disease": "Daun Sehat",
+      "max_maize_prob": 0.5237,
+      "disease_cond_conf": 0.9764,
+      "probs": {
+        "Bercak Daun": 0.0033,
+        "Daun Sehat": 0.5237,
+        "Hawar Daun": 0.0027,
+        "Karat Daun": 0.0066,
+        "Non-Maize": 0.4637
+      },
+      "raw_probs": {
+        "Bercak Daun": 0.0008,
+        "Daun Sehat": 0.5372,
+        "Hawar Daun": 0.0006,
+        "Karat Daun": 0.0019,
+        "Non-Maize": 0.4594
+      }
+    },
+    {
+      "category": "non_maize_other_plants",
+      "is_maize": false,
+      "expected_disease": null,
+      "path": "non_maize_other_plants/000.jpg",
+      "source": "inaturalist",
+      "title": "Solanum lycopersicum (obs 332963902)",
+      "url": "https://static.inaturalist.org/photos/604393302/medium.jpg",
+      "pred_5_idx": 4,
+      "pred_5_class": "Non-Maize",
+      "pred_is_maize": false,
+      "p_maize": 0.0586,
+      "p_non_maize": 0.9414,
+      "pred_disease": "Daun Sehat",
+      "max_maize_prob": 0.0515,
+      "disease_cond_conf": 0.8782,
+      "probs": {
+        "Bercak Daun": 0.0038,
+        "Daun Sehat": 0.0515,
+        "Hawar Daun": 0.002,
+        "Karat Daun": 0.0013,
+        "Non-Maize": 0.9414
+      },
+      "raw_probs": {
+        "Bercak Daun": 0.0008,
+        "Daun Sehat": 0.0234,
+        "Hawar Daun": 0.0004,
+        "Karat Daun": 0.0002,
+        "Non-Maize": 0.9752
+      }
+    },
+    {
+      "category": "non_maize_other_plants",
+      "is_maize": false,
+      "expected_disease": null,
+      "path": "non_maize_other_plants/001.jpg",
+      "source": "inaturalist",
+      "title": "Solanum lycopersicum (obs 92195245)",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/152615084/medium.jpeg",
+      "pred_5_idx": 4,
+      "pred_5_class": "Non-Maize",
+      "pred_is_maize": false,
+      "p_maize": 0.0351,
+      "p_non_maize": 0.9649,
+      "pred_disease": "Daun Sehat",
+      "max_maize_prob": 0.0215,
+      "disease_cond_conf": 0.6121,
+      "probs": {
+        "Bercak Daun": 0.0018,
+        "Daun Sehat": 0.0215,
+        "Hawar Daun": 0.0094,
+        "Karat Daun": 0.0024,
+        "Non-Maize": 0.9649
+      },
+      "raw_probs": {
+        "Bercak Daun": 0.0003,
+        "Daun Sehat": 0.0075,
+        "Hawar Daun": 0.0026,
+        "Karat Daun": 0.0005,
+        "Non-Maize": 0.9891
+      }
+    },
+    {
+      "category": "non_maize_other_plants",
+      "is_maize": false,
+      "expected_disease": null,
+      "path": "non_maize_other_plants/002.jpg",
+      "source": "inaturalist",
+      "title": "Solanum lycopersicum (obs 64241091)",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/103246800/medium.jpg",
+      "pred_5_idx": 4,
+      "pred_5_class": "Non-Maize",
+      "pred_is_maize": false,
+      "p_maize": 0.087,
+      "p_non_maize": 0.913,
+      "pred_disease": "Daun Sehat",
+      "max_maize_prob": 0.0461,
+      "disease_cond_conf": 0.5298,
+      "probs": {
+        "Bercak Daun": 0.0156,
+        "Daun Sehat": 0.0461,
+        "Hawar Daun": 0.0177,
+        "Karat Daun": 0.0075,
+        "Non-Maize": 0.913
+      },
+      "raw_probs": {
+        "Bercak Daun": 0.0052,
+        "Daun Sehat": 0.0209,
+        "Hawar Daun": 0.0061,
+        "Karat Daun": 0.002,
+        "Non-Maize": 0.9657
+      }
+    },
+    {
+      "category": "non_maize_other_plants",
+      "is_maize": false,
+      "expected_disease": null,
+      "path": "non_maize_other_plants/003.jpg",
+      "source": "inaturalist",
+      "title": "Solanum lycopersicum (obs 8193560)",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/10855791/medium.jpg",
+      "pred_5_idx": 4,
+      "pred_5_class": "Non-Maize",
+      "pred_is_maize": false,
+      "p_maize": 0.0181,
+      "p_non_maize": 0.9819,
+      "pred_disease": "Bercak Daun",
+      "max_maize_prob": 0.0072,
+      "disease_cond_conf": 0.3987,
+      "probs": {
+        "Bercak Daun": 0.0072,
+        "Daun Sehat": 0.0069,
+        "Hawar Daun": 0.0028,
+        "Karat Daun": 0.0012,
+        "Non-Maize": 0.9819
+      },
+      "raw_probs": {
+        "Bercak Daun": 0.0018,
+        "Daun Sehat": 0.0017,
+        "Hawar Daun": 0.0005,
+        "Karat Daun": 0.0002,
+        "Non-Maize": 0.9958
+      }
+    },
+    {
+      "category": "non_maize_other_plants",
+      "is_maize": false,
+      "expected_disease": null,
+      "path": "non_maize_other_plants/004.jpg",
+      "source": "inaturalist",
+      "title": "Solanum lycopersicum (obs 148148359)",
+      "url": "https://static.inaturalist.org/photos/255062262/medium.jpeg",
+      "pred_5_idx": 4,
+      "pred_5_class": "Non-Maize",
+      "pred_is_maize": false,
+      "p_maize": 0.0143,
+      "p_non_maize": 0.9857,
+      "pred_disease": "Karat Daun",
+      "max_maize_prob": 0.0062,
+      "disease_cond_conf": 0.4321,
+      "probs": {
+        "Bercak Daun": 0.0037,
+        "Daun Sehat": 0.003,
+        "Hawar Daun": 0.0014,
+        "Karat Daun": 0.0062,
+        "Non-Maize": 0.9857
+      },
+      "raw_probs": {
+        "Bercak Daun": 0.0008,
+        "Daun Sehat": 0.0006,
+        "Hawar Daun": 0.0002,
+        "Karat Daun": 0.0015,
+        "Non-Maize": 0.9969
+      }
+    },
+    {
+      "category": "non_maize_other_plants",
+      "is_maize": false,
+      "expected_disease": null,
+      "path": "non_maize_other_plants/005.jpg",
+      "source": "inaturalist",
+      "title": "Solanum lycopersicum (obs 152156739)",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/262631349/medium.jpg",
+      "pred_5_idx": 4,
+      "pred_5_class": "Non-Maize",
+      "pred_is_maize": false,
+      "p_maize": 0.0179,
+      "p_non_maize": 0.9821,
+      "pred_disease": "Karat Daun",
+      "max_maize_prob": 0.007,
+      "disease_cond_conf": 0.3887,
+      "probs": {
+        "Bercak Daun": 0.0014,
+        "Daun Sehat": 0.0058,
+        "Hawar Daun": 0.0038,
+        "Karat Daun": 0.007,
+        "Non-Maize": 0.9821
+      },
+      "raw_probs": {
+        "Bercak Daun": 0.0002,
+        "Daun Sehat": 0.0014,
+        "Hawar Daun": 0.0008,
+        "Karat Daun": 0.0017,
+        "Non-Maize": 0.9959
+      }
+    },
+    {
+      "category": "non_maize_other_plants",
+      "is_maize": false,
+      "expected_disease": null,
+      "path": "non_maize_other_plants/006.jpg",
+      "source": "inaturalist",
+      "title": "Musa acuminata truncata (obs 7127784)",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/9171603/medium.jpg",
+      "pred_5_idx": 1,
+      "pred_5_class": "Daun Sehat",
+      "pred_is_maize": true,
+      "p_maize": 0.745,
+      "p_non_maize": 0.255,
+      "pred_disease": "Daun Sehat",
+      "max_maize_prob": 0.7212,
+      "disease_cond_conf": 0.968,
+      "probs": {
+        "Bercak Daun": 0.013,
+        "Daun Sehat": 0.7212,
+        "Hawar Daun": 0.0072,
+        "Karat Daun": 0.0036,
+        "Non-Maize": 0.255
+      },
+      "raw_probs": {
+        "Bercak Daun": 0.0045,
+        "Daun Sehat": 0.7856,
+        "Hawar Daun": 0.0021,
+        "Karat Daun": 0.0009,
+        "Non-Maize": 0.2069
+      }
+    },
+    {
+      "category": "non_maize_other_plants",
+      "is_maize": false,
+      "expected_disease": null,
+      "path": "non_maize_other_plants/007.jpg",
+      "source": "inaturalist",
+      "title": "Musa acuminata (obs 58312090)",
+      "url": "https://static.inaturalist.org/photos/93086422/medium.jpeg",
+      "pred_5_idx": 1,
+      "pred_5_class": "Daun Sehat",
+      "pred_is_maize": true,
+      "p_maize": 0.8885,
+      "p_non_maize": 0.1115,
+      "pred_disease": "Daun Sehat",
+      "max_maize_prob": 0.8771,
+      "disease_cond_conf": 0.9872,
+      "probs": {
+        "Bercak Daun": 0.002,
+        "Daun Sehat": 0.8771,
+        "Hawar Daun": 0.0083,
+        "Karat Daun": 0.001,
+        "Non-Maize": 0.1115
+      },
+      "raw_probs": {
+        "Bercak Daun": 0.0004,
+        "Daun Sehat": 0.9311,
+        "Hawar Daun": 0.0024,
+        "Karat Daun": 0.0002,
+        "Non-Maize": 0.066
+      }
+    },
+    {
+      "category": "non_maize_other_plants",
+      "is_maize": false,
+      "expected_disease": null,
+      "path": "non_maize_other_plants/008.jpg",
+      "source": "inaturalist",
+      "title": "Musa \u00d7 paradisiaca (obs 244247701)",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/435666756/medium.jpeg",
+      "pred_5_idx": 4,
+      "pred_5_class": "Non-Maize",
+      "pred_is_maize": false,
+      "p_maize": 0.1691,
+      "p_non_maize": 0.8309,
+      "pred_disease": "Daun Sehat",
+      "max_maize_prob": 0.1208,
+      "disease_cond_conf": 0.7144,
+      "probs": {
+        "Bercak Daun": 0.0034,
+        "Daun Sehat": 0.1208,
+        "Hawar Daun": 0.0392,
+        "Karat Daun": 0.0057,
+        "Non-Maize": 0.8309
+      },
+      "raw_probs": {
+        "Bercak Daun": 0.0008,
+        "Daun Sehat": 0.0761,
+        "Hawar Daun": 0.0179,
+        "Karat Daun": 0.0015,
+        "Non-Maize": 0.9037
+      }
+    },
+    {
+      "category": "non_maize_other_plants",
+      "is_maize": false,
+      "expected_disease": null,
+      "path": "non_maize_other_plants/009.jpg",
+      "source": "inaturalist",
+      "title": "Musa acuminata (obs 116784276)",
+      "url": "https://static.inaturalist.org/photos/197165383/medium.jpg",
+      "pred_5_idx": 4,
+      "pred_5_class": "Non-Maize",
+      "pred_is_maize": false,
+      "p_maize": 0.0716,
+      "p_non_maize": 0.9284,
+      "pred_disease": "Daun Sehat",
+      "max_maize_prob": 0.0578,
+      "disease_cond_conf": 0.8066,
+      "probs": {
+        "Bercak Daun": 0.0088,
+        "Daun Sehat": 0.0578,
+        "Hawar Daun": 0.0038,
+        "Karat Daun": 0.0012,
+        "Non-Maize": 0.9284
+      },
+      "raw_probs": {
+        "Bercak Daun": 0.0025,
+        "Daun Sehat": 0.0274,
+        "Hawar Daun": 0.0008,
+        "Karat Daun": 0.0002,
+        "Non-Maize": 0.9691
+      }
+    },
+    {
+      "category": "non_maize_other_plants",
+      "is_maize": false,
+      "expected_disease": null,
+      "path": "non_maize_other_plants/010.jpg",
+      "source": "inaturalist",
+      "title": "Musa \u00d7 paradisiaca (obs 90623792)",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/149797930/medium.jpg",
+      "pred_5_idx": 1,
+      "pred_5_class": "Daun Sehat",
+      "pred_is_maize": true,
+      "p_maize": 0.5945,
+      "p_non_maize": 0.4055,
+      "pred_disease": "Daun Sehat",
+      "max_maize_prob": 0.5043,
+      "disease_cond_conf": 0.8483,
+      "probs": {
+        "Bercak Daun": 0.0784,
+        "Daun Sehat": 0.5043,
+        "Hawar Daun": 0.0084,
+        "Karat Daun": 0.0034,
+        "Non-Maize": 0.4055
+      },
+      "raw_probs": {
+        "Bercak Daun": 0.0495,
+        "Daun Sehat": 0.5392,
+        "Hawar Daun": 0.0028,
+        "Karat Daun": 0.0009,
+        "Non-Maize": 0.4076
+      }
+    },
+    {
+      "category": "non_maize_other_plants",
+      "is_maize": false,
+      "expected_disease": null,
+      "path": "non_maize_other_plants/011.jpg",
+      "source": "inaturalist",
+      "title": "Taraxacum officinale (obs 26529018)",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/41201675/medium.jpeg",
+      "pred_5_idx": 2,
+      "pred_5_class": "Hawar Daun",
+      "pred_is_maize": true,
+      "p_maize": 0.9841,
+      "p_non_maize": 0.0159,
+      "pred_disease": "Hawar Daun",
+      "max_maize_prob": 0.9071,
+      "disease_cond_conf": 0.9217,
+      "probs": {
+        "Bercak Daun": 0.021,
+        "Daun Sehat": 0.0386,
+        "Hawar Daun": 0.9071,
+        "Karat Daun": 0.0175,
+        "Non-Maize": 0.0159
+      },
+      "raw_probs": {
+        "Bercak Daun": 0.0077,
+        "Daun Sehat": 0.0167,
+        "Hawar Daun": 0.9642,
+        "Karat Daun": 0.0061,
+        "Non-Maize": 0.0054
+      }
+    },
+    {
+      "category": "non_maize_green_clutter",
+      "is_maize": false,
+      "expected_disease": null,
+      "path": "non_maize_green_clutter/000.jpg",
+      "source": "wikimedia",
+      "title": "File:Deer tongue grass, close up, md, upper marlboro 2014-06-04-11.40.00 ZS PMax (14360453796).jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Deer_tongue_grass%2C_close_up%2C_md%2C_upper_marlboro_2014-06-04-11.40.00_ZS_PMax_%2814360453796%29.jpg/960px-Deer_tongue_grass%2C_close_up%2C_md%2C_upper_marlboro_2014-06-04-11.40.00_ZS_PMax_%2814360453796%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "pred_5_idx": 1,
+      "pred_5_class": "Daun Sehat",
+      "pred_is_maize": true,
+      "p_maize": 0.975,
+      "p_non_maize": 0.025,
+      "pred_disease": "Daun Sehat",
+      "max_maize_prob": 0.7106,
+      "disease_cond_conf": 0.7289,
+      "probs": {
+        "Bercak Daun": 0.0017,
+        "Daun Sehat": 0.7106,
+        "Hawar Daun": 0.1525,
+        "Karat Daun": 0.1102,
+        "Non-Maize": 0.025
+      },
+      "raw_probs": {
+        "Bercak Daun": 0.0003,
+        "Daun Sehat": 0.8037,
+        "Hawar Daun": 0.1115,
+        "Karat Daun": 0.0735,
+        "Non-Maize": 0.011
+      }
+    },
+    {
+      "category": "non_maize_green_clutter",
+      "is_maize": false,
+      "expected_disease": null,
+      "path": "non_maize_green_clutter/001.jpg",
+      "source": "wikimedia",
+      "title": "File:Tiger striping grass.png",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Tiger_striping_grass.png/960px-Tiger_striping_grass.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "pred_5_idx": 4,
+      "pred_5_class": "Non-Maize",
+      "pred_is_maize": false,
+      "p_maize": 0.4641,
+      "p_non_maize": 0.5359,
+      "pred_disease": "Bercak Daun",
+      "max_maize_prob": 0.2375,
+      "disease_cond_conf": 0.5117,
+      "probs": {
+        "Bercak Daun": 0.2375,
+        "Daun Sehat": 0.0875,
+        "Hawar Daun": 0.0957,
+        "Karat Daun": 0.0434,
+        "Non-Maize": 0.5359
+      },
+      "raw_probs": {
+        "Bercak Daun": 0.22,
+        "Daun Sehat": 0.0611,
+        "Hawar Daun": 0.0685,
+        "Karat Daun": 0.0248,
+        "Non-Maize": 0.6255
+      }
+    },
+    {
+      "category": "non_maize_green_clutter",
+      "is_maize": false,
+      "expected_disease": null,
+      "path": "non_maize_green_clutter/002.jpg",
+      "source": "wikimedia",
+      "title": "File:Green wall of texture (311512588).jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Green_wall_of_texture_%28311512588%29.jpg/960px-Green_wall_of_texture_%28311512588%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "pred_5_idx": 0,
+      "pred_5_class": "Bercak Daun",
+      "pred_is_maize": true,
+      "p_maize": 0.8629,
+      "p_non_maize": 0.1371,
+      "pred_disease": "Bercak Daun",
+      "max_maize_prob": 0.4432,
+      "disease_cond_conf": 0.5137,
+      "probs": {
+        "Bercak Daun": 0.4432,
+        "Daun Sehat": 0.0122,
+        "Hawar Daun": 0.2583,
+        "Karat Daun": 0.1491,
+        "Non-Maize": 0.1371
+      },
+      "raw_probs": {
+        "Bercak Daun": 0.5054,
+        "Daun Sehat": 0.005,
+        "Hawar Daun": 0.2527,
+        "Karat Daun": 0.1248,
+        "Non-Maize": 0.112
+      }
+    },
+    {
+      "category": "non_maize_green_clutter",
+      "is_maize": false,
+      "expected_disease": null,
+      "path": "non_maize_green_clutter/003.jpg",
+      "source": "wikimedia",
+      "title": "File:Surfaces painted brick in a basement.JPG",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Surfaces_painted_brick_in_a_basement.JPG/960px-Surfaces_painted_brick_in_a_basement.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "pred_5_idx": 2,
+      "pred_5_class": "Hawar Daun",
+      "pred_is_maize": true,
+      "p_maize": 0.8028,
+      "p_non_maize": 0.1972,
+      "pred_disease": "Hawar Daun",
+      "max_maize_prob": 0.3684,
+      "disease_cond_conf": 0.4589,
+      "probs": {
+        "Bercak Daun": 0.0132,
+        "Daun Sehat": 0.3653,
+        "Hawar Daun": 0.3684,
+        "Karat Daun": 0.0559,
+        "Non-Maize": 0.1972
+      },
+      "raw_probs": {
+        "Bercak Daun": 0.0055,
+        "Daun Sehat": 0.3894,
+        "Hawar Daun": 0.3936,
+        "Karat Daun": 0.035,
+        "Non-Maize": 0.1765
+      }
+    },
+    {
+      "category": "non_maize_green_clutter",
+      "is_maize": false,
+      "expected_disease": null,
+      "path": "non_maize_green_clutter/005.jpg",
+      "source": "wikimedia",
+      "title": "File:A close-up texture of green Bryum argenteum, silvergreen bryum moss or silvery thread moss.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/A_close-up_texture_of_green_Bryum_argenteum%2C_silvergreen_bryum_moss_or_silvery_thread_moss.jpg/960px-A_close-up_texture_of_green_Bryum_argenteum%2C_silvergreen_bryum_moss_or_silvery_thread_moss.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "pred_5_idx": 4,
+      "pred_5_class": "Non-Maize",
+      "pred_is_maize": false,
+      "p_maize": 0.0794,
+      "p_non_maize": 0.9206,
+      "pred_disease": "Bercak Daun",
+      "max_maize_prob": 0.0535,
+      "disease_cond_conf": 0.6739,
+      "probs": {
+        "Bercak Daun": 0.0535,
+        "Daun Sehat": 0.0028,
+        "Hawar Daun": 0.0017,
+        "Karat Daun": 0.0214,
+        "Non-Maize": 0.9206
+      },
+      "raw_probs": {
+        "Bercak Daun": 0.025,
+        "Daun Sehat": 0.0006,
+        "Hawar Daun": 0.0003,
+        "Karat Daun": 0.0077,
+        "Non-Maize": 0.9664
+      }
+    },
+    {
+      "category": "non_maize_green_clutter",
+      "is_maize": false,
+      "expected_disease": null,
+      "path": "non_maize_green_clutter/006.jpg",
+      "source": "wikimedia",
+      "title": "File:A fallen log with green moss.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/A_fallen_log_with_green_moss.jpg/960px-A_fallen_log_with_green_moss.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "pred_5_idx": 4,
+      "pred_5_class": "Non-Maize",
+      "pred_is_maize": false,
+      "p_maize": 0.0226,
+      "p_non_maize": 0.9774,
+      "pred_disease": "Daun Sehat",
+      "max_maize_prob": 0.0185,
+      "disease_cond_conf": 0.8188,
+      "probs": {
+        "Bercak Daun": 0.0025,
+        "Daun Sehat": 0.0185,
+        "Hawar Daun": 0.0005,
+        "Karat Daun": 0.0011,
+        "Non-Maize": 0.9774
+      },
+      "raw_probs": {
+        "Bercak Daun": 0.0005,
+        "Daun Sehat": 0.0061,
+        "Hawar Daun": 0.0001,
+        "Karat Daun": 0.0002,
+        "Non-Maize": 0.9932
+      }
+    },
+    {
+      "category": "non_maize_green_clutter",
+      "is_maize": false,
+      "expected_disease": null,
+      "path": "non_maize_green_clutter/007.jpg",
+      "source": "wikimedia",
+      "title": "File:A moss-covered tree, forest scene.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/A_moss-covered_tree%2C_forest_scene.jpg/960px-A_moss-covered_tree%2C_forest_scene.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "pred_5_idx": 1,
+      "pred_5_class": "Daun Sehat",
+      "pred_is_maize": true,
+      "p_maize": 0.9123,
+      "p_non_maize": 0.0877,
+      "pred_disease": "Daun Sehat",
+      "max_maize_prob": 0.7554,
+      "disease_cond_conf": 0.828,
+      "probs": {
+        "Bercak Daun": 0.0703,
+        "Daun Sehat": 0.7554,
+        "Hawar Daun": 0.0271,
+        "Karat Daun": 0.0595,
+        "Non-Maize": 0.0877
+      },
+      "raw_probs": {
+        "Bercak Daun": 0.0408,
+        "Daun Sehat": 0.86,
+        "Hawar Daun": 0.012,
+        "Karat Daun": 0.0329,
+        "Non-Maize": 0.0542
+      }
+    },
+    {
+      "category": "non_maize_green_clutter",
+      "is_maize": false,
+      "expected_disease": null,
+      "path": "non_maize_green_clutter/008.jpg",
+      "source": "wikimedia",
+      "title": "File:A moss-covered tree trunk.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/A_moss-covered_tree_trunk.jpg/960px-A_moss-covered_tree_trunk.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "pred_5_idx": 3,
+      "pred_5_class": "Karat Daun",
+      "pred_is_maize": true,
+      "p_maize": 0.7225,
+      "p_non_maize": 0.2775,
+      "pred_disease": "Karat Daun",
+      "max_maize_prob": 0.4189,
+      "disease_cond_conf": 0.5798,
+      "probs": {
+        "Bercak Daun": 0.0247,
+        "Daun Sehat": 0.0164,
+        "Hawar Daun": 0.2625,
+        "Karat Daun": 0.4189,
+        "Non-Maize": 0.2775
+      },
+      "raw_probs": {
+        "Bercak Daun": 0.0121,
+        "Daun Sehat": 0.0072,
+        "Hawar Daun": 0.2517,
+        "Karat Daun": 0.4587,
+        "Non-Maize": 0.2703
+      }
+    },
+    {
+      "category": "non_maize_green_clutter",
+      "is_maize": false,
+      "expected_disease": null,
+      "path": "non_maize_green_clutter/009.jpg",
+      "source": "wikimedia",
+      "title": "File:Close-up of Tree Bark with Moss and Lichen.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/e/e0/Close-up_of_Tree_Bark_with_Moss_and_Lichen.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "pred_5_idx": 4,
+      "pred_5_class": "Non-Maize",
+      "pred_is_maize": false,
+      "p_maize": 0.0642,
+      "p_non_maize": 0.9358,
+      "pred_disease": "Hawar Daun",
+      "max_maize_prob": 0.0276,
+      "disease_cond_conf": 0.4302,
+      "probs": {
+        "Bercak Daun": 0.0254,
+        "Daun Sehat": 0.008,
+        "Hawar Daun": 0.0276,
+        "Karat Daun": 0.0032,
+        "Non-Maize": 0.9358
+      },
+      "raw_probs": {
+        "Bercak Daun": 0.0096,
+        "Daun Sehat": 0.0022,
+        "Hawar Daun": 0.0106,
+        "Karat Daun": 0.0007,
+        "Non-Maize": 0.977
+      }
+    },
+    {
+      "category": "non_maize_general",
+      "is_maize": false,
+      "expected_disease": null,
+      "path": "non_maize_general/000.jpg",
+      "source": "wikimedia",
+      "title": "File:Araceyi.JPG",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Araceyi.JPG/960px-Araceyi.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "pred_5_idx": 4,
+      "pred_5_class": "Non-Maize",
+      "pred_is_maize": false,
+      "p_maize": 0.3945,
+      "p_non_maize": 0.6055,
+      "pred_disease": "Daun Sehat",
+      "max_maize_prob": 0.3424,
+      "disease_cond_conf": 0.8679,
+      "probs": {
+        "Bercak Daun": 0.0445,
+        "Daun Sehat": 0.3424,
+        "Hawar Daun": 0.0039,
+        "Karat Daun": 0.0037,
+        "Non-Maize": 0.6055
+      },
+      "raw_probs": {
+        "Bercak Daun": 0.0231,
+        "Daun Sehat": 0.3166,
+        "Hawar Daun": 0.001,
+        "Karat Daun": 0.001,
+        "Non-Maize": 0.6583
+      }
+    },
+    {
+      "category": "non_maize_general",
+      "is_maize": false,
+      "expected_disease": null,
+      "path": "non_maize_general/001.jpg",
+      "source": "wikimedia",
+      "title": "File:Hand in hand with dad (Unsplash).jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Hand_in_hand_with_dad_%28Unsplash%29.jpg/960px-Hand_in_hand_with_dad_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "pred_5_idx": 4,
+      "pred_5_class": "Non-Maize",
+      "pred_is_maize": false,
+      "p_maize": 0.0819,
+      "p_non_maize": 0.9181,
+      "pred_disease": "Hawar Daun",
+      "max_maize_prob": 0.0429,
+      "disease_cond_conf": 0.5238,
+      "probs": {
+        "Bercak Daun": 0.0191,
+        "Daun Sehat": 0.0167,
+        "Hawar Daun": 0.0429,
+        "Karat Daun": 0.0031,
+        "Non-Maize": 0.9181
+      },
+      "raw_probs": {
+        "Bercak Daun": 0.0067,
+        "Daun Sehat": 0.0057,
+        "Hawar Daun": 0.019,
+        "Karat Daun": 0.0007,
+        "Non-Maize": 0.968
+      }
+    },
+    {
+      "category": "non_maize_general",
+      "is_maize": false,
+      "expected_disease": null,
+      "path": "non_maize_general/002.jpg",
+      "source": "wikimedia",
+      "title": "File:Ibuprofen tablets in palm of hand.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Ibuprofen_tablets_in_palm_of_hand.jpg/960px-Ibuprofen_tablets_in_palm_of_hand.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "pred_5_idx": 4,
+      "pred_5_class": "Non-Maize",
+      "pred_is_maize": false,
+      "p_maize": 0.5019,
+      "p_non_maize": 0.4981,
+      "pred_disease": "Hawar Daun",
+      "max_maize_prob": 0.4571,
+      "disease_cond_conf": 0.9107,
+      "probs": {
+        "Bercak Daun": 0.0065,
+        "Daun Sehat": 0.0311,
+        "Hawar Daun": 0.4571,
+        "Karat Daun": 0.0072,
+        "Non-Maize": 0.4981
+      },
+      "raw_probs": {
+        "Bercak Daun": 0.002,
+        "Daun Sehat": 0.0147,
+        "Hawar Daun": 0.4635,
+        "Karat Daun": 0.0023,
+        "Non-Maize": 0.5175
+      }
+    },
+    {
+      "category": "non_maize_general",
+      "is_maize": false,
+      "expected_disease": null,
+      "path": "non_maize_general/003.jpg",
+      "source": "wikimedia",
+      "title": "File:JfHands0004aPalmsfvf.JPG",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/JfHands0004aPalmsfvf.JPG/960px-JfHands0004aPalmsfvf.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "pred_5_idx": 4,
+      "pred_5_class": "Non-Maize",
+      "pred_is_maize": false,
+      "p_maize": 0.179,
+      "p_non_maize": 0.821,
+      "pred_disease": "Hawar Daun",
+      "max_maize_prob": 0.135,
+      "disease_cond_conf": 0.754,
+      "probs": {
+        "Bercak Daun": 0.0127,
+        "Daun Sehat": 0.0284,
+        "Hawar Daun": 0.135,
+        "Karat Daun": 0.003,
+        "Non-Maize": 0.821
+      },
+      "raw_probs": {
+        "Bercak Daun": 0.0042,
+        "Daun Sehat": 0.0119,
+        "Hawar Daun": 0.0882,
+        "Karat Daun": 0.0007,
+        "Non-Maize": 0.895
+      }
+    },
+    {
+      "category": "non_maize_general",
+      "is_maize": false,
+      "expected_disease": null,
+      "path": "non_maize_general/004.jpg",
+      "source": "wikimedia",
+      "title": "File:JfHands0005closefvf.JPG",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/JfHands0005closefvf.JPG/960px-JfHands0005closefvf.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "pred_5_idx": 2,
+      "pred_5_class": "Hawar Daun",
+      "pred_is_maize": true,
+      "p_maize": 0.7666,
+      "p_non_maize": 0.2334,
+      "pred_disease": "Hawar Daun",
+      "max_maize_prob": 0.4154,
+      "disease_cond_conf": 0.5418,
+      "probs": {
+        "Bercak Daun": 0.0785,
+        "Daun Sehat": 0.2681,
+        "Hawar Daun": 0.4154,
+        "Karat Daun": 0.0047,
+        "Non-Maize": 0.2334
+      },
+      "raw_probs": {
+        "Bercak Daun": 0.0544,
+        "Daun Sehat": 0.2629,
+        "Hawar Daun": 0.4612,
+        "Karat Daun": 0.0015,
+        "Non-Maize": 0.2201
+      }
+    },
+    {
+      "category": "non_maize_general",
+      "is_maize": false,
+      "expected_disease": null,
+      "path": "non_maize_general/005.jpg",
+      "source": "wikimedia",
+      "title": "File:Dirt.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Dirt.jpg/960px-Dirt.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "pred_5_idx": 4,
+      "pred_5_class": "Non-Maize",
+      "pred_is_maize": false,
+      "p_maize": 0.1151,
+      "p_non_maize": 0.8849,
+      "pred_disease": "Karat Daun",
+      "max_maize_prob": 0.0973,
+      "disease_cond_conf": 0.8458,
+      "probs": {
+        "Bercak Daun": 0.005,
+        "Daun Sehat": 0.0053,
+        "Hawar Daun": 0.0074,
+        "Karat Daun": 0.0973,
+        "Non-Maize": 0.8849
+      },
+      "raw_probs": {
+        "Bercak Daun": 0.0012,
+        "Daun Sehat": 0.0013,
+        "Hawar Daun": 0.002,
+        "Karat Daun": 0.0553,
+        "Non-Maize": 0.9401
+      }
+    },
+    {
+      "category": "non_maize_general",
+      "is_maize": false,
+      "expected_disease": null,
+      "path": "non_maize_general/006.jpg",
+      "source": "wikimedia",
+      "title": "File:Ground079L 8K-PNG AmbientOcclusion.png",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Ground079L_8K-PNG_AmbientOcclusion.png/960px-Ground079L_8K-PNG_AmbientOcclusion.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "pred_5_idx": 4,
+      "pred_5_class": "Non-Maize",
+      "pred_is_maize": false,
+      "p_maize": 0.0475,
+      "p_non_maize": 0.9525,
+      "pred_disease": "Karat Daun",
+      "max_maize_prob": 0.0233,
+      "disease_cond_conf": 0.4903,
+      "probs": {
+        "Bercak Daun": 0.0155,
+        "Daun Sehat": 0.0041,
+        "Hawar Daun": 0.0046,
+        "Karat Daun": 0.0233,
+        "Non-Maize": 0.9525
+      },
+      "raw_probs": {
+        "Bercak Daun": 0.005,
+        "Daun Sehat": 0.0009,
+        "Hawar Daun": 0.0011,
+        "Karat Daun": 0.0084,
+        "Non-Maize": 0.9847
+      }
+    },
+    {
+      "category": "non_maize_general",
+      "is_maize": false,
+      "expected_disease": null,
+      "path": "non_maize_general/007.jpg",
+      "source": "wikimedia",
+      "title": "File:Ground079L 8K-PNG Color.png",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Ground079L_8K-PNG_Color.png/960px-Ground079L_8K-PNG_Color.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "pred_5_idx": 4,
+      "pred_5_class": "Non-Maize",
+      "pred_is_maize": false,
+      "p_maize": 0.1631,
+      "p_non_maize": 0.8369,
+      "pred_disease": "Bercak Daun",
+      "max_maize_prob": 0.0823,
+      "disease_cond_conf": 0.5044,
+      "probs": {
+        "Bercak Daun": 0.0823,
+        "Daun Sehat": 0.0608,
+        "Hawar Daun": 0.0137,
+        "Karat Daun": 0.0064,
+        "Non-Maize": 0.8369
+      },
+      "raw_probs": {
+        "Bercak Daun": 0.0466,
+        "Daun Sehat": 0.0316,
+        "Hawar Daun": 0.0047,
+        "Karat Daun": 0.0018,
+        "Non-Maize": 0.9154
+      }
+    },
+    {
+      "category": "non_maize_general",
+      "is_maize": false,
+      "expected_disease": null,
+      "path": "non_maize_general/008.jpg",
+      "source": "wikimedia",
+      "title": "File:Ground079L 8K-PNG Displacement.png",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Ground079L_8K-PNG_Displacement.png/960px-Ground079L_8K-PNG_Displacement.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "pred_5_idx": 4,
+      "pred_5_class": "Non-Maize",
+      "pred_is_maize": false,
+      "p_maize": 0.0665,
+      "p_non_maize": 0.9335,
+      "pred_disease": "Hawar Daun",
+      "max_maize_prob": 0.0258,
+      "disease_cond_conf": 0.3876,
+      "probs": {
+        "Bercak Daun": 0.0105,
+        "Daun Sehat": 0.0082,
+        "Hawar Daun": 0.0258,
+        "Karat Daun": 0.022,
+        "Non-Maize": 0.9335
+      },
+      "raw_probs": {
+        "Bercak Daun": 0.0031,
+        "Daun Sehat": 0.0022,
+        "Hawar Daun": 0.0097,
+        "Karat Daun": 0.0079,
+        "Non-Maize": 0.977
+      }
+    },
+    {
+      "category": "non_maize_general",
+      "is_maize": false,
+      "expected_disease": null,
+      "path": "non_maize_general/009.jpg",
+      "source": "wikimedia",
+      "title": "File:Ground079L 8K-PNG NormalGL.png",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Ground079L_8K-PNG_NormalGL.png/960px-Ground079L_8K-PNG_NormalGL.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "pred_5_idx": 4,
+      "pred_5_class": "Non-Maize",
+      "pred_is_maize": false,
+      "p_maize": 0.3094,
+      "p_non_maize": 0.6906,
+      "pred_disease": "Daun Sehat",
+      "max_maize_prob": 0.2448,
+      "disease_cond_conf": 0.7911,
+      "probs": {
+        "Bercak Daun": 0.0254,
+        "Daun Sehat": 0.2448,
+        "Hawar Daun": 0.0279,
+        "Karat Daun": 0.0113,
+        "Non-Maize": 0.6906
+      },
+      "raw_probs": {
+        "Bercak Daun": 0.0111,
+        "Daun Sehat": 0.2032,
+        "Hawar Daun": 0.0125,
+        "Karat Daun": 0.0039,
+        "Non-Maize": 0.7693
+      }
+    },
+    {
+      "category": "non_maize_general",
+      "is_maize": false,
+      "expected_disease": null,
+      "path": "non_maize_general/010.jpg",
+      "source": "wikimedia",
+      "title": "File:1128-1\u8a5e\u5178\u5efa\u7f6e\u6703\u8b70.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/1128-1%E8%A9%9E%E5%85%B8%E5%BB%BA%E7%BD%AE%E6%9C%83%E8%AD%B0.jpg/960px-1128-1%E8%A9%9E%E5%85%B8%E5%BB%BA%E7%BD%AE%E6%9C%83%E8%AD%B0.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "pred_5_idx": 1,
+      "pred_5_class": "Daun Sehat",
+      "pred_is_maize": true,
+      "p_maize": 0.648,
+      "p_non_maize": 0.352,
+      "pred_disease": "Daun Sehat",
+      "max_maize_prob": 0.3814,
+      "disease_cond_conf": 0.5885,
+      "probs": {
+        "Bercak Daun": 0.2351,
+        "Daun Sehat": 0.3814,
+        "Hawar Daun": 0.0305,
+        "Karat Daun": 0.0011,
+        "Non-Maize": 0.352
+      },
+      "raw_probs": {
+        "Bercak Daun": 0.2168,
+        "Daun Sehat": 0.4034,
+        "Hawar Daun": 0.0157,
+        "Karat Daun": 0.0002,
+        "Non-Maize": 0.3639
+      }
+    },
+    {
+      "category": "non_maize_general",
+      "is_maize": false,
+      "expected_disease": null,
+      "path": "non_maize_general/011.jpg",
+      "source": "wikimedia",
+      "title": "File:Aerial view of woman using computer laptop and a smartphone on wooden table (40640189245).jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Aerial_view_of_woman_using_computer_laptop_and_a_smartphone_on_wooden_table_%2840640189245%29.jpg/960px-Aerial_view_of_woman_using_computer_laptop_and_a_smartphone_on_wooden_table_%2840640189245%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "pred_5_idx": 4,
+      "pred_5_class": "Non-Maize",
+      "pred_is_maize": false,
+      "p_maize": 0.3198,
+      "p_non_maize": 0.6802,
+      "pred_disease": "Hawar Daun",
+      "max_maize_prob": 0.1227,
+      "disease_cond_conf": 0.3838,
+      "probs": {
+        "Bercak Daun": 0.105,
+        "Daun Sehat": 0.0706,
+        "Hawar Daun": 0.1227,
+        "Karat Daun": 0.0215,
+        "Non-Maize": 0.6802
+      },
+      "raw_probs": {
+        "Bercak Daun": 0.0716,
+        "Daun Sehat": 0.043,
+        "Hawar Daun": 0.0875,
+        "Karat Daun": 0.0093,
+        "Non-Maize": 0.7885
+      }
+    },
+    {
+      "category": "maize_healthy",
+      "is_maize": true,
+      "expected_disease": "Daun Sehat",
+      "path": "maize_healthy/006.jpg",
+      "source": "wikimedia",
+      "title": "File:13-Stack 199 Maize 10x obj leaf print.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/13-Stack_199_Maize_10x_obj_leaf_print.jpg/960px-13-Stack_199_Maize_10x_obj_leaf_print.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "pred_5_idx": 4,
+      "pred_5_class": "Non-Maize",
+      "pred_is_maize": false,
+      "p_maize": 0.0812,
+      "p_non_maize": 0.9188,
+      "pred_disease": "Bercak Daun",
+      "max_maize_prob": 0.0429,
+      "disease_cond_conf": 0.5286,
+      "probs": {
+        "Bercak Daun": 0.0429,
+        "Daun Sehat": 0.0245,
+        "Hawar Daun": 0.0067,
+        "Karat Daun": 0.0071,
+        "Non-Maize": 0.9188
+      },
+      "raw_probs": {
+        "Bercak Daun": 0.019,
+        "Daun Sehat": 0.0092,
+        "Hawar Daun": 0.0018,
+        "Karat Daun": 0.0019,
+        "Non-Maize": 0.9682
+      }
+    },
+    {
+      "category": "maize_healthy",
+      "is_maize": true,
+      "expected_disease": "Daun Sehat",
+      "path": "maize_healthy/007.jpg",
+      "source": "wikimedia",
+      "title": "File:13-Stack 200 Maize 40x obj leaf print.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/13-Stack_200_Maize_40x_obj_leaf_print.jpg/960px-13-Stack_200_Maize_40x_obj_leaf_print.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "pred_5_idx": 4,
+      "pred_5_class": "Non-Maize",
+      "pred_is_maize": false,
+      "p_maize": 0.4499,
+      "p_non_maize": 0.5501,
+      "pred_disease": "Bercak Daun",
+      "max_maize_prob": 0.2489,
+      "disease_cond_conf": 0.5532,
+      "probs": {
+        "Bercak Daun": 0.2489,
+        "Daun Sehat": 0.0865,
+        "Hawar Daun": 0.0021,
+        "Karat Daun": 0.1124,
+        "Non-Maize": 0.5501
+      },
+      "raw_probs": {
+        "Bercak Daun": 0.2279,
+        "Daun Sehat": 0.0587,
+        "Hawar Daun": 0.0005,
+        "Karat Daun": 0.0821,
+        "Non-Maize": 0.6308
+      }
+    },
+    {
+      "category": "maize_healthy",
+      "is_maize": true,
+      "expected_disease": "Daun Sehat",
+      "path": "maize_healthy/008.jpg",
+      "source": "wikimedia",
+      "title": "File:Angiosperm Morphology Bulliform Cells in Zea Leaf (37473345411).jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Angiosperm_Morphology_Bulliform_Cells_in_Zea_Leaf_%2837473345411%29.jpg/960px-Angiosperm_Morphology_Bulliform_Cells_in_Zea_Leaf_%2837473345411%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "pred_5_idx": 4,
+      "pred_5_class": "Non-Maize",
+      "pred_is_maize": false,
+      "p_maize": 0.2532,
+      "p_non_maize": 0.7468,
+      "pred_disease": "Hawar Daun",
+      "max_maize_prob": 0.2146,
+      "disease_cond_conf": 0.8476,
+      "probs": {
+        "Bercak Daun": 0.0176,
+        "Daun Sehat": 0.0118,
+        "Hawar Daun": 0.2146,
+        "Karat Daun": 0.0092,
+        "Non-Maize": 0.7468
+      },
+      "raw_probs": {
+        "Bercak Daun": 0.0067,
+        "Daun Sehat": 0.004,
+        "Hawar Daun": 0.1656,
+        "Karat Daun": 0.0029,
+        "Non-Maize": 0.8208
+      }
+    },
+    {
+      "category": "maize_healthy",
+      "is_maize": true,
+      "expected_disease": "Daun Sehat",
+      "path": "maize_healthy/009.jpg",
+      "source": "wikimedia",
+      "title": "File:Angiosperm Morphology Bundle Sheaths in Zea Leaf (36808119403).jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Angiosperm_Morphology_Bundle_Sheaths_in_Zea_Leaf_%2836808119403%29.jpg/960px-Angiosperm_Morphology_Bundle_Sheaths_in_Zea_Leaf_%2836808119403%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "pred_5_idx": 4,
+      "pred_5_class": "Non-Maize",
+      "pred_is_maize": false,
+      "p_maize": 0.1489,
+      "p_non_maize": 0.8511,
+      "pred_disease": "Hawar Daun",
+      "max_maize_prob": 0.1156,
+      "disease_cond_conf": 0.7763,
+      "probs": {
+        "Bercak Daun": 0.0195,
+        "Daun Sehat": 0.0013,
+        "Hawar Daun": 0.1156,
+        "Karat Daun": 0.0125,
+        "Non-Maize": 0.8511
+      },
+      "raw_probs": {
+        "Bercak Daun": 0.0072,
+        "Daun Sehat": 0.0002,
+        "Hawar Daun": 0.0707,
+        "Karat Daun": 0.0041,
+        "Non-Maize": 0.9177
+      }
+    },
+    {
+      "category": "maize_healthy",
+      "is_maize": true,
+      "expected_disease": "Daun Sehat",
+      "path": "maize_healthy/010.jpg",
+      "source": "wikimedia",
+      "title": "File:Angiosperm Morphology Epidermal Trichome in Zea Leaf (37215761090).jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Angiosperm_Morphology_Epidermal_Trichome_in_Zea_Leaf_%2837215761090%29.jpg/960px-Angiosperm_Morphology_Epidermal_Trichome_in_Zea_Leaf_%2837215761090%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "pred_5_idx": 4,
+      "pred_5_class": "Non-Maize",
+      "pred_is_maize": false,
+      "p_maize": 0.3539,
+      "p_non_maize": 0.6461,
+      "pred_disease": "Hawar Daun",
+      "max_maize_prob": 0.2622,
+      "disease_cond_conf": 0.741,
+      "probs": {
+        "Bercak Daun": 0.0446,
+        "Daun Sehat": 0.01,
+        "Hawar Daun": 0.2622,
+        "Karat Daun": 0.0371,
+        "Non-Maize": 0.6461
+      },
+      "raw_probs": {
+        "Bercak Daun": 0.0235,
+        "Daun Sehat": 0.0035,
+        "Hawar Daun": 0.2283,
+        "Karat Daun": 0.0185,
+        "Non-Maize": 0.7262
+      }
+    },
+    {
+      "category": "maize_healthy",
+      "is_maize": true,
+      "expected_disease": "Daun Sehat",
+      "path": "maize_healthy/011.jpg",
+      "source": "wikimedia",
+      "title": "File:Angiosperm Morphology Substomatal Chambers in Zea Leaf (37216538000).jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Angiosperm_Morphology_Substomatal_Chambers_in_Zea_Leaf_%2837216538000%29.jpg/960px-Angiosperm_Morphology_Substomatal_Chambers_in_Zea_Leaf_%2837216538000%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "pred_5_idx": 4,
+      "pred_5_class": "Non-Maize",
+      "pred_is_maize": false,
+      "p_maize": 0.0494,
+      "p_non_maize": 0.9506,
+      "pred_disease": "Hawar Daun",
+      "max_maize_prob": 0.0261,
+      "disease_cond_conf": 0.5288,
+      "probs": {
+        "Bercak Daun": 0.0062,
+        "Daun Sehat": 0.016,
+        "Hawar Daun": 0.0261,
+        "Karat Daun": 0.0011,
+        "Non-Maize": 0.9506
+      },
+      "raw_probs": {
+        "Bercak Daun": 0.0015,
+        "Daun Sehat": 0.0052,
+        "Hawar Daun": 0.0098,
+        "Karat Daun": 0.0002,
+        "Non-Maize": 0.9833
+      }
+    },
+    {
+      "category": "maize_northern_blight",
+      "is_maize": true,
+      "expected_disease": "Hawar Daun",
+      "path": "maize_northern_blight/003.jpg",
+      "source": "wikimedia",
+      "title": "File:Northern corn leaf blight.JPG",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Northern_corn_leaf_blight.JPG/960px-Northern_corn_leaf_blight.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "pred_5_idx": 2,
+      "pred_5_class": "Hawar Daun",
+      "pred_is_maize": true,
+      "p_maize": 0.9716,
+      "p_non_maize": 0.0284,
+      "pred_disease": "Hawar Daun",
+      "max_maize_prob": 0.5579,
+      "disease_cond_conf": 0.5743,
+      "probs": {
+        "Bercak Daun": 0.1629,
+        "Daun Sehat": 0.0803,
+        "Hawar Daun": 0.5579,
+        "Karat Daun": 0.1704,
+        "Non-Maize": 0.0284
+      },
+      "raw_probs": {
+        "Bercak Daun": 0.1347,
+        "Daun Sehat": 0.0543,
+        "Hawar Daun": 0.654,
+        "Karat Daun": 0.1427,
+        "Non-Maize": 0.0143
+      }
+    },
+    {
+      "category": "maize_northern_blight",
+      "is_maize": true,
+      "expected_disease": "Hawar Daun",
+      "path": "maize_northern_blight/005.jpg",
+      "source": "wikimedia",
+      "title": "File:Conidiophore of Exerohilum turcicum2.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/d/da/Conidiophore_of_Exerohilum_turcicum2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "pred_5_idx": 1,
+      "pred_5_class": "Daun Sehat",
+      "pred_is_maize": true,
+      "p_maize": 0.7637,
+      "p_non_maize": 0.2363,
+      "pred_disease": "Daun Sehat",
+      "max_maize_prob": 0.7429,
+      "disease_cond_conf": 0.9728,
+      "probs": {
+        "Bercak Daun": 0.0146,
+        "Daun Sehat": 0.7429,
+        "Hawar Daun": 0.0049,
+        "Karat Daun": 0.0012,
+        "Non-Maize": 0.2363
+      },
+      "raw_probs": {
+        "Bercak Daun": 0.0052,
+        "Daun Sehat": 0.8076,
+        "Hawar Daun": 0.0013,
+        "Karat Daun": 0.0002,
+        "Non-Maize": 0.1857
+      }
+    },
+    {
+      "category": "maize_northern_blight",
+      "is_maize": true,
+      "expected_disease": "Hawar Daun",
+      "path": "maize_northern_blight/006.jpg",
+      "source": "wikimedia",
+      "title": "File:Exserohilum turcicum a1 (1).jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Exserohilum_turcicum_a1_%281%29.jpg/960px-Exserohilum_turcicum_a1_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "pred_5_idx": 2,
+      "pred_5_class": "Hawar Daun",
+      "pred_is_maize": true,
+      "p_maize": 0.9892,
+      "p_non_maize": 0.0108,
+      "pred_disease": "Hawar Daun",
+      "max_maize_prob": 0.4774,
+      "disease_cond_conf": 0.4826,
+      "probs": {
+        "Bercak Daun": 0.0154,
+        "Daun Sehat": 0.3717,
+        "Hawar Daun": 0.4774,
+        "Karat Daun": 0.1247,
+        "Non-Maize": 0.0108
+      },
+      "raw_probs": {
+        "Bercak Daun": 0.0064,
+        "Daun Sehat": 0.377,
+        "Hawar Daun": 0.5198,
+        "Karat Daun": 0.0928,
+        "Non-Maize": 0.004
+      }
+    },
+    {
+      "category": "maize_northern_blight",
+      "is_maize": true,
+      "expected_disease": "Hawar Daun",
+      "path": "maize_northern_blight/007.jpg",
+      "source": "wikimedia",
+      "title": "File:Exserohilum turcicum a1 (2).jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Exserohilum_turcicum_a1_%282%29.jpg/960px-Exserohilum_turcicum_a1_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "pred_5_idx": 2,
+      "pred_5_class": "Hawar Daun",
+      "pred_is_maize": true,
+      "p_maize": 0.9964,
+      "p_non_maize": 0.0036,
+      "pred_disease": "Hawar Daun",
+      "max_maize_prob": 0.8301,
+      "disease_cond_conf": 0.833,
+      "probs": {
+        "Bercak Daun": 0.011,
+        "Daun Sehat": 0.0043,
+        "Hawar Daun": 0.8301,
+        "Karat Daun": 0.151,
+        "Non-Maize": 0.0036
+      },
+      "raw_probs": {
+        "Bercak Daun": 0.0035,
+        "Daun Sehat": 0.001,
+        "Hawar Daun": 0.8943,
+        "Karat Daun": 0.1004,
+        "Non-Maize": 0.0008
+      }
+    },
+    {
+      "category": "maize_northern_blight",
+      "is_maize": true,
+      "expected_disease": "Hawar Daun",
+      "path": "maize_northern_blight/008.jpg",
+      "source": "wikimedia",
+      "title": "File:Exserohilum turcicum on Zea mays.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/1/10/Exserohilum_turcicum_on_Zea_mays.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "pred_5_idx": 3,
+      "pred_5_class": "Karat Daun",
+      "pred_is_maize": true,
+      "p_maize": 0.9898,
+      "p_non_maize": 0.0102,
+      "pred_disease": "Karat Daun",
+      "max_maize_prob": 0.6866,
+      "disease_cond_conf": 0.6937,
+      "probs": {
+        "Bercak Daun": 0.1122,
+        "Daun Sehat": 0.006,
+        "Hawar Daun": 0.1849,
+        "Karat Daun": 0.6866,
+        "Non-Maize": 0.0102
+      },
+      "raw_probs": {
+        "Bercak Daun": 0.0758,
+        "Daun Sehat": 0.0018,
+        "Hawar Daun": 0.1439,
+        "Karat Daun": 0.775,
+        "Non-Maize": 0.0035
+      }
+    },
+    {
+      "category": "maize_northern_blight",
+      "is_maize": true,
+      "expected_disease": "Hawar Daun",
+      "path": "maize_northern_blight/009.jpg",
+      "source": "wikimedia",
+      "title": "File:Helmintosporioza li\u015bci kukurydzy.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Helmintosporioza_li%C5%9Bci_kukurydzy.jpg/960px-Helmintosporioza_li%C5%9Bci_kukurydzy.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "pred_5_idx": 2,
+      "pred_5_class": "Hawar Daun",
+      "pred_is_maize": true,
+      "p_maize": 0.99,
+      "p_non_maize": 0.01,
+      "pred_disease": "Hawar Daun",
+      "max_maize_prob": 0.5707,
+      "disease_cond_conf": 0.5765,
+      "probs": {
+        "Bercak Daun": 0.1675,
+        "Daun Sehat": 0.0221,
+        "Hawar Daun": 0.5707,
+        "Karat Daun": 0.2296,
+        "Non-Maize": 0.01
+      },
+      "raw_probs": {
+        "Bercak Daun": 0.1347,
+        "Daun Sehat": 0.01,
+        "Hawar Daun": 0.6497,
+        "Karat Daun": 0.2019,
+        "Non-Maize": 0.0036
+      }
+    },
+    {
+      "category": "maize_northern_blight",
+      "is_maize": true,
+      "expected_disease": "Hawar Daun",
+      "path": "maize_northern_blight/011.jpg",
+      "source": "wikimedia",
+      "title": "File:Conidiophore of Exerohilum turcicum2.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/d/da/Conidiophore_of_Exerohilum_turcicum2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "pred_5_idx": 1,
+      "pred_5_class": "Daun Sehat",
+      "pred_is_maize": true,
+      "p_maize": 0.7637,
+      "p_non_maize": 0.2363,
+      "pred_disease": "Daun Sehat",
+      "max_maize_prob": 0.7429,
+      "disease_cond_conf": 0.9728,
+      "probs": {
+        "Bercak Daun": 0.0146,
+        "Daun Sehat": 0.7429,
+        "Hawar Daun": 0.0049,
+        "Karat Daun": 0.0012,
+        "Non-Maize": 0.2363
+      },
+      "raw_probs": {
+        "Bercak Daun": 0.0052,
+        "Daun Sehat": 0.8076,
+        "Hawar Daun": 0.0013,
+        "Karat Daun": 0.0002,
+        "Non-Maize": 0.1857
+      }
+    },
+    {
+      "category": "maize_gray_leaf_spot",
+      "is_maize": true,
+      "expected_disease": "Bercak Daun",
+      "path": "maize_gray_leaf_spot/001.jpg",
+      "source": "wikimedia",
+      "title": "File:Disease Cycle Corn Grey Leaf Spot.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/9/9d/Disease_Cycle_Corn_Grey_Leaf_Spot.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "pred_5_idx": 4,
+      "pred_5_class": "Non-Maize",
+      "pred_is_maize": false,
+      "p_maize": 0.1438,
+      "p_non_maize": 0.8562,
+      "pred_disease": "Daun Sehat",
+      "max_maize_prob": 0.1282,
+      "disease_cond_conf": 0.8919,
+      "probs": {
+        "Bercak Daun": 0.0046,
+        "Daun Sehat": 0.1282,
+        "Hawar Daun": 0.0011,
+        "Karat Daun": 0.0098,
+        "Non-Maize": 0.8562
+      },
+      "raw_probs": {
+        "Bercak Daun": 0.0011,
+        "Daun Sehat": 0.0801,
+        "Hawar Daun": 0.0002,
+        "Karat Daun": 0.0029,
+        "Non-Maize": 0.9157
+      }
+    },
+    {
+      "category": "maize_gray_leaf_spot",
+      "is_maize": true,
+      "expected_disease": "Bercak Daun",
+      "path": "maize_gray_leaf_spot/002.jpg",
+      "source": "wikimedia",
+      "title": "File:Gray leaf spot Cercospora zeae-maydis 5465607.png",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/1/12/Gray_leaf_spot_Cercospora_zeae-maydis_5465607.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "pred_5_idx": 0,
+      "pred_5_class": "Bercak Daun",
+      "pred_is_maize": true,
+      "p_maize": 0.9984,
+      "p_non_maize": 0.0016,
+      "pred_disease": "Bercak Daun",
+      "max_maize_prob": 0.7497,
+      "disease_cond_conf": 0.751,
+      "probs": {
+        "Bercak Daun": 0.7497,
+        "Daun Sehat": 0.0265,
+        "Hawar Daun": 0.1565,
+        "Karat Daun": 0.0657,
+        "Non-Maize": 0.0016
+      },
+      "raw_probs": {
+        "Bercak Daun": 0.839,
+        "Daun Sehat": 0.0115,
+        "Hawar Daun": 0.1123,
+        "Karat Daun": 0.0368,
+        "Non-Maize": 0.0003
+      }
+    },
+    {
+      "category": "maize_gray_leaf_spot",
+      "is_maize": true,
+      "expected_disease": "Bercak Daun",
+      "path": "maize_gray_leaf_spot/003.jpg",
+      "source": "wikimedia",
+      "title": "File:A naturalist's wanderings in the Eastern archipelago; a narrative of travel and exploration from 1878 to 1883 (1885) (14782680414).jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/A_naturalist%27s_wanderings_in_the_Eastern_archipelago%3B_a_narrative_of_travel_and_exploration_from_1878_to_1883_%281885%29_%2814782680414%29.jpg/960px-A_naturalist%27s_wanderings_in_the_Eastern_archipelago%3B_a_narrative_of_travel_and_exploration_from_1878_to_1883_%281885%29_%2814782680414%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "pred_5_idx": 4,
+      "pred_5_class": "Non-Maize",
+      "pred_is_maize": false,
+      "p_maize": 0.2136,
+      "p_non_maize": 0.7864,
+      "pred_disease": "Karat Daun",
+      "max_maize_prob": 0.1051,
+      "disease_cond_conf": 0.4918,
+      "probs": {
+        "Bercak Daun": 0.0785,
+        "Daun Sehat": 0.023,
+        "Hawar Daun": 0.007,
+        "Karat Daun": 0.1051,
+        "Non-Maize": 0.7864
+      },
+      "raw_probs": {
+        "Bercak Daun": 0.0456,
+        "Daun Sehat": 0.0094,
+        "Hawar Daun": 0.002,
+        "Karat Daun": 0.0662,
+        "Non-Maize": 0.8768
+      }
+    },
+    {
+      "category": "maize_gray_leaf_spot",
+      "is_maize": true,
+      "expected_disease": "Bercak Daun",
+      "path": "maize_gray_leaf_spot/004.jpg",
+      "source": "wikimedia",
+      "title": "File:Bipolaris zeicola Northern leaf spot of maize UGA0176078.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/a3/Bipolaris_zeicola_Northern_leaf_spot_of_maize_UGA0176078.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "pred_5_idx": 3,
+      "pred_5_class": "Karat Daun",
+      "pred_is_maize": true,
+      "p_maize": 0.7549,
+      "p_non_maize": 0.2451,
+      "pred_disease": "Karat Daun",
+      "max_maize_prob": 0.4355,
+      "disease_cond_conf": 0.5768,
+      "probs": {
+        "Bercak Daun": 0.035,
+        "Daun Sehat": 0.2636,
+        "Hawar Daun": 0.0209,
+        "Karat Daun": 0.4355,
+        "Non-Maize": 0.2451
+      },
+      "raw_probs": {
+        "Bercak Daun": 0.019,
+        "Daun Sehat": 0.2545,
+        "Hawar Daun": 0.0098,
+        "Karat Daun": 0.4848,
+        "Non-Maize": 0.2318
+      }
+    }
+  ],
+  "drive_bercak_records": [
+    {
+      "category": "drive_Bercak Daun",
+      "is_maize": true,
+      "expected_disease": "Bercak Daun",
+      "path": "data/maize dataset/Bercak Daun/Corn_Gray_Spot (1).jpg",
+      "pred_5_idx": 3,
+      "pred_5_class": "Karat Daun",
+      "pred_is_maize": true,
+      "p_maize": 0.9975,
+      "p_non_maize": 0.0025,
+      "pred_disease": "Karat Daun",
+      "max_maize_prob": 0.951,
+      "disease_cond_conf": 0.9534,
+      "probs": {
+        "Bercak Daun": 0.0119,
+        "Daun Sehat": 0.0309,
+        "Hawar Daun": 0.0037,
+        "Karat Daun": 0.951,
+        "Non-Maize": 0.0025
+      },
+      "raw_probs": {
+        "Bercak Daun": 0.0036,
+        "Daun Sehat": 0.0121,
+        "Hawar Daun": 0.0008,
+        "Karat Daun": 0.9831,
+        "Non-Maize": 0.0005
+      }
+    },
+    {
+      "category": "drive_Bercak Daun",
+      "is_maize": true,
+      "expected_disease": "Bercak Daun",
+      "path": "data/maize dataset/Bercak Daun/Corn_Gray_Spot (111).JPG",
+      "pred_5_idx": 0,
+      "pred_5_class": "Bercak Daun",
+      "pred_is_maize": true,
+      "p_maize": 0.9962,
+      "p_non_maize": 0.0038,
+      "pred_disease": "Bercak Daun",
+      "max_maize_prob": 0.9583,
+      "disease_cond_conf": 0.9619,
+      "probs": {
+        "Bercak Daun": 0.9583,
+        "Daun Sehat": 0.0022,
+        "Hawar Daun": 0.0339,
+        "Karat Daun": 0.0019,
+        "Non-Maize": 0.0038
+      },
+      "raw_probs": {
+        "Bercak Daun": 0.985,
+        "Daun Sehat": 0.0004,
+        "Hawar Daun": 0.0135,
+        "Karat Daun": 0.0003,
+        "Non-Maize": 0.0008
+      }
+    },
+    {
+      "category": "drive_Bercak Daun",
+      "is_maize": true,
+      "expected_disease": "Bercak Daun",
+      "path": "data/maize dataset/Bercak Daun/Corn_Gray_Spot (124).JPG",
+      "pred_5_idx": 0,
+      "pred_5_class": "Bercak Daun",
+      "pred_is_maize": true,
+      "p_maize": 0.9958,
+      "p_non_maize": 0.0042,
+      "pred_disease": "Bercak Daun",
+      "max_maize_prob": 0.9638,
+      "disease_cond_conf": 0.9679,
+      "probs": {
+        "Bercak Daun": 0.9638,
+        "Daun Sehat": 0.0059,
+        "Hawar Daun": 0.0242,
+        "Karat Daun": 0.0018,
+        "Non-Maize": 0.0042
+      },
+      "raw_probs": {
+        "Bercak Daun": 0.9886,
+        "Daun Sehat": 0.0014,
+        "Hawar Daun": 0.0087,
+        "Karat Daun": 0.0003,
+        "Non-Maize": 0.0009
+      }
+    },
+    {
+      "category": "drive_Bercak Daun",
+      "is_maize": true,
+      "expected_disease": "Bercak Daun",
+      "path": "data/maize dataset/Bercak Daun/Corn_Gray_Spot (137).JPG",
+      "pred_5_idx": 0,
+      "pred_5_class": "Bercak Daun",
+      "pred_is_maize": true,
+      "p_maize": 0.9986,
+      "p_non_maize": 0.0014,
+      "pred_disease": "Bercak Daun",
+      "max_maize_prob": 0.9867,
+      "disease_cond_conf": 0.9881,
+      "probs": {
+        "Bercak Daun": 0.9867,
+        "Daun Sehat": 0.0022,
+        "Hawar Daun": 0.0066,
+        "Karat Daun": 0.0031,
+        "Non-Maize": 0.0014
+      },
+      "raw_probs": {
+        "Bercak Daun": 0.9972,
+        "Daun Sehat": 0.0004,
+        "Hawar Daun": 0.0016,
+        "Karat Daun": 0.0006,
+        "Non-Maize": 0.0002
+      }
+    },
+    {
+      "category": "drive_Bercak Daun",
+      "is_maize": true,
+      "expected_disease": "Bercak Daun",
+      "path": "data/maize dataset/Bercak Daun/Corn_Gray_Spot (15).jpg",
+      "pred_5_idx": 3,
+      "pred_5_class": "Karat Daun",
+      "pred_is_maize": true,
+      "p_maize": 0.9946,
+      "p_non_maize": 0.0054,
+      "pred_disease": "Karat Daun",
+      "max_maize_prob": 0.97,
+      "disease_cond_conf": 0.9754,
+      "probs": {
+        "Bercak Daun": 0.0091,
+        "Daun Sehat": 0.01,
+        "Hawar Daun": 0.0055,
+        "Karat Daun": 0.97,
+        "Non-Maize": 0.0054
+      },
+      "raw_probs": {
+        "Bercak Daun": 0.0025,
+        "Daun Sehat": 0.0028,
+        "Hawar Daun": 0.0013,
+        "Karat Daun": 0.9922,
+        "Non-Maize": 0.0013
+      }
+    },
+    {
+      "category": "drive_Bercak Daun",
+      "is_maize": true,
+      "expected_disease": "Bercak Daun",
+      "path": "data/maize dataset/Bercak Daun/Corn_Gray_Spot (162).JPG",
+      "pred_5_idx": 0,
+      "pred_5_class": "Bercak Daun",
+      "pred_is_maize": true,
+      "p_maize": 0.9835,
+      "p_non_maize": 0.0165,
+      "pred_disease": "Bercak Daun",
+      "max_maize_prob": 0.9693,
+      "disease_cond_conf": 0.9855,
+      "probs": {
+        "Bercak Daun": 0.9693,
+        "Daun Sehat": 0.0065,
+        "Hawar Daun": 0.0046,
+        "Karat Daun": 0.0032,
+        "Non-Maize": 0.0165
+      },
+      "raw_probs": {
+        "Bercak Daun": 0.9914,
+        "Daun Sehat": 0.0016,
+        "Hawar Daun": 0.001,
+        "Karat Daun": 0.0006,
+        "Non-Maize": 0.0053
+      }
+    },
+    {
+      "category": "drive_Bercak Daun",
+      "is_maize": true,
+      "expected_disease": "Bercak Daun",
+      "path": "data/maize dataset/Bercak Daun/Corn_Gray_Spot (175).jpg",
+      "pred_5_idx": 0,
+      "pred_5_class": "Bercak Daun",
+      "pred_is_maize": true,
+      "p_maize": 0.9954,
+      "p_non_maize": 0.0046,
+      "pred_disease": "Bercak Daun",
+      "max_maize_prob": 0.9774,
+      "disease_cond_conf": 0.982,
+      "probs": {
+        "Bercak Daun": 0.9774,
+        "Daun Sehat": 0.0049,
+        "Hawar Daun": 0.0054,
+        "Karat Daun": 0.0077,
+        "Non-Maize": 0.0046
+      },
+      "raw_probs": {
+        "Bercak Daun": 0.9946,
+        "Daun Sehat": 0.0011,
+        "Hawar Daun": 0.0013,
+        "Karat Daun": 0.002,
+        "Non-Maize": 0.001
+      }
+    },
+    {
+      "category": "drive_Bercak Daun",
+      "is_maize": true,
+      "expected_disease": "Bercak Daun",
+      "path": "data/maize dataset/Bercak Daun/Corn_Gray_Spot (188).JPG",
+      "pred_5_idx": 0,
+      "pred_5_class": "Bercak Daun",
+      "pred_is_maize": true,
+      "p_maize": 0.9955,
+      "p_non_maize": 0.0045,
+      "pred_disease": "Bercak Daun",
+      "max_maize_prob": 0.9805,
+      "disease_cond_conf": 0.985,
+      "probs": {
+        "Bercak Daun": 0.9805,
+        "Daun Sehat": 0.0029,
+        "Hawar Daun": 0.0046,
+        "Karat Daun": 0.0075,
+        "Non-Maize": 0.0045
+      },
+      "raw_probs": {
+        "Bercak Daun": 0.9955,
+        "Daun Sehat": 0.0006,
+        "Hawar Daun": 0.001,
+        "Karat Daun": 0.0019,
+        "Non-Maize": 0.001
+      }
+    },
+    {
+      "category": "drive_Bercak Daun",
+      "is_maize": true,
+      "expected_disease": "Bercak Daun",
+      "path": "data/maize dataset/Bercak Daun/Corn_Gray_Spot (20).jpg",
+      "pred_5_idx": 0,
+      "pred_5_class": "Bercak Daun",
+      "pred_is_maize": true,
+      "p_maize": 0.9945,
+      "p_non_maize": 0.0055,
+      "pred_disease": "Bercak Daun",
+      "max_maize_prob": 0.6848,
+      "disease_cond_conf": 0.6885,
+      "probs": {
+        "Bercak Daun": 0.6848,
+        "Daun Sehat": 0.0058,
+        "Hawar Daun": 0.2888,
+        "Karat Daun": 0.0152,
+        "Non-Maize": 0.0055
+      },
+      "raw_probs": {
+        "Bercak Daun": 0.7452,
+        "Daun Sehat": 0.0016,
+        "Hawar Daun": 0.246,
+        "Karat Daun": 0.0056,
+        "Non-Maize": 0.0015
+      }
+    },
+    {
+      "category": "drive_Bercak Daun",
+      "is_maize": true,
+      "expected_disease": "Bercak Daun",
+      "path": "data/maize dataset/Bercak Daun/Corn_Gray_Spot (212).JPG",
+      "pred_5_idx": 0,
+      "pred_5_class": "Bercak Daun",
+      "pred_is_maize": true,
+      "p_maize": 0.9979,
+      "p_non_maize": 0.0021,
+      "pred_disease": "Bercak Daun",
+      "max_maize_prob": 0.91,
+      "disease_cond_conf": 0.9119,
+      "probs": {
+        "Bercak Daun": 0.91,
+        "Daun Sehat": 0.0017,
+        "Hawar Daun": 0.0832,
+        "Karat Daun": 0.003,
+        "Non-Maize": 0.0021
+      },
+      "raw_probs": {
+        "Bercak Daun": 0.9544,
+        "Daun Sehat": 0.0003,
+        "Hawar Daun": 0.0443,
+        "Karat Daun": 0.0006,
+        "Non-Maize": 0.0004
+      }
+    },
+    {
+      "category": "drive_Bercak Daun",
+      "is_maize": true,
+      "expected_disease": "Bercak Daun",
+      "path": "data/maize dataset/Bercak Daun/Corn_Gray_Spot (225).jpg",
+      "pred_5_idx": 0,
+      "pred_5_class": "Bercak Daun",
+      "pred_is_maize": true,
+      "p_maize": 0.9961,
+      "p_non_maize": 0.0039,
+      "pred_disease": "Bercak Daun",
+      "max_maize_prob": 0.8289,
+      "disease_cond_conf": 0.8321,
+      "probs": {
+        "Bercak Daun": 0.8289,
+        "Daun Sehat": 0.0281,
+        "Hawar Daun": 0.0083,
+        "Karat Daun": 0.1308,
+        "Non-Maize": 0.0039
+      },
+      "raw_probs": {
+        "Bercak Daun": 0.9007,
+        "Daun Sehat": 0.0117,
+        "Hawar Daun": 0.0025,
+        "Karat Daun": 0.0842,
+        "Non-Maize": 0.0009
+      }
+    },
+    {
+      "category": "drive_Bercak Daun",
+      "is_maize": true,
+      "expected_disease": "Bercak Daun",
+      "path": "data/maize dataset/Bercak Daun/Corn_Gray_Spot (238).JPG",
+      "pred_5_idx": 0,
+      "pred_5_class": "Bercak Daun",
+      "pred_is_maize": true,
+      "p_maize": 0.9918,
+      "p_non_maize": 0.0082,
+      "pred_disease": "Bercak Daun",
+      "max_maize_prob": 0.9354,
+      "disease_cond_conf": 0.9431,
+      "probs": {
+        "Bercak Daun": 0.9354,
+        "Daun Sehat": 0.0302,
+        "Hawar Daun": 0.0227,
+        "Karat Daun": 0.0035,
+        "Non-Maize": 0.0082
+      },
+      "raw_probs": {
+        "Bercak Daun": 0.9768,
+        "Daun Sehat": 0.0119,
+        "Hawar Daun": 0.0083,
+        "Karat Daun": 0.0008,
+        "Non-Maize": 0.0022
+      }
+    },
+    {
+      "category": "drive_Bercak Daun",
+      "is_maize": true,
+      "expected_disease": "Bercak Daun",
+      "path": "data/maize dataset/Bercak Daun/Corn_Gray_Spot (250).JPG",
+      "pred_5_idx": 0,
+      "pred_5_class": "Bercak Daun",
+      "pred_is_maize": true,
+      "p_maize": 0.9912,
+      "p_non_maize": 0.0088,
+      "pred_disease": "Bercak Daun",
+      "max_maize_prob": 0.9816,
+      "disease_cond_conf": 0.9904,
+      "probs": {
+        "Bercak Daun": 0.9816,
+        "Daun Sehat": 0.0018,
+        "Hawar Daun": 0.0041,
+        "Karat Daun": 0.0037,
+        "Non-Maize": 0.0088
+      },
+      "raw_probs": {
+        "Bercak Daun": 0.9957,
+        "Daun Sehat": 0.0003,
+        "Hawar Daun": 0.0009,
+        "Karat Daun": 0.0008,
+        "Non-Maize": 0.0024
+      }
+    },
+    {
+      "category": "drive_Bercak Daun",
+      "is_maize": true,
+      "expected_disease": "Bercak Daun",
+      "path": "data/maize dataset/Bercak Daun/Corn_Gray_Spot (263).JPG",
+      "pred_5_idx": 0,
+      "pred_5_class": "Bercak Daun",
+      "pred_is_maize": true,
+      "p_maize": 0.981,
+      "p_non_maize": 0.019,
+      "pred_disease": "Bercak Daun",
+      "max_maize_prob": 0.9521,
+      "disease_cond_conf": 0.9705,
+      "probs": {
+        "Bercak Daun": 0.9521,
+        "Daun Sehat": 0.0237,
+        "Hawar Daun": 0.0015,
+        "Karat Daun": 0.0037,
+        "Non-Maize": 0.019
+      },
+      "raw_probs": {
+        "Bercak Daun": 0.9839,
+        "Daun Sehat": 0.0086,
+        "Hawar Daun": 0.0002,
+        "Karat Daun": 0.0008,
+        "Non-Maize": 0.0065
+      }
+    },
+    {
+      "category": "drive_Bercak Daun",
+      "is_maize": true,
+      "expected_disease": "Bercak Daun",
+      "path": "data/maize dataset/Bercak Daun/Corn_Gray_Spot (276).JPG",
+      "pred_5_idx": 0,
+      "pred_5_class": "Bercak Daun",
+      "pred_is_maize": true,
+      "p_maize": 0.9859,
+      "p_non_maize": 0.0141,
+      "pred_disease": "Bercak Daun",
+      "max_maize_prob": 0.9648,
+      "disease_cond_conf": 0.9785,
+      "probs": {
+        "Bercak Daun": 0.9648,
+        "Daun Sehat": 0.0069,
+        "Hawar Daun": 0.0108,
+        "Karat Daun": 0.0035,
+        "Non-Maize": 0.0141
+      },
+      "raw_probs": {
+        "Bercak Daun": 0.9901,
+        "Daun Sehat": 0.0017,
+        "Hawar Daun": 0.0031,
+        "Karat Daun": 0.0007,
+        "Non-Maize": 0.0044
+      }
+    },
+    {
+      "category": "drive_Bercak Daun",
+      "is_maize": true,
+      "expected_disease": "Bercak Daun",
+      "path": "data/maize dataset/Bercak Daun/Corn_Gray_Spot (289).JPG",
+      "pred_5_idx": 0,
+      "pred_5_class": "Bercak Daun",
+      "pred_is_maize": true,
+      "p_maize": 0.9943,
+      "p_non_maize": 0.0057,
+      "pred_disease": "Bercak Daun",
+      "max_maize_prob": 0.9829,
+      "disease_cond_conf": 0.9886,
+      "probs": {
+        "Bercak Daun": 0.9829,
+        "Daun Sehat": 0.0026,
+        "Hawar Daun": 0.0056,
+        "Karat Daun": 0.0032,
+        "Non-Maize": 0.0057
+      },
+      "raw_probs": {
+        "Bercak Daun": 0.9962,
+        "Daun Sehat": 0.0005,
+        "Hawar Daun": 0.0013,
+        "Karat Daun": 0.0006,
+        "Non-Maize": 0.0014
+      }
+    },
+    {
+      "category": "drive_Bercak Daun",
+      "is_maize": true,
+      "expected_disease": "Bercak Daun",
+      "path": "data/maize dataset/Bercak Daun/Corn_Gray_Spot (300).JPG",
+      "pred_5_idx": 0,
+      "pred_5_class": "Bercak Daun",
+      "pred_is_maize": true,
+      "p_maize": 0.9955,
+      "p_non_maize": 0.0045,
+      "pred_disease": "Bercak Daun",
+      "max_maize_prob": 0.9429,
+      "disease_cond_conf": 0.9471,
+      "probs": {
+        "Bercak Daun": 0.9429,
+        "Daun Sehat": 0.0077,
+        "Hawar Daun": 0.0044,
+        "Karat Daun": 0.0406,
+        "Non-Maize": 0.0045
+      },
+      "raw_probs": {
+        "Bercak Daun": 0.9787,
+        "Daun Sehat": 0.002,
+        "Hawar Daun": 0.001,
+        "Karat Daun": 0.0173,
+        "Non-Maize": 0.001
+      }
+    },
+    {
+      "category": "drive_Bercak Daun",
+      "is_maize": true,
+      "expected_disease": "Bercak Daun",
+      "path": "data/maize dataset/Bercak Daun/Corn_Gray_Spot (313).JPG",
+      "pred_5_idx": 0,
+      "pred_5_class": "Bercak Daun",
+      "pred_is_maize": true,
+      "p_maize": 0.9944,
+      "p_non_maize": 0.0056,
+      "pred_disease": "Bercak Daun",
+      "max_maize_prob": 0.9716,
+      "disease_cond_conf": 0.9771,
+      "probs": {
+        "Bercak Daun": 0.9716,
+        "Daun Sehat": 0.0054,
+        "Hawar Daun": 0.011,
+        "Karat Daun": 0.0063,
+        "Non-Maize": 0.0056
+      },
+      "raw_probs": {
+        "Bercak Daun": 0.9927,
+        "Daun Sehat": 0.0013,
+        "Hawar Daun": 0.0032,
+        "Karat Daun": 0.0015,
+        "Non-Maize": 0.0013
+      }
+    },
+    {
+      "category": "drive_Bercak Daun",
+      "is_maize": true,
+      "expected_disease": "Bercak Daun",
+      "path": "data/maize dataset/Bercak Daun/Corn_Gray_Spot (326).JPG",
+      "pred_5_idx": 0,
+      "pred_5_class": "Bercak Daun",
+      "pred_is_maize": true,
+      "p_maize": 0.9972,
+      "p_non_maize": 0.0028,
+      "pred_disease": "Bercak Daun",
+      "max_maize_prob": 0.9805,
+      "disease_cond_conf": 0.9832,
+      "probs": {
+        "Bercak Daun": 0.9805,
+        "Daun Sehat": 0.0044,
+        "Hawar Daun": 0.0074,
+        "Karat Daun": 0.0049,
+        "Non-Maize": 0.0028
+      },
+      "raw_probs": {
+        "Bercak Daun": 0.9955,
+        "Daun Sehat": 0.001,
+        "Hawar Daun": 0.0019,
+        "Karat Daun": 0.0011,
+        "Non-Maize": 0.0005
+      }
+    },
+    {
+      "category": "drive_Bercak Daun",
+      "is_maize": true,
+      "expected_disease": "Bercak Daun",
+      "path": "data/maize dataset/Bercak Daun/Corn_Gray_Spot (339).JPG",
+      "pred_5_idx": 0,
+      "pred_5_class": "Bercak Daun",
+      "pred_is_maize": true,
+      "p_maize": 0.9961,
+      "p_non_maize": 0.0039,
+      "pred_disease": "Bercak Daun",
+      "max_maize_prob": 0.9861,
+      "disease_cond_conf": 0.9899,
+      "probs": {
+        "Bercak Daun": 0.9861,
+        "Daun Sehat": 0.0045,
+        "Hawar Daun": 0.001,
+        "Karat Daun": 0.0045,
+        "Non-Maize": 0.0039
+      },
+      "raw_probs": {
+        "Bercak Daun": 0.9971,
+        "Daun Sehat": 0.001,
+        "Hawar Daun": 0.0001,
+        "Karat Daun": 0.001,
+        "Non-Maize": 0.0008
+      }
+    },
+    {
+      "category": "drive_Bercak Daun",
+      "is_maize": true,
+      "expected_disease": "Bercak Daun",
+      "path": "data/maize dataset/Bercak Daun/Corn_Gray_Spot (351).JPG",
+      "pred_5_idx": 0,
+      "pred_5_class": "Bercak Daun",
+      "pred_is_maize": true,
+      "p_maize": 0.9642,
+      "p_non_maize": 0.0358,
+      "pred_disease": "Bercak Daun",
+      "max_maize_prob": 0.8836,
+      "disease_cond_conf": 0.9163,
+      "probs": {
+        "Bercak Daun": 0.8836,
+        "Daun Sehat": 0.0172,
+        "Hawar Daun": 0.0435,
+        "Karat Daun": 0.0199,
+        "Non-Maize": 0.0358
+      },
+      "raw_probs": {
+        "Bercak Daun": 0.9512,
+        "Daun Sehat": 0.0061,
+        "Hawar Daun": 0.02,
+        "Karat Daun": 0.0073,
+        "Non-Maize": 0.0155
+      }
+    },
+    {
+      "category": "drive_Bercak Daun",
+      "is_maize": true,
+      "expected_disease": "Bercak Daun",
+      "path": "data/maize dataset/Bercak Daun/Corn_Gray_Spot (364).JPG",
+      "pred_5_idx": 0,
+      "pred_5_class": "Bercak Daun",
+      "pred_is_maize": true,
+      "p_maize": 0.9792,
+      "p_non_maize": 0.0208,
+      "pred_disease": "Bercak Daun",
+      "max_maize_prob": 0.9427,
+      "disease_cond_conf": 0.9628,
+      "probs": {
+        "Bercak Daun": 0.9427,
+        "Daun Sehat": 0.0029,
+        "Hawar Daun": 0.03,
+        "Karat Daun": 0.0036,
+        "Non-Maize": 0.0208
+      },
+      "raw_probs": {
+        "Bercak Daun": 0.9796,
+        "Daun Sehat": 0.0006,
+        "Hawar Daun": 0.0117,
+        "Karat Daun": 0.0008,
+        "Non-Maize": 0.0073
+      }
+    },
+    {
+      "category": "drive_Bercak Daun",
+      "is_maize": true,
+      "expected_disease": "Bercak Daun",
+      "path": "data/maize dataset/Bercak Daun/Corn_Gray_Spot (377).jpg",
+      "pred_5_idx": 0,
+      "pred_5_class": "Bercak Daun",
+      "pred_is_maize": true,
+      "p_maize": 0.9974,
+      "p_non_maize": 0.0026,
+      "pred_disease": "Bercak Daun",
+      "max_maize_prob": 0.9862,
+      "disease_cond_conf": 0.9887,
+      "probs": {
+        "Bercak Daun": 0.9862,
+        "Daun Sehat": 0.0031,
+        "Hawar Daun": 0.0015,
+        "Karat Daun": 0.0067,
+        "Non-Maize": 0.0026
+      },
+      "raw_probs": {
+        "Bercak Daun": 0.997,
+        "Daun Sehat": 0.0006,
+        "Hawar Daun": 0.0002,
+        "Karat Daun": 0.0016,
+        "Non-Maize": 0.0005
+      }
+    },
+    {
+      "category": "drive_Bercak Daun",
+      "is_maize": true,
+      "expected_disease": "Bercak Daun",
+      "path": "data/maize dataset/Bercak Daun/Corn_Gray_Spot (39).jpg",
+      "pred_5_idx": 3,
+      "pred_5_class": "Karat Daun",
+      "pred_is_maize": true,
+      "p_maize": 0.9662,
+      "p_non_maize": 0.0338,
+      "pred_disease": "Karat Daun",
+      "max_maize_prob": 0.6823,
+      "disease_cond_conf": 0.7061,
+      "probs": {
+        "Bercak Daun": 0.0256,
+        "Daun Sehat": 0.0366,
+        "Hawar Daun": 0.2218,
+        "Karat Daun": 0.6823,
+        "Non-Maize": 0.0338
+      },
+      "raw_probs": {
+        "Bercak Daun": 0.0114,
+        "Daun Sehat": 0.018,
+        "Hawar Daun": 0.1824,
+        "Karat Daun": 0.7718,
+        "Non-Maize": 0.0163
+      }
+    },
+    {
+      "category": "drive_Bercak Daun",
+      "is_maize": true,
+      "expected_disease": "Bercak Daun",
+      "path": "data/maize dataset/Bercak Daun/Corn_Gray_Spot (401).JPG",
+      "pred_5_idx": 0,
+      "pred_5_class": "Bercak Daun",
+      "pred_is_maize": true,
+      "p_maize": 0.9928,
+      "p_non_maize": 0.0072,
+      "pred_disease": "Bercak Daun",
+      "max_maize_prob": 0.9611,
+      "disease_cond_conf": 0.9682,
+      "probs": {
+        "Bercak Daun": 0.9611,
+        "Daun Sehat": 0.0018,
+        "Hawar Daun": 0.0155,
+        "Karat Daun": 0.0143,
+        "Non-Maize": 0.0072
+      },
+      "raw_probs": {
+        "Bercak Daun": 0.9884,
+        "Daun Sehat": 0.0003,
+        "Hawar Daun": 0.005,
+        "Karat Daun": 0.0045,
+        "Non-Maize": 0.0019
+      }
+    },
+    {
+      "category": "drive_Bercak Daun",
+      "is_maize": true,
+      "expected_disease": "Bercak Daun",
+      "path": "data/maize dataset/Bercak Daun/Corn_Gray_Spot (414).JPG",
+      "pred_5_idx": 0,
+      "pred_5_class": "Bercak Daun",
+      "pred_is_maize": true,
+      "p_maize": 0.985,
+      "p_non_maize": 0.015,
+      "pred_disease": "Bercak Daun",
+      "max_maize_prob": 0.9612,
+      "disease_cond_conf": 0.9757,
+      "probs": {
+        "Bercak Daun": 0.9612,
+        "Daun Sehat": 0.0128,
+        "Hawar Daun": 0.0077,
+        "Karat Daun": 0.0034,
+        "Non-Maize": 0.015
+      },
+      "raw_probs": {
+        "Bercak Daun": 0.9887,
+        "Daun Sehat": 0.0039,
+        "Hawar Daun": 0.002,
+        "Karat Daun": 0.0007,
+        "Non-Maize": 0.0047
+      }
+    },
+    {
+      "category": "drive_Bercak Daun",
+      "is_maize": true,
+      "expected_disease": "Bercak Daun",
+      "path": "data/maize dataset/Bercak Daun/Corn_Gray_Spot (427).JPG",
+      "pred_5_idx": 0,
+      "pred_5_class": "Bercak Daun",
+      "pred_is_maize": true,
+      "p_maize": 0.9986,
+      "p_non_maize": 0.0014,
+      "pred_disease": "Bercak Daun",
+      "max_maize_prob": 0.9663,
+      "disease_cond_conf": 0.9677,
+      "probs": {
+        "Bercak Daun": 0.9663,
+        "Daun Sehat": 0.0016,
+        "Hawar Daun": 0.0274,
+        "Karat Daun": 0.0033,
+        "Non-Maize": 0.0014
+      },
+      "raw_probs": {
+        "Bercak Daun": 0.9886,
+        "Daun Sehat": 0.0003,
+        "Hawar Daun": 0.0102,
+        "Karat Daun": 0.0007,
+        "Non-Maize": 0.0002
+      }
+    },
+    {
+      "category": "drive_Bercak Daun",
+      "is_maize": true,
+      "expected_disease": "Bercak Daun",
+      "path": "data/maize dataset/Bercak Daun/Corn_Gray_Spot (44).jpg",
+      "pred_5_idx": 3,
+      "pred_5_class": "Karat Daun",
+      "pred_is_maize": true,
+      "p_maize": 0.9955,
+      "p_non_maize": 0.0045,
+      "pred_disease": "Karat Daun",
+      "max_maize_prob": 0.539,
+      "disease_cond_conf": 0.5414,
+      "probs": {
+        "Bercak Daun": 0.0156,
+        "Daun Sehat": 0.3831,
+        "Hawar Daun": 0.0579,
+        "Karat Daun": 0.539,
+        "Non-Maize": 0.0045
+      },
+      "raw_probs": {
+        "Bercak Daun": 0.0062,
+        "Daun Sehat": 0.3762,
+        "Hawar Daun": 0.0333,
+        "Karat Daun": 0.5831,
+        "Non-Maize": 0.0012
+      }
+    },
+    {
+      "category": "drive_Bercak Daun",
+      "is_maize": true,
+      "expected_disease": "Bercak Daun",
+      "path": "data/maize dataset/Bercak Daun/Corn_Gray_Spot (452).JPG",
+      "pred_5_idx": 0,
+      "pred_5_class": "Bercak Daun",
+      "pred_is_maize": true,
+      "p_maize": 0.9965,
+      "p_non_maize": 0.0035,
+      "pred_disease": "Bercak Daun",
+      "max_maize_prob": 0.9765,
+      "disease_cond_conf": 0.9799,
+      "probs": {
+        "Bercak Daun": 0.9765,
+        "Daun Sehat": 0.0019,
+        "Hawar Daun": 0.0064,
+        "Karat Daun": 0.0118,
+        "Non-Maize": 0.0035
+      },
+      "raw_probs": {
+        "Bercak Daun": 0.994,
+        "Daun Sehat": 0.0003,
+        "Hawar Daun": 0.0016,
+        "Karat Daun": 0.0034,
+        "Non-Maize": 0.0007
+      }
+    },
+    {
+      "category": "drive_Bercak Daun",
+      "is_maize": true,
+      "expected_disease": "Bercak Daun",
+      "path": "data/maize dataset/Bercak Daun/Corn_Gray_Spot (465).JPG",
+      "pred_5_idx": 0,
+      "pred_5_class": "Bercak Daun",
+      "pred_is_maize": true,
+      "p_maize": 0.992,
+      "p_non_maize": 0.008,
+      "pred_disease": "Bercak Daun",
+      "max_maize_prob": 0.9774,
+      "disease_cond_conf": 0.9854,
+      "probs": {
+        "Bercak Daun": 0.9774,
+        "Daun Sehat": 0.0033,
+        "Hawar Daun": 0.0035,
+        "Karat Daun": 0.0077,
+        "Non-Maize": 0.008
+      },
+      "raw_probs": {
+        "Bercak Daun": 0.9945,
+        "Daun Sehat": 0.0007,
+        "Hawar Daun": 0.0007,
+        "Karat Daun": 0.002,
+        "Non-Maize": 0.0021
+      }
+    },
+    {
+      "category": "drive_Bercak Daun",
+      "is_maize": true,
+      "expected_disease": "Bercak Daun",
+      "path": "data/maize dataset/Bercak Daun/Corn_Gray_Spot (478).JPG",
+      "pred_5_idx": 0,
+      "pred_5_class": "Bercak Daun",
+      "pred_is_maize": true,
+      "p_maize": 0.9727,
+      "p_non_maize": 0.0273,
+      "pred_disease": "Bercak Daun",
+      "max_maize_prob": 0.9257,
+      "disease_cond_conf": 0.9517,
+      "probs": {
+        "Bercak Daun": 0.9257,
+        "Daun Sehat": 0.0018,
+        "Hawar Daun": 0.0116,
+        "Karat Daun": 0.0336,
+        "Non-Maize": 0.0273
+      },
+      "raw_probs": {
+        "Bercak Daun": 0.9718,
+        "Daun Sehat": 0.0003,
+        "Hawar Daun": 0.0035,
+        "Karat Daun": 0.0138,
+        "Non-Maize": 0.0106
+      }
+    },
+    {
+      "category": "drive_Bercak Daun",
+      "is_maize": true,
+      "expected_disease": "Bercak Daun",
+      "path": "data/maize dataset/Bercak Daun/Corn_Gray_Spot (490).JPG",
+      "pred_5_idx": 0,
+      "pred_5_class": "Bercak Daun",
+      "pred_is_maize": true,
+      "p_maize": 0.9965,
+      "p_non_maize": 0.0035,
+      "pred_disease": "Bercak Daun",
+      "max_maize_prob": 0.9634,
+      "disease_cond_conf": 0.9668,
+      "probs": {
+        "Bercak Daun": 0.9634,
+        "Daun Sehat": 0.0211,
+        "Hawar Daun": 0.0031,
+        "Karat Daun": 0.0089,
+        "Non-Maize": 0.0035
+      },
+      "raw_probs": {
+        "Bercak Daun": 0.9889,
+        "Daun Sehat": 0.0073,
+        "Hawar Daun": 0.0006,
+        "Karat Daun": 0.0024,
+        "Non-Maize": 0.0007
+      }
+    },
+    {
+      "category": "drive_Bercak Daun",
+      "is_maize": true,
+      "expected_disease": "Bercak Daun",
+      "path": "data/maize dataset/Bercak Daun/Corn_Gray_Spot (502).JPG",
+      "pred_5_idx": 0,
+      "pred_5_class": "Bercak Daun",
+      "pred_is_maize": true,
+      "p_maize": 0.9948,
+      "p_non_maize": 0.0052,
+      "pred_disease": "Bercak Daun",
+      "max_maize_prob": 0.982,
+      "disease_cond_conf": 0.9871,
+      "probs": {
+        "Bercak Daun": 0.982,
+        "Daun Sehat": 0.0007,
+        "Hawar Daun": 0.0061,
+        "Karat Daun": 0.006,
+        "Non-Maize": 0.0052
+      },
+      "raw_probs": {
+        "Bercak Daun": 0.9958,
+        "Daun Sehat": 0.0001,
+        "Hawar Daun": 0.0015,
+        "Karat Daun": 0.0014,
+        "Non-Maize": 0.0012
+      }
+    },
+    {
+      "category": "drive_Bercak Daun",
+      "is_maize": true,
+      "expected_disease": "Bercak Daun",
+      "path": "data/maize dataset/Bercak Daun/augmented_Corn_Gray_Spot (153).JPG",
+      "pred_5_idx": 0,
+      "pred_5_class": "Bercak Daun",
+      "pred_is_maize": true,
+      "p_maize": 0.9967,
+      "p_non_maize": 0.0033,
+      "pred_disease": "Bercak Daun",
+      "max_maize_prob": 0.9834,
+      "disease_cond_conf": 0.9866,
+      "probs": {
+        "Bercak Daun": 0.9834,
+        "Daun Sehat": 0.0013,
+        "Hawar Daun": 0.0084,
+        "Karat Daun": 0.0037,
+        "Non-Maize": 0.0033
+      },
+      "raw_probs": {
+        "Bercak Daun": 0.9962,
+        "Daun Sehat": 0.0002,
+        "Hawar Daun": 0.0022,
+        "Karat Daun": 0.0008,
+        "Non-Maize": 0.0007
+      }
+    },
+    {
+      "category": "drive_Bercak Daun",
+      "is_maize": true,
+      "expected_disease": "Bercak Daun",
+      "path": "data/maize dataset/Bercak Daun/augmented_Corn_Gray_Spot (167).JPG",
+      "pred_5_idx": 0,
+      "pred_5_class": "Bercak Daun",
+      "pred_is_maize": true,
+      "p_maize": 0.992,
+      "p_non_maize": 0.008,
+      "pred_disease": "Bercak Daun",
+      "max_maize_prob": 0.9812,
+      "disease_cond_conf": 0.9891,
+      "probs": {
+        "Bercak Daun": 0.9812,
+        "Daun Sehat": 0.0021,
+        "Hawar Daun": 0.0044,
+        "Karat Daun": 0.0042,
+        "Non-Maize": 0.008
+      },
+      "raw_probs": {
+        "Bercak Daun": 0.9957,
+        "Daun Sehat": 0.0004,
+        "Hawar Daun": 0.001,
+        "Karat Daun": 0.0009,
+        "Non-Maize": 0.0021
+      }
+    },
+    {
+      "category": "drive_Bercak Daun",
+      "is_maize": true,
+      "expected_disease": "Bercak Daun",
+      "path": "data/maize dataset/Bercak Daun/augmented_Corn_Gray_Spot (181).JPG",
+      "pred_5_idx": 0,
+      "pred_5_class": "Bercak Daun",
+      "pred_is_maize": true,
+      "p_maize": 0.9941,
+      "p_non_maize": 0.0059,
+      "pred_disease": "Bercak Daun",
+      "max_maize_prob": 0.9767,
+      "disease_cond_conf": 0.9824,
+      "probs": {
+        "Bercak Daun": 0.9767,
+        "Daun Sehat": 0.0052,
+        "Hawar Daun": 0.008,
+        "Karat Daun": 0.0042,
+        "Non-Maize": 0.0059
+      },
+      "raw_probs": {
+        "Bercak Daun": 0.9944,
+        "Daun Sehat": 0.0012,
+        "Hawar Daun": 0.0021,
+        "Karat Daun": 0.0009,
+        "Non-Maize": 0.0014
+      }
+    },
+    {
+      "category": "drive_Bercak Daun",
+      "is_maize": true,
+      "expected_disease": "Bercak Daun",
+      "path": "data/maize dataset/Bercak Daun/augmented_Corn_Gray_Spot (195).JPG",
+      "pred_5_idx": 0,
+      "pred_5_class": "Bercak Daun",
+      "pred_is_maize": true,
+      "p_maize": 0.9826,
+      "p_non_maize": 0.0174,
+      "pred_disease": "Bercak Daun",
+      "max_maize_prob": 0.9665,
+      "disease_cond_conf": 0.9836,
+      "probs": {
+        "Bercak Daun": 0.9665,
+        "Daun Sehat": 0.0061,
+        "Hawar Daun": 0.0038,
+        "Karat Daun": 0.0062,
+        "Non-Maize": 0.0174
+      },
+      "raw_probs": {
+        "Bercak Daun": 0.9905,
+        "Daun Sehat": 0.0015,
+        "Hawar Daun": 0.0008,
+        "Karat Daun": 0.0015,
+        "Non-Maize": 0.0057
+      }
+    },
+    {
+      "category": "drive_Bercak Daun",
+      "is_maize": true,
+      "expected_disease": "Bercak Daun",
+      "path": "data/maize dataset/Bercak Daun/augmented_Corn_Gray_Spot (210).JPG",
+      "pred_5_idx": 0,
+      "pred_5_class": "Bercak Daun",
+      "pred_is_maize": true,
+      "p_maize": 0.9981,
+      "p_non_maize": 0.0019,
+      "pred_disease": "Bercak Daun",
+      "max_maize_prob": 0.9775,
+      "disease_cond_conf": 0.9794,
+      "probs": {
+        "Bercak Daun": 0.9775,
+        "Daun Sehat": 0.0101,
+        "Hawar Daun": 0.0039,
+        "Karat Daun": 0.0066,
+        "Non-Maize": 0.0019
+      },
+      "raw_probs": {
+        "Bercak Daun": 0.9944,
+        "Daun Sehat": 0.0028,
+        "Hawar Daun": 0.0008,
+        "Karat Daun": 0.0016,
+        "Non-Maize": 0.0003
+      }
+    },
+    {
+      "category": "drive_Bercak Daun",
+      "is_maize": true,
+      "expected_disease": "Bercak Daun",
+      "path": "data/maize dataset/Bercak Daun/augmented_Corn_Gray_Spot (224).JPG",
+      "pred_5_idx": 0,
+      "pred_5_class": "Bercak Daun",
+      "pred_is_maize": true,
+      "p_maize": 0.9978,
+      "p_non_maize": 0.0022,
+      "pred_disease": "Bercak Daun",
+      "max_maize_prob": 0.8306,
+      "disease_cond_conf": 0.8324,
+      "probs": {
+        "Bercak Daun": 0.8306,
+        "Daun Sehat": 0.0067,
+        "Hawar Daun": 0.1546,
+        "Karat Daun": 0.0058,
+        "Non-Maize": 0.0022
+      },
+      "raw_probs": {
+        "Bercak Daun": 0.8929,
+        "Daun Sehat": 0.0019,
+        "Hawar Daun": 0.1032,
+        "Karat Daun": 0.0015,
+        "Non-Maize": 0.0004
+      }
+    },
+    {
+      "category": "drive_Bercak Daun",
+      "is_maize": true,
+      "expected_disease": "Bercak Daun",
+      "path": "data/maize dataset/Bercak Daun/augmented_Corn_Gray_Spot (238).JPG",
+      "pred_5_idx": 0,
+      "pred_5_class": "Bercak Daun",
+      "pred_is_maize": true,
+      "p_maize": 0.9956,
+      "p_non_maize": 0.0044,
+      "pred_disease": "Bercak Daun",
+      "max_maize_prob": 0.9705,
+      "disease_cond_conf": 0.9748,
+      "probs": {
+        "Bercak Daun": 0.9705,
+        "Daun Sehat": 0.0102,
+        "Hawar Daun": 0.0085,
+        "Karat Daun": 0.0064,
+        "Non-Maize": 0.0044
+      },
+      "raw_probs": {
+        "Bercak Daun": 0.9923,
+        "Daun Sehat": 0.0029,
+        "Hawar Daun": 0.0023,
+        "Karat Daun": 0.0016,
+        "Non-Maize": 0.001
+      }
+    },
+    {
+      "category": "drive_Bercak Daun",
+      "is_maize": true,
+      "expected_disease": "Bercak Daun",
+      "path": "data/maize dataset/Bercak Daun/augmented_Corn_Gray_Spot (252).JPG",
+      "pred_5_idx": 0,
+      "pred_5_class": "Bercak Daun",
+      "pred_is_maize": true,
+      "p_maize": 0.9957,
+      "p_non_maize": 0.0043,
+      "pred_disease": "Bercak Daun",
+      "max_maize_prob": 0.983,
+      "disease_cond_conf": 0.9872,
+      "probs": {
+        "Bercak Daun": 0.983,
+        "Daun Sehat": 0.0032,
+        "Hawar Daun": 0.0022,
+        "Karat Daun": 0.0074,
+        "Non-Maize": 0.0043
+      },
+      "raw_probs": {
+        "Bercak Daun": 0.9962,
+        "Daun Sehat": 0.0006,
+        "Hawar Daun": 0.0004,
+        "Karat Daun": 0.0019,
+        "Non-Maize": 0.0009
+      }
+    },
+    {
+      "category": "drive_Bercak Daun",
+      "is_maize": true,
+      "expected_disease": "Bercak Daun",
+      "path": "data/maize dataset/Bercak Daun/augmented_Corn_Gray_Spot (266).JPG",
+      "pred_5_idx": 0,
+      "pred_5_class": "Bercak Daun",
+      "pred_is_maize": true,
+      "p_maize": 0.9901,
+      "p_non_maize": 0.0099,
+      "pred_disease": "Bercak Daun",
+      "max_maize_prob": 0.9833,
+      "disease_cond_conf": 0.9932,
+      "probs": {
+        "Bercak Daun": 0.9833,
+        "Daun Sehat": 0.0018,
+        "Hawar Daun": 0.0033,
+        "Karat Daun": 0.0017,
+        "Non-Maize": 0.0099
+      },
+      "raw_probs": {
+        "Bercak Daun": 0.996,
+        "Daun Sehat": 0.0003,
+        "Hawar Daun": 0.0007,
+        "Karat Daun": 0.0003,
+        "Non-Maize": 0.0027
+      }
+    },
+    {
+      "category": "drive_Bercak Daun",
+      "is_maize": true,
+      "expected_disease": "Bercak Daun",
+      "path": "data/maize dataset/Bercak Daun/augmented_Corn_Gray_Spot (280).jpg",
+      "pred_5_idx": 0,
+      "pred_5_class": "Bercak Daun",
+      "pred_is_maize": true,
+      "p_maize": 0.9798,
+      "p_non_maize": 0.0202,
+      "pred_disease": "Bercak Daun",
+      "max_maize_prob": 0.8137,
+      "disease_cond_conf": 0.8305,
+      "probs": {
+        "Bercak Daun": 0.8137,
+        "Daun Sehat": 0.0066,
+        "Hawar Daun": 0.1244,
+        "Karat Daun": 0.0351,
+        "Non-Maize": 0.0202
+      },
+      "raw_probs": {
+        "Bercak Daun": 0.8943,
+        "Daun Sehat": 0.0018,
+        "Hawar Daun": 0.0803,
+        "Karat Daun": 0.0158,
+        "Non-Maize": 0.0078
+      }
+    },
+    {
+      "category": "drive_Bercak Daun",
+      "is_maize": true,
+      "expected_disease": "Bercak Daun",
+      "path": "data/maize dataset/Bercak Daun/augmented_Corn_Gray_Spot (294).JPG",
+      "pred_5_idx": 0,
+      "pred_5_class": "Bercak Daun",
+      "pred_is_maize": true,
+      "p_maize": 0.9947,
+      "p_non_maize": 0.0053,
+      "pred_disease": "Bercak Daun",
+      "max_maize_prob": 0.978,
+      "disease_cond_conf": 0.9831,
+      "probs": {
+        "Bercak Daun": 0.978,
+        "Daun Sehat": 0.0031,
+        "Hawar Daun": 0.0032,
+        "Karat Daun": 0.0105,
+        "Non-Maize": 0.0053
+      },
+      "raw_probs": {
+        "Bercak Daun": 0.9946,
+        "Daun Sehat": 0.0006,
+        "Hawar Daun": 0.0006,
+        "Karat Daun": 0.003,
+        "Non-Maize": 0.0012
+      }
+    },
+    {
+      "category": "drive_Bercak Daun",
+      "is_maize": true,
+      "expected_disease": "Bercak Daun",
+      "path": "data/maize dataset/Bercak Daun/augmented_Corn_Gray_Spot (308).JPG",
+      "pred_5_idx": 0,
+      "pred_5_class": "Bercak Daun",
+      "pred_is_maize": true,
+      "p_maize": 0.9906,
+      "p_non_maize": 0.0094,
+      "pred_disease": "Bercak Daun",
+      "max_maize_prob": 0.943,
+      "disease_cond_conf": 0.952,
+      "probs": {
+        "Bercak Daun": 0.943,
+        "Daun Sehat": 0.0127,
+        "Hawar Daun": 0.0295,
+        "Karat Daun": 0.0054,
+        "Non-Maize": 0.0094
+      },
+      "raw_probs": {
+        "Bercak Daun": 0.9807,
+        "Daun Sehat": 0.0039,
+        "Hawar Daun": 0.0115,
+        "Karat Daun": 0.0013,
+        "Non-Maize": 0.0026
+      }
+    },
+    {
+      "category": "drive_Bercak Daun",
+      "is_maize": true,
+      "expected_disease": "Bercak Daun",
+      "path": "data/maize dataset/Bercak Daun/augmented_Corn_Gray_Spot (322).JPG",
+      "pred_5_idx": 0,
+      "pred_5_class": "Bercak Daun",
+      "pred_is_maize": true,
+      "p_maize": 0.998,
+      "p_non_maize": 0.002,
+      "pred_disease": "Bercak Daun",
+      "max_maize_prob": 0.9807,
+      "disease_cond_conf": 0.9826,
+      "probs": {
+        "Bercak Daun": 0.9807,
+        "Daun Sehat": 0.0021,
+        "Hawar Daun": 0.0137,
+        "Karat Daun": 0.0016,
+        "Non-Maize": 0.002
+      },
+      "raw_probs": {
+        "Bercak Daun": 0.9949,
+        "Daun Sehat": 0.0004,
+        "Hawar Daun": 0.0041,
+        "Karat Daun": 0.0003,
+        "Non-Maize": 0.0004
+      }
+    },
+    {
+      "category": "drive_Bercak Daun",
+      "is_maize": true,
+      "expected_disease": "Bercak Daun",
+      "path": "data/maize dataset/Bercak Daun/augmented_Corn_Gray_Spot (336).JPG",
+      "pred_5_idx": 0,
+      "pred_5_class": "Bercak Daun",
+      "pred_is_maize": true,
+      "p_maize": 0.9817,
+      "p_non_maize": 0.0183,
+      "pred_disease": "Bercak Daun",
+      "max_maize_prob": 0.9641,
+      "disease_cond_conf": 0.9821,
+      "probs": {
+        "Bercak Daun": 0.9641,
+        "Daun Sehat": 0.0009,
+        "Hawar Daun": 0.0149,
+        "Karat Daun": 0.0018,
+        "Non-Maize": 0.0183
+      },
+      "raw_probs": {
+        "Bercak Daun": 0.9888,
+        "Daun Sehat": 0.0001,
+        "Hawar Daun": 0.0047,
+        "Karat Daun": 0.0003,
+        "Non-Maize": 0.0061
+      }
+    },
+    {
+      "category": "drive_Bercak Daun",
+      "is_maize": true,
+      "expected_disease": "Bercak Daun",
+      "path": "data/maize dataset/Bercak Daun/augmented_Corn_Gray_Spot (350).JPG",
+      "pred_5_idx": 0,
+      "pred_5_class": "Bercak Daun",
+      "pred_is_maize": true,
+      "p_maize": 0.9936,
+      "p_non_maize": 0.0064,
+      "pred_disease": "Bercak Daun",
+      "max_maize_prob": 0.9526,
+      "disease_cond_conf": 0.9587,
+      "probs": {
+        "Bercak Daun": 0.9526,
+        "Daun Sehat": 0.0136,
+        "Hawar Daun": 0.0254,
+        "Karat Daun": 0.0021,
+        "Non-Maize": 0.0064
+      },
+      "raw_probs": {
+        "Bercak Daun": 0.9844,
+        "Daun Sehat": 0.0042,
+        "Hawar Daun": 0.0094,
+        "Karat Daun": 0.0004,
+        "Non-Maize": 0.0016
+      }
+    },
+    {
+      "category": "drive_Bercak Daun",
+      "is_maize": true,
+      "expected_disease": "Bercak Daun",
+      "path": "data/maize dataset/Bercak Daun/augmented_Corn_Gray_Spot (364).JPG",
+      "pred_5_idx": 0,
+      "pred_5_class": "Bercak Daun",
+      "pred_is_maize": true,
+      "p_maize": 0.9866,
+      "p_non_maize": 0.0134,
+      "pred_disease": "Bercak Daun",
+      "max_maize_prob": 0.9619,
+      "disease_cond_conf": 0.9749,
+      "probs": {
+        "Bercak Daun": 0.9619,
+        "Daun Sehat": 0.0043,
+        "Hawar Daun": 0.008,
+        "Karat Daun": 0.0125,
+        "Non-Maize": 0.0134
+      },
+      "raw_probs": {
+        "Bercak Daun": 0.9891,
+        "Daun Sehat": 0.0009,
+        "Hawar Daun": 0.0021,
+        "Karat Daun": 0.0037,
+        "Non-Maize": 0.0041
+      }
+    },
+    {
+      "category": "drive_Bercak Daun",
+      "is_maize": true,
+      "expected_disease": "Bercak Daun",
+      "path": "data/maize dataset/Bercak Daun/augmented_Corn_Gray_Spot (378).JPG",
+      "pred_5_idx": 0,
+      "pred_5_class": "Bercak Daun",
+      "pred_is_maize": true,
+      "p_maize": 0.9964,
+      "p_non_maize": 0.0036,
+      "pred_disease": "Bercak Daun",
+      "max_maize_prob": 0.9817,
+      "disease_cond_conf": 0.9852,
+      "probs": {
+        "Bercak Daun": 0.9817,
+        "Daun Sehat": 0.0025,
+        "Hawar Daun": 0.0033,
+        "Karat Daun": 0.009,
+        "Non-Maize": 0.0036
+      },
+      "raw_probs": {
+        "Bercak Daun": 0.9957,
+        "Daun Sehat": 0.0005,
+        "Hawar Daun": 0.0007,
+        "Karat Daun": 0.0024,
+        "Non-Maize": 0.0007
+      }
+    },
+    {
+      "category": "drive_Bercak Daun",
+      "is_maize": true,
+      "expected_disease": "Bercak Daun",
+      "path": "data/maize dataset/Bercak Daun/augmented_Corn_Gray_Spot (392).JPG",
+      "pred_5_idx": 0,
+      "pred_5_class": "Bercak Daun",
+      "pred_is_maize": true,
+      "p_maize": 0.9963,
+      "p_non_maize": 0.0037,
+      "pred_disease": "Bercak Daun",
+      "max_maize_prob": 0.8099,
+      "disease_cond_conf": 0.8129,
+      "probs": {
+        "Bercak Daun": 0.8099,
+        "Daun Sehat": 0.0034,
+        "Hawar Daun": 0.0072,
+        "Karat Daun": 0.1757,
+        "Non-Maize": 0.0037
+      },
+      "raw_probs": {
+        "Bercak Daun": 0.8734,
+        "Daun Sehat": 0.0008,
+        "Hawar Daun": 0.002,
+        "Karat Daun": 0.1229,
+        "Non-Maize": 0.0009
+      }
+    },
+    {
+      "category": "drive_Bercak Daun",
+      "is_maize": true,
+      "expected_disease": "Bercak Daun",
+      "path": "data/maize dataset/Bercak Daun/augmented_Corn_Gray_Spot (406).JPG",
+      "pred_5_idx": 0,
+      "pred_5_class": "Bercak Daun",
+      "pred_is_maize": true,
+      "p_maize": 0.9908,
+      "p_non_maize": 0.0092,
+      "pred_disease": "Bercak Daun",
+      "max_maize_prob": 0.9831,
+      "disease_cond_conf": 0.9922,
+      "probs": {
+        "Bercak Daun": 0.9831,
+        "Daun Sehat": 0.0017,
+        "Hawar Daun": 0.0037,
+        "Karat Daun": 0.0024,
+        "Non-Maize": 0.0092
+      },
+      "raw_probs": {
+        "Bercak Daun": 0.996,
+        "Daun Sehat": 0.0003,
+        "Hawar Daun": 0.0008,
+        "Karat Daun": 0.0004,
+        "Non-Maize": 0.0025
+      }
+    },
+    {
+      "category": "drive_Bercak Daun",
+      "is_maize": true,
+      "expected_disease": "Bercak Daun",
+      "path": "data/maize dataset/Bercak Daun/augmented_Corn_Gray_Spot (420).JPG",
+      "pred_5_idx": 0,
+      "pred_5_class": "Bercak Daun",
+      "pred_is_maize": true,
+      "p_maize": 0.9984,
+      "p_non_maize": 0.0016,
+      "pred_disease": "Bercak Daun",
+      "max_maize_prob": 0.9197,
+      "disease_cond_conf": 0.9211,
+      "probs": {
+        "Bercak Daun": 0.9197,
+        "Daun Sehat": 0.0042,
+        "Hawar Daun": 0.0688,
+        "Karat Daun": 0.0057,
+        "Non-Maize": 0.0016
+      },
+      "raw_probs": {
+        "Bercak Daun": 0.9628,
+        "Daun Sehat": 0.001,
+        "Hawar Daun": 0.0345,
+        "Karat Daun": 0.0014,
+        "Non-Maize": 0.0003
+      }
+    },
+    {
+      "category": "drive_Bercak Daun",
+      "is_maize": true,
+      "expected_disease": "Bercak Daun",
+      "path": "data/maize dataset/Bercak Daun/augmented_Corn_Gray_Spot (434).JPG",
+      "pred_5_idx": 0,
+      "pred_5_class": "Bercak Daun",
+      "pred_is_maize": true,
+      "p_maize": 0.998,
+      "p_non_maize": 0.002,
+      "pred_disease": "Bercak Daun",
+      "max_maize_prob": 0.9899,
+      "disease_cond_conf": 0.992,
+      "probs": {
+        "Bercak Daun": 0.9899,
+        "Daun Sehat": 0.0026,
+        "Hawar Daun": 0.0035,
+        "Karat Daun": 0.0019,
+        "Non-Maize": 0.002
+      },
+      "raw_probs": {
+        "Bercak Daun": 0.9981,
+        "Daun Sehat": 0.0005,
+        "Hawar Daun": 0.0007,
+        "Karat Daun": 0.0003,
+        "Non-Maize": 0.0004
+      }
+    },
+    {
+      "category": "drive_Bercak Daun",
+      "is_maize": true,
+      "expected_disease": "Bercak Daun",
+      "path": "data/maize dataset/Bercak Daun/augmented_Corn_Gray_Spot (448).JPG",
+      "pred_5_idx": 0,
+      "pred_5_class": "Bercak Daun",
+      "pred_is_maize": true,
+      "p_maize": 0.9841,
+      "p_non_maize": 0.0159,
+      "pred_disease": "Bercak Daun",
+      "max_maize_prob": 0.9651,
+      "disease_cond_conf": 0.9807,
+      "probs": {
+        "Bercak Daun": 0.9651,
+        "Daun Sehat": 0.0068,
+        "Hawar Daun": 0.0024,
+        "Karat Daun": 0.0098,
+        "Non-Maize": 0.0159
+      },
+      "raw_probs": {
+        "Bercak Daun": 0.99,
+        "Daun Sehat": 0.0017,
+        "Hawar Daun": 0.0004,
+        "Karat Daun": 0.0027,
+        "Non-Maize": 0.0051
+      }
+    },
+    {
+      "category": "drive_Bercak Daun",
+      "is_maize": true,
+      "expected_disease": "Bercak Daun",
+      "path": "data/maize dataset/Bercak Daun/augmented_Corn_Gray_Spot (462).JPG",
+      "pred_5_idx": 0,
+      "pred_5_class": "Bercak Daun",
+      "pred_is_maize": true,
+      "p_maize": 0.9897,
+      "p_non_maize": 0.0103,
+      "pred_disease": "Bercak Daun",
+      "max_maize_prob": 0.968,
+      "disease_cond_conf": 0.9781,
+      "probs": {
+        "Bercak Daun": 0.968,
+        "Daun Sehat": 0.0012,
+        "Hawar Daun": 0.0184,
+        "Karat Daun": 0.002,
+        "Non-Maize": 0.0103
+      },
+      "raw_probs": {
+        "Bercak Daun": 0.9904,
+        "Daun Sehat": 0.0002,
+        "Hawar Daun": 0.0061,
+        "Karat Daun": 0.0004,
+        "Non-Maize": 0.0029
+      }
+    },
+    {
+      "category": "drive_Bercak Daun",
+      "is_maize": true,
+      "expected_disease": "Bercak Daun",
+      "path": "data/maize dataset/Bercak Daun/augmented_Corn_Gray_Spot (476).JPG",
+      "pred_5_idx": 0,
+      "pred_5_class": "Bercak Daun",
+      "pred_is_maize": true,
+      "p_maize": 0.9679,
+      "p_non_maize": 0.0321,
+      "pred_disease": "Bercak Daun",
+      "max_maize_prob": 0.9385,
+      "disease_cond_conf": 0.9696,
+      "probs": {
+        "Bercak Daun": 0.9385,
+        "Daun Sehat": 0.0099,
+        "Hawar Daun": 0.0045,
+        "Karat Daun": 0.015,
+        "Non-Maize": 0.0321
+      },
+      "raw_probs": {
+        "Bercak Daun": 0.9785,
+        "Daun Sehat": 0.0028,
+        "Hawar Daun": 0.001,
+        "Karat Daun": 0.0048,
+        "Non-Maize": 0.0128
+      }
+    },
+    {
+      "category": "drive_Bercak Daun",
+      "is_maize": true,
+      "expected_disease": "Bercak Daun",
+      "path": "data/maize dataset/Bercak Daun/augmented_Corn_Gray_Spot (490).JPG",
+      "pred_5_idx": 0,
+      "pred_5_class": "Bercak Daun",
+      "pred_is_maize": true,
+      "p_maize": 0.9951,
+      "p_non_maize": 0.0049,
+      "pred_disease": "Bercak Daun",
+      "max_maize_prob": 0.9586,
+      "disease_cond_conf": 0.9633,
+      "probs": {
+        "Bercak Daun": 0.9586,
+        "Daun Sehat": 0.0175,
+        "Hawar Daun": 0.0046,
+        "Karat Daun": 0.0144,
+        "Non-Maize": 0.0049
+      },
+      "raw_probs": {
+        "Bercak Daun": 0.9875,
+        "Daun Sehat": 0.0058,
+        "Hawar Daun": 0.001,
+        "Karat Daun": 0.0045,
+        "Non-Maize": 0.0011
+      }
+    },
+    {
+      "category": "drive_Bercak Daun",
+      "is_maize": true,
+      "expected_disease": "Bercak Daun",
+      "path": "data/maize dataset/Bercak Daun/augmented_Corn_Gray_Spot (504).JPG",
+      "pred_5_idx": 0,
+      "pred_5_class": "Bercak Daun",
+      "pred_is_maize": true,
+      "p_maize": 0.9687,
+      "p_non_maize": 0.0313,
+      "pred_disease": "Bercak Daun",
+      "max_maize_prob": 0.9175,
+      "disease_cond_conf": 0.9471,
+      "probs": {
+        "Bercak Daun": 0.9175,
+        "Daun Sehat": 0.0025,
+        "Hawar Daun": 0.0258,
+        "Karat Daun": 0.0229,
+        "Non-Maize": 0.0313
+      },
+      "raw_probs": {
+        "Bercak Daun": 0.9685,
+        "Daun Sehat": 0.0005,
+        "Hawar Daun": 0.0099,
+        "Karat Daun": 0.0085,
+        "Non-Maize": 0.0127
+      }
+    },
+    {
+      "category": "drive_Bercak Daun",
+      "is_maize": true,
+      "expected_disease": "Bercak Daun",
+      "path": "data/maize dataset/Bercak Daun/augmented_Corn_Gray_Spot (518).jpg",
+      "pred_5_idx": 0,
+      "pred_5_class": "Bercak Daun",
+      "pred_is_maize": true,
+      "p_maize": 0.9943,
+      "p_non_maize": 0.0057,
+      "pred_disease": "Bercak Daun",
+      "max_maize_prob": 0.951,
+      "disease_cond_conf": 0.9565,
+      "probs": {
+        "Bercak Daun": 0.951,
+        "Daun Sehat": 0.0067,
+        "Hawar Daun": 0.0039,
+        "Karat Daun": 0.0327,
+        "Non-Maize": 0.0057
+      },
+      "raw_probs": {
+        "Bercak Daun": 0.9831,
+        "Daun Sehat": 0.0017,
+        "Hawar Daun": 0.0009,
+        "Karat Daun": 0.013,
+        "Non-Maize": 0.0014
+      }
+    }
+  ]
+}

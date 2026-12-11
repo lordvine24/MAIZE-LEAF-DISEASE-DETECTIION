@@ -1,0 +1,69 @@
+{
+  "convnext_tiny": {
+    "name": "convnext_tiny",
+    "val_acc": 0.96,
+    "temperature": 0.8212,
+    "eval_v2_acc": 0.4474,
+    "per_class_recall": {
+      "Bercak Daun": 0.25,
+      "Daun Sehat": 0.25,
+      "Hawar Daun": 0.4167,
+      "Karat Daun": 0.8
+    },
+    "confusion": {
+      "Bercak Daun": {
+        "Hawar Daun": 3,
+        "Bercak Daun": 1
+      },
+      "Hawar Daun": {
+        "Hawar Daun": 5,
+        "Bercak Daun": 7
+      },
+      "Karat Daun": {
+        "Karat Daun": 8,
+        "Hawar Daun": 1,
+        "Bercak Daun": 1
+      },
+      "Daun Sehat": {
+        "Hawar Daun": 6,
+        "Daun Sehat": 3,
+        "Karat Daun": 2,
+        "Bercak Daun": 1
+      }
+    }
+  },
+  "resnet50": {
+    "name": "resnet50",
+    "val_acc": 0.925,
+    "temperature": 0.05,
+    "eval_v2_acc": 0.4737,
+    "per_class_recall": {
+      "Bercak Daun": 0.25,
+      "Daun Sehat": 0.1667,
+      "Hawar Daun": 0.5833,
+      "Karat Daun": 0.8
+    },
+    "confusion": {
+      "Bercak Daun": {
+        "Hawar Daun": 3,
+        "Bercak Daun": 1
+      },
+      "Hawar Daun": {
+        "Hawar Daun": 7,
+        "Bercak Daun": 4,
+        "Karat Daun": 1
+      },
+      "Karat Daun": {
+        "Karat Daun": 8,
+        "Hawar Daun": 1,
+        "Bercak Daun": 1
+      },
+      "Daun Sehat": {
+        "Hawar Daun": 5,
+        "Karat Daun": 5,
+        "Daun Sehat": 2
+      }
+    }
+  },
+  "winner": "resnet50"
+}

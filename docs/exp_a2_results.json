@@ -1,0 +1,1376 @@
+{
+  "split": {
+    "seed": 42,
+    "train_pre_oversample": 904,
+    "train_oversampled": 1323,
+    "train_maize": 612,
+    "train_non_maize": 711,
+    "train_field_maize_frac_of_pos": 0.5098,
+    "val_total": 302,
+    "val_field": 64,
+    "val_maize": 125,
+    "val_non_maize": 177
+  },
+  "winner": "convnext_tiny_cosine_ft",
+  "winner_operating_point": "max_f1",
+  "winner_threshold": 0.615,
+  "best_checkpoint": "artifacts/exp_a2_best.pt",
+  "models": {
+    "convnext_tiny_cosine_probe": {
+      "val_calibration": {
+        "field_val_count": 64,
+        "field_val_auroc": 0.8995,
+        "full_val_auroc": 0.9907,
+        "max_f1": {
+          "threshold": 0.72,
+          "tp": 19,
+          "fn": 6,
+          "fp": 1,
+          "tn": 38,
+          "tpr": 0.76,
+          "fpr": 0.0256,
+          "accuracy": 0.8906,
+          "precision": 0.95,
+          "f1": 0.8444,
+          "youden_j": 0.7344
+        },
+        "max_youden_j": {
+          "threshold": 0.72,
+          "tp": 19,
+          "fn": 6,
+          "fp": 1,
+          "tn": 38,
+          "tpr": 0.76,
+          "fpr": 0.0256,
+          "accuracy": 0.8906,
+          "precision": 0.95,
+          "f1": 0.8444,
+          "youden_j": 0.7344
+        },
+        "fpr_le_008": {
+          "threshold": 0.63,
+          "tp": 20,
+          "fn": 5,
+          "fp": 3,
+          "tn": 36,
+          "tpr": 0.8,
+          "fpr": 0.0769,
+          "accuracy": 0.875,
+          "precision": 0.8696,
+          "f1": 0.8333,
+          "youden_j": 0.7231
+        }
+      },
+      "operating_points": {
+        "max_f1": {
+          "eval_manifest": {
+            "threshold": 0.72,
+            "total": 82,
+            "tp": 24,
+            "fn": 13,
+            "fp": 9,
+            "tn": 36,
+            "tpr": 0.6486,
+            "fpr": 0.2,
+            "accuracy": 0.7317,
+            "precision": 0.7273,
+            "f1": 0.6857,
+            "per_category": {
+              "maize_common_rust": {
+                "count": 10,
+                "is_maize": true,
+                "accepted": 9,
+                "accuracy": 0.9,
+                "score_min": 0.6295,
+                "score_median": 0.9705,
+                "score_max": 0.9937
+              },
+              "maize_gray_leaf_spot": {
+                "count": 5,
+                "is_maize": true,
+                "accepted": 4,
+                "accuracy": 0.8,
+                "score_min": 0.2594,
+                "score_median": 0.8784,
+                "score_max": 0.9938
+              },
+              "maize_healthy": {
+                "count": 12,
+                "is_maize": true,
+                "accepted": 1,
+                "accuracy": 0.0833,
+                "score_min": 0.2159,
+                "score_median": 0.513,
+                "score_max": 0.9331
+              },
+              "maize_northern_blight": {
+                "count": 10,
+                "is_maize": true,
+                "accepted": 10,
+                "accuracy": 1.0,
+                "score_min": 0.8834,
+                "score_median": 0.9482,
+                "score_max": 0.9849
+              },
+              "non_maize_general": {
+                "count": 12,
+                "is_maize": false,
+                "accepted": 0,
+                "accuracy": 1.0,
+                "score_min": 0.0417,
+                "score_median": 0.2842,
+                "score_max": 0.6242
+              },
+              "non_maize_green_clutter": {
+                "count": 9,
+                "is_maize": false,
+                "accepted": 2,
+                "accuracy": 0.7778,
+                "score_min": 0.0134,
+                "score_median": 0.5505,
+                "score_max": 0.9505
+              },
+              "non_maize_monocot_leaves": {
+                "count": 12,
+                "is_maize": false,
+                "accepted": 5,
+                "accuracy": 0.5833,
+                "score_min": 0.1985,
+                "score_median": 0.6693,
+                "score_max": 0.9466
+              },
+              "non_maize_other_plants": {
+                "count": 12,
+                "is_maize": false,
+                "accepted": 2,
+                "accuracy": 0.8333,
+                "score_min": 0.0203,
+                "score_median": 0.6599,
+                "score_max": 0.911
+              }
+            }
+          },
+          "bercak_daun_60": {
+            "sample_size": 60,
+            "accepted": 59,
+            "retention_rate": 0.9833,
+            "score_min": 0.6678,
+            "score_median": 0.9852,
+            "score_max": 0.9982
+          }
+        },
+        "max_youden_j": {
+          "eval_manifest": {
+            "threshold": 0.72,
+            "total": 82,
+            "tp": 24,
+            "fn": 13,
+            "fp": 9,
+            "tn": 36,
+            "tpr": 0.6486,
+            "fpr": 0.2,
+            "accuracy": 0.7317,
+            "precision": 0.7273,
+            "f1": 0.6857,
+            "per_category": {
+              "maize_common_rust": {
+                "count": 10,
+                "is_maize": true,
+                "accepted": 9,
+                "accuracy": 0.9,
+                "score_min": 0.6295,
+                "score_median": 0.9705,
+                "score_max": 0.9937
+              },
+              "maize_gray_leaf_spot": {
+                "count": 5,
+                "is_maize": true,
+                "accepted": 4,
+                "accuracy": 0.8,
+                "score_min": 0.2594,
+                "score_median": 0.8784,
+                "score_max": 0.9938
+              },
+              "maize_healthy": {
+                "count": 12,
+                "is_maize": true,
+                "accepted": 1,
+                "accuracy": 0.0833,
+                "score_min": 0.2159,
+                "score_median": 0.513,
+                "score_max": 0.9331
+              },
+              "maize_northern_blight": {
+                "count": 10,
+                "is_maize": true,
+                "accepted": 10,
+                "accuracy": 1.0,
+                "score_min": 0.8834,
+                "score_median": 0.9482,
+                "score_max": 0.9849
+              },
+              "non_maize_general": {
+                "count": 12,
+                "is_maize": false,
+                "accepted": 0,
+                "accuracy": 1.0,
+                "score_min": 0.0417,
+                "score_median": 0.2842,
+                "score_max": 0.6242
+              },
+              "non_maize_green_clutter": {
+                "count": 9,
+                "is_maize": false,
+                "accepted": 2,
+                "accuracy": 0.7778,
+                "score_min": 0.0134,
+                "score_median": 0.5505,
+                "score_max": 0.9505
+              },
+              "non_maize_monocot_leaves": {
+                "count": 12,
+                "is_maize": false,
+                "accepted": 5,
+                "accuracy": 0.5833,
+                "score_min": 0.1985,
+                "score_median": 0.6693,
+                "score_max": 0.9466
+              },
+              "non_maize_other_plants": {
+                "count": 12,
+                "is_maize": false,
+                "accepted": 2,
+                "accuracy": 0.8333,
+                "score_min": 0.0203,
+                "score_median": 0.6599,
+                "score_max": 0.911
+              }
+            }
+          },
+          "bercak_daun_60": {
+            "sample_size": 60,
+            "accepted": 59,
+            "retention_rate": 0.9833,
+            "score_min": 0.6678,
+            "score_median": 0.9852,
+            "score_max": 0.9982
+          }
+        },
+        "fpr_le_008": {
+          "eval_manifest": {
+            "threshold": 0.63,
+            "total": 82,
+            "tp": 26,
+            "fn": 11,
+            "fp": 16,
+            "tn": 29,
+            "tpr": 0.7027,
+            "fpr": 0.3556,
+            "accuracy": 0.6707,
+            "precision": 0.619,
+            "f1": 0.6582,
+            "per_category": {
+              "maize_common_rust": {
+                "count": 10,
+                "is_maize": true,
+                "accepted": 9,
+                "accuracy": 0.9,
+                "score_min": 0.6295,
+                "score_median": 0.9705,
+                "score_max": 0.9937
+              },
+              "maize_gray_leaf_spot": {
+                "count": 5,
+                "is_maize": true,
+                "accepted": 4,
+                "accuracy": 0.8,
+                "score_min": 0.2594,
+                "score_median": 0.8784,
+                "score_max": 0.9938
+              },
+              "maize_healthy": {
+                "count": 12,
+                "is_maize": true,
+                "accepted": 3,
+                "accuracy": 0.25,
+                "score_min": 0.2159,
+                "score_median": 0.513,
+                "score_max": 0.9331
+              },
+              "maize_northern_blight": {
+                "count": 10,
+                "is_maize": true,
+                "accepted": 10,
+                "accuracy": 1.0,
+                "score_min": 0.8834,
+                "score_median": 0.9482,
+                "score_max": 0.9849
+              },
+              "non_maize_general": {
+                "count": 12,
+                "is_maize": false,
+                "accepted": 0,
+                "accuracy": 1.0,
+                "score_min": 0.0417,
+                "score_median": 0.2842,
+                "score_max": 0.6242
+              },
+              "non_maize_green_clutter": {
+                "count": 9,
+                "is_maize": false,
+                "accepted": 3,
+                "accuracy": 0.6667,
+                "score_min": 0.0134,
+                "score_median": 0.5505,
+                "score_max": 0.9505
+              },
+              "non_maize_monocot_leaves": {
+                "count": 12,
+                "is_maize": false,
+                "accepted": 7,
+                "accuracy": 0.4167,
+                "score_min": 0.1985,
+                "score_median": 0.6693,
+                "score_max": 0.9466
+              },
+              "non_maize_other_plants": {
+                "count": 12,
+                "is_maize": false,
+                "accepted": 6,
+                "accuracy": 0.5,
+                "score_min": 0.0203,
+                "score_median": 0.6599,
+                "score_max": 0.911
+              }
+            }
+          },
+          "bercak_daun_60": {
+            "sample_size": 60,
+            "accepted": 60,
+            "retention_rate": 1.0,
+            "score_min": 0.6678,
+            "score_median": 0.9852,
+            "score_max": 0.9982
+          }
+        }
+      }
+    },
+    "convnext_tiny_cosine_ft": {
+      "val_calibration": {
+        "field_val_count": 64,
+        "field_val_auroc": 0.919,
+        "full_val_auroc": 0.9902,
+        "max_f1": {
+          "threshold": 0.615,
+          "tp": 22,
+          "fn": 3,
+          "fp": 4,
+          "tn": 35,
+          "tpr": 0.88,
+          "fpr": 0.1026,
+          "accuracy": 0.8906,
+          "precision": 0.8462,
+          "f1": 0.8627,
+          "youden_j": 0.7774
+        },
+        "max_youden_j": {
+          "threshold": 0.615,
+          "tp": 22,
+          "fn": 3,
+          "fp": 4,
+          "tn": 35,
+          "tpr": 0.88,
+          "fpr": 0.1026,
+          "accuracy": 0.8906,
+          "precision": 0.8462,
+          "f1": 0.8627,
+          "youden_j": 0.7774
+        },
+        "fpr_le_008": {
+          "threshold": 0.71,
+          "tp": 20,
+          "fn": 5,
+          "fp": 2,
+          "tn": 37,
+          "tpr": 0.8,
+          "fpr": 0.0513,
+          "accuracy": 0.8906,
+          "precision": 0.9091,
+          "f1": 0.8511,
+          "youden_j": 0.7487
+        }
+      },
+      "operating_points": {
+        "max_f1": {
+          "eval_manifest": {
+            "threshold": 0.615,
+            "total": 82,
+            "tp": 28,
+            "fn": 9,
+            "fp": 13,
+            "tn": 32,
+            "tpr": 0.7568,
+            "fpr": 0.2889,
+            "accuracy": 0.7317,
+            "precision": 0.6829,
+            "f1": 0.7179,
+            "per_category": {
+              "maize_common_rust": {
+                "count": 10,
+                "is_maize": true,
+                "accepted": 10,
+                "accuracy": 1.0,
+                "score_min": 0.8966,
+                "score_median": 0.972,
+                "score_max": 0.9883
+              },
+              "maize_gray_leaf_spot": {
+                "count": 5,
+                "is_maize": true,
+                "accepted": 4,
+                "accuracy": 0.8,
+                "score_min": 0.256,
+                "score_median": 0.7695,
+                "score_max": 0.9872
+              },
+              "maize_healthy": {
+                "count": 12,
+                "is_maize": true,
+                "accepted": 4,
+                "accuracy": 0.3333,
+                "score_min": 0.3005,
+                "score_median": 0.4816,
+                "score_max": 0.8296
+              },
+              "maize_northern_blight": {
+                "count": 10,
+                "is_maize": true,
+                "accepted": 10,
+                "accuracy": 1.0,
+                "score_min": 0.8001,
+                "score_median": 0.9636,
+                "score_max": 0.9884
+              },
+              "non_maize_general": {
+                "count": 12,
+                "is_maize": false,
+                "accepted": 0,
+                "accuracy": 1.0,
+                "score_min": 0.0315,
+                "score_median": 0.1937,
+                "score_max": 0.5935
+              },
+              "non_maize_green_clutter": {
+                "count": 9,
+                "is_maize": false,
+                "accepted": 5,
+                "accuracy": 0.4444,
+                "score_min": 0.0114,
+                "score_median": 0.6448,
+                "score_max": 0.9224
+              },
+              "non_maize_monocot_leaves": {
+                "count": 12,
+                "is_maize": false,
+                "accepted": 6,
+                "accuracy": 0.5,
+                "score_min": 0.0786,
+                "score_median": 0.6457,
+                "score_max": 0.9445
+              },
+              "non_maize_other_plants": {
+                "count": 12,
+                "is_maize": false,
+                "accepted": 2,
+                "accuracy": 0.8333,
+                "score_min": 0.0124,
+                "score_median": 0.4171,
+                "score_max": 0.8139
+              }
+            }
+          },
+          "bercak_daun_60": {
+            "sample_size": 60,
+            "accepted": 60,
+            "retention_rate": 1.0,
+            "score_min": 0.9266,
+            "score_median": 0.9892,
+            "score_max": 0.9981
+          }
+        },
+        "max_youden_j": {
+          "eval_manifest": {
+            "threshold": 0.615,
+            "total": 82,
+            "tp": 28,
+            "fn": 9,
+            "fp": 13,
+            "tn": 32,
+            "tpr": 0.7568,
+            "fpr": 0.2889,
+            "accuracy": 0.7317,
+            "precision": 0.6829,
+            "f1": 0.7179,
+            "per_category": {
+              "maize_common_rust": {
+                "count": 10,
+                "is_maize": true,
+                "accepted": 10,
+                "accuracy": 1.0,
+                "score_min": 0.8966,
+                "score_median": 0.972,
+                "score_max": 0.9883
+              },
+              "maize_gray_leaf_spot": {
+                "count": 5,
+                "is_maize": true,
+                "accepted": 4,
+                "accuracy": 0.8,
+                "score_min": 0.256,
+                "score_median": 0.7695,
+                "score_max": 0.9872
+              },
+              "maize_healthy": {
+                "count": 12,
+                "is_maize": true,
+                "accepted": 4,
+                "accuracy": 0.3333,
+                "score_min": 0.3005,
+                "score_median": 0.4816,
+                "score_max": 0.8296
+              },
+              "maize_northern_blight": {
+                "count": 10,
+                "is_maize": true,
+                "accepted": 10,
+                "accuracy": 1.0,
+                "score_min": 0.8001,
+                "score_median": 0.9636,
+                "score_max": 0.9884
+              },
+              "non_maize_general": {
+                "count": 12,
+                "is_maize": false,
+                "accepted": 0,
+                "accuracy": 1.0,
+                "score_min": 0.0315,
+                "score_median": 0.1937,
+                "score_max": 0.5935
+              },
+              "non_maize_green_clutter": {
+                "count": 9,
+                "is_maize": false,
+                "accepted": 5,
+                "accuracy": 0.4444,
+                "score_min": 0.0114,
+                "score_median": 0.6448,
+                "score_max": 0.9224
+              },
+              "non_maize_monocot_leaves": {
+                "count": 12,
+                "is_maize": false,
+                "accepted": 6,
+                "accuracy": 0.5,
+                "score_min": 0.0786,
+                "score_median": 0.6457,
+                "score_max": 0.9445
+              },
+              "non_maize_other_plants": {
+                "count": 12,
+                "is_maize": false,
+                "accepted": 2,
+                "accuracy": 0.8333,
+                "score_min": 0.0124,
+                "score_median": 0.4171,
+                "score_max": 0.8139
+              }
+            }
+          },
+          "bercak_daun_60": {
+            "sample_size": 60,
+            "accepted": 60,
+            "retention_rate": 1.0,
+            "score_min": 0.9266,
+            "score_median": 0.9892,
+            "score_max": 0.9981
+          }
+        },
+        "fpr_le_008": {
+          "eval_manifest": {
+            "threshold": 0.71,
+            "total": 82,
+            "tp": 25,
+            "fn": 12,
+            "fp": 10,
+            "tn": 35,
+            "tpr": 0.6757,
+            "fpr": 0.2222,
+            "accuracy": 0.7317,
+            "precision": 0.7143,
+            "f1": 0.6944,
+            "per_category": {
+              "maize_common_rust": {
+                "count": 10,
+                "is_maize": true,
+                "accepted": 10,
+                "accuracy": 1.0,
+                "score_min": 0.8966,
+                "score_median": 0.972,
+                "score_max": 0.9883
+              },
+              "maize_gray_leaf_spot": {
+                "count": 5,
+                "is_maize": true,
+                "accepted": 3,
+                "accuracy": 0.6,
+                "score_min": 0.256,
+                "score_median": 0.7695,
+                "score_max": 0.9872
+              },
+              "maize_healthy": {
+                "count": 12,
+                "is_maize": true,
+                "accepted": 2,
+                "accuracy": 0.1667,
+                "score_min": 0.3005,
+                "score_median": 0.4816,
+                "score_max": 0.8296
+              },
+              "maize_northern_blight": {
+                "count": 10,
+                "is_maize": true,
+                "accepted": 10,
+                "accuracy": 1.0,
+                "score_min": 0.8001,
+                "score_median": 0.9636,
+                "score_max": 0.9884
+              },
+              "non_maize_general": {
+                "count": 12,
+                "is_maize": false,
+                "accepted": 0,
+                "accuracy": 1.0,
+                "score_min": 0.0315,
+                "score_median": 0.1937,
+                "score_max": 0.5935
+              },
+              "non_maize_green_clutter": {
+                "count": 9,
+                "is_maize": false,
+                "accepted": 4,
+                "accuracy": 0.5556,
+                "score_min": 0.0114,
+                "score_median": 0.6448,
+                "score_max": 0.9224
+              },
+              "non_maize_monocot_leaves": {
+                "count": 12,
+                "is_maize": false,
+                "accepted": 5,
+                "accuracy": 0.5833,
+                "score_min": 0.0786,
+                "score_median": 0.6457,
+                "score_max": 0.9445
+              },
+              "non_maize_other_plants": {
+                "count": 12,
+                "is_maize": false,
+                "accepted": 1,
+                "accuracy": 0.9167,
+                "score_min": 0.0124,
+                "score_median": 0.4171,
+                "score_max": 0.8139
+              }
+            }
+          },
+          "bercak_daun_60": {
+            "sample_size": 60,
+            "accepted": 60,
+            "retention_rate": 1.0,
+            "score_min": 0.9266,
+            "score_median": 0.9892,
+            "score_max": 0.9981
+          }
+        }
+      }
+    },
+    "convnext_tiny_binary_ft": {
+      "val_calibration": {
+        "field_val_count": 64,
+        "field_val_auroc": 0.9333,
+        "full_val_auroc": 0.9908,
+        "max_f1": {
+          "threshold": 0.72,
+          "tp": 22,
+          "fn": 3,
+          "fp": 1,
+          "tn": 38,
+          "tpr": 0.88,
+          "fpr": 0.0256,
+          "accuracy": 0.9375,
+          "precision": 0.9565,
+          "f1": 0.9167,
+          "youden_j": 0.8544
+        },
+        "max_youden_j": {
+          "threshold": 0.72,
+          "tp": 22,
+          "fn": 3,
+          "fp": 1,
+          "tn": 38,
+          "tpr": 0.88,
+          "fpr": 0.0256,
+          "accuracy": 0.9375,
+          "precision": 0.9565,
+          "f1": 0.9167,
+          "youden_j": 0.8544
+        },
+        "fpr_le_008": {
+          "threshold": 0.72,
+          "tp": 22,
+          "fn": 3,
+          "fp": 1,
+          "tn": 38,
+          "tpr": 0.88,
+          "fpr": 0.0256,
+          "accuracy": 0.9375,
+          "precision": 0.9565,
+          "f1": 0.9167,
+          "youden_j": 0.8544
+        }
+      },
+      "operating_points": {
+        "max_f1": {
+          "eval_manifest": {
+            "threshold": 0.72,
+            "total": 82,
+            "tp": 22,
+            "fn": 15,
+            "fp": 5,
+            "tn": 40,
+            "tpr": 0.5946,
+            "fpr": 0.1111,
+            "accuracy": 0.7561,
+            "precision": 0.8148,
+            "f1": 0.6875,
+            "per_category": {
+              "maize_common_rust": {
+                "count": 10,
+                "is_maize": true,
+                "accepted": 10,
+                "accuracy": 1.0,
+                "score_min": 0.7534,
+                "score_median": 0.9599,
+                "score_max": 0.9883
+              },
+              "maize_gray_leaf_spot": {
+                "count": 5,
+                "is_maize": true,
+                "accepted": 3,
+                "accuracy": 0.6,
+                "score_min": 0.2892,
+                "score_median": 0.8579,
+                "score_max": 0.9896
+              },
+              "maize_healthy": {
+                "count": 12,
+                "is_maize": true,
+                "accepted": 1,
+                "accuracy": 0.0833,
+                "score_min": 0.0933,
+                "score_median": 0.2515,
+                "score_max": 0.7289
+              },
+              "maize_northern_blight": {
+                "count": 10,
+                "is_maize": true,
+                "accepted": 8,
+                "accuracy": 0.8,
+                "score_min": 0.5926,
+                "score_median": 0.9244,
+                "score_max": 0.9753
+              },
+              "non_maize_general": {
+                "count": 12,
+                "is_maize": false,
+                "accepted": 0,
+                "accuracy": 1.0,
+                "score_min": 0.0473,
+                "score_median": 0.2785,
+                "score_max": 0.6093
+              },
+              "non_maize_green_clutter": {
+                "count": 9,
+                "is_maize": false,
+                "accepted": 1,
+                "accuracy": 0.8889,
+                "score_min": 0.0183,
+                "score_median": 0.1583,
+                "score_max": 0.9392
+              },
+              "non_maize_monocot_leaves": {
+                "count": 12,
+                "is_maize": false,
+                "accepted": 3,
+                "accuracy": 0.75,
+                "score_min": 0.0578,
+                "score_median": 0.5799,
+                "score_max": 0.9105
+              },
+              "non_maize_other_plants": {
+                "count": 12,
+                "is_maize": false,
+                "accepted": 1,
+                "accuracy": 0.9167,
+                "score_min": 0.0386,
+                "score_median": 0.2994,
+                "score_max": 0.7811
+              }
+            }
+          },
+          "bercak_daun_60": {
+            "sample_size": 60,
+            "accepted": 60,
+            "retention_rate": 1.0,
+            "score_min": 0.9239,
+            "score_median": 0.9692,
+            "score_max": 0.9945
+          }
+        },
+        "max_youden_j": {
+          "eval_manifest": {
+            "threshold": 0.72,
+            "total": 82,
+            "tp": 22,
+            "fn": 15,
+            "fp": 5,
+            "tn": 40,
+            "tpr": 0.5946,
+            "fpr": 0.1111,
+            "accuracy": 0.7561,
+            "precision": 0.8148,
+            "f1": 0.6875,
+            "per_category": {
+              "maize_common_rust": {
+                "count": 10,
+                "is_maize": true,
+                "accepted": 10,
+                "accuracy": 1.0,
+                "score_min": 0.7534,
+                "score_median": 0.9599,
+                "score_max": 0.9883
+              },
+              "maize_gray_leaf_spot": {
+                "count": 5,
+                "is_maize": true,
+                "accepted": 3,
+                "accuracy": 0.6,
+                "score_min": 0.2892,
+                "score_median": 0.8579,
+                "score_max": 0.9896
+              },
+              "maize_healthy": {
+                "count": 12,
+                "is_maize": true,
+                "accepted": 1,
+                "accuracy": 0.0833,
+                "score_min": 0.0933,
+                "score_median": 0.2515,
+                "score_max": 0.7289
+              },
+              "maize_northern_blight": {
+                "count": 10,
+                "is_maize": true,
+                "accepted": 8,
+                "accuracy": 0.8,
+                "score_min": 0.5926,
+                "score_median": 0.9244,
+                "score_max": 0.9753
+              },
+              "non_maize_general": {
+                "count": 12,
+                "is_maize": false,
+                "accepted": 0,
+                "accuracy": 1.0,
+                "score_min": 0.0473,
+                "score_median": 0.2785,
+                "score_max": 0.6093
+              },
+              "non_maize_green_clutter": {
+                "count": 9,
+                "is_maize": false,
+                "accepted": 1,
+                "accuracy": 0.8889,
+                "score_min": 0.0183,
+                "score_median": 0.1583,
+                "score_max": 0.9392
+              },
+              "non_maize_monocot_leaves": {
+                "count": 12,
+                "is_maize": false,
+                "accepted": 3,
+                "accuracy": 0.75,
+                "score_min": 0.0578,
+                "score_median": 0.5799,
+                "score_max": 0.9105
+              },
+              "non_maize_other_plants": {
+                "count": 12,
+                "is_maize": false,
+                "accepted": 1,
+                "accuracy": 0.9167,
+                "score_min": 0.0386,
+                "score_median": 0.2994,
+                "score_max": 0.7811
+              }
+            }
+          },
+          "bercak_daun_60": {
+            "sample_size": 60,
+            "accepted": 60,
+            "retention_rate": 1.0,
+            "score_min": 0.9239,
+            "score_median": 0.9692,
+            "score_max": 0.9945
+          }
+        },
+        "fpr_le_008": {
+          "eval_manifest": {
+            "threshold": 0.72,
+            "total": 82,
+            "tp": 22,
+            "fn": 15,
+            "fp": 5,
+            "tn": 40,
+            "tpr": 0.5946,
+            "fpr": 0.1111,
+            "accuracy": 0.7561,
+            "precision": 0.8148,
+            "f1": 0.6875,
+            "per_category": {
+              "maize_common_rust": {
+                "count": 10,
+                "is_maize": true,
+                "accepted": 10,
+                "accuracy": 1.0,
+                "score_min": 0.7534,
+                "score_median": 0.9599,
+                "score_max": 0.9883
+              },
+              "maize_gray_leaf_spot": {
+                "count": 5,
+                "is_maize": true,
+                "accepted": 3,
+                "accuracy": 0.6,
+                "score_min": 0.2892,
+                "score_median": 0.8579,
+                "score_max": 0.9896
+              },
+              "maize_healthy": {
+                "count": 12,
+                "is_maize": true,
+                "accepted": 1,
+                "accuracy": 0.0833,
+                "score_min": 0.0933,
+                "score_median": 0.2515,
+                "score_max": 0.7289
+              },
+              "maize_northern_blight": {
+                "count": 10,
+                "is_maize": true,
+                "accepted": 8,
+                "accuracy": 0.8,
+                "score_min": 0.5926,
+                "score_median": 0.9244,
+                "score_max": 0.9753
+              },
+              "non_maize_general": {
+                "count": 12,
+                "is_maize": false,
+                "accepted": 0,
+                "accuracy": 1.0,
+                "score_min": 0.0473,
+                "score_median": 0.2785,
+                "score_max": 0.6093
+              },
+              "non_maize_green_clutter": {
+                "count": 9,
+                "is_maize": false,
+                "accepted": 1,
+                "accuracy": 0.8889,
+                "score_min": 0.0183,
+                "score_median": 0.1583,
+                "score_max": 0.9392
+              },
+              "non_maize_monocot_leaves": {
+                "count": 12,
+                "is_maize": false,
+                "accepted": 3,
+                "accuracy": 0.75,
+                "score_min": 0.0578,
+                "score_median": 0.5799,
+                "score_max": 0.9105
+              },
+              "non_maize_other_plants": {
+                "count": 12,
+                "is_maize": false,
+                "accepted": 1,
+                "accuracy": 0.9167,
+                "score_min": 0.0386,
+                "score_median": 0.2994,
+                "score_max": 0.7811
+              }
+            }
+          },
+          "bercak_daun_60": {
+            "sample_size": 60,
+            "accepted": 60,
+            "retention_rate": 1.0,
+            "score_min": 0.9239,
+            "score_median": 0.9692,
+            "score_max": 0.9945
+          }
+        }
+      }
+    },
+    "efficientnet_b0_binary_ft": {
+      "val_calibration": {
+        "field_val_count": 64,
+        "field_val_auroc": 0.9292,
+        "full_val_auroc": 0.9908,
+        "max_f1": {
+          "threshold": 0.5,
+          "tp": 21,
+          "fn": 4,
+          "fp": 3,
+          "tn": 36,
+          "tpr": 0.84,
+          "fpr": 0.0769,
+          "accuracy": 0.8906,
+          "precision": 0.875,
+          "f1": 0.8571,
+          "youden_j": 0.7631
+        },
+        "max_youden_j": {
+          "threshold": 0.37,
+          "tp": 23,
+          "fn": 2,
+          "fp": 6,
+          "tn": 33,
+          "tpr": 0.92,
+          "fpr": 0.1538,
+          "accuracy": 0.875,
+          "precision": 0.7931,
+          "f1": 0.8519,
+          "youden_j": 0.7662
+        },
+        "fpr_le_008": {
+          "threshold": 0.445,
+          "tp": 21,
+          "fn": 4,
+          "fp": 3,
+          "tn": 36,
+          "tpr": 0.84,
+          "fpr": 0.0769,
+          "accuracy": 0.8906,
+          "precision": 0.875,
+          "f1": 0.8571,
+          "youden_j": 0.7631
+        }
+      },
+      "operating_points": {
+        "max_f1": {
+          "eval_manifest": {
+            "threshold": 0.5,
+            "total": 82,
+            "tp": 26,
+            "fn": 11,
+            "fp": 16,
+            "tn": 29,
+            "tpr": 0.7027,
+            "fpr": 0.3556,
+            "accuracy": 0.6707,
+            "precision": 0.619,
+            "f1": 0.6582,
+            "per_category": {
+              "maize_common_rust": {
+                "count": 10,
+                "is_maize": true,
+                "accepted": 10,
+                "accuracy": 1.0,
+                "score_min": 0.6007,
+                "score_median": 0.8957,
+                "score_max": 0.9702
+              },
+              "maize_gray_leaf_spot": {
+                "count": 5,
+                "is_maize": true,
+                "accepted": 3,
+                "accuracy": 0.6,
+                "score_min": 0.0779,
+                "score_median": 0.8233,
+                "score_max": 0.9651
+              },
+              "maize_healthy": {
+                "count": 12,
+                "is_maize": true,
+                "accepted": 3,
+                "accuracy": 0.25,
+                "score_min": 0.0806,
+                "score_median": 0.3518,
+                "score_max": 0.8747
+              },
+              "maize_northern_blight": {
+                "count": 10,
+                "is_maize": true,
+                "accepted": 10,
+                "accuracy": 1.0,
+                "score_min": 0.6928,
+                "score_median": 0.923,
+                "score_max": 0.993
+              },
+              "non_maize_general": {
+                "count": 12,
+                "is_maize": false,
+                "accepted": 3,
+                "accuracy": 0.75,
+                "score_min": 0.0182,
+                "score_median": 0.2818,
+                "score_max": 0.7898
+              },
+              "non_maize_green_clutter": {
+                "count": 9,
+                "is_maize": false,
+                "accepted": 5,
+                "accuracy": 0.4444,
+                "score_min": 0.1021,
+                "score_median": 0.597,
+                "score_max": 0.8836
+              },
+              "non_maize_monocot_leaves": {
+                "count": 12,
+                "is_maize": false,
+                "accepted": 4,
+                "accuracy": 0.6667,
+                "score_min": 0.022,
+                "score_median": 0.359,
+                "score_max": 0.931
+              },
+              "non_maize_other_plants": {
+                "count": 12,
+                "is_maize": false,
+                "accepted": 4,
+                "accuracy": 0.6667,
+                "score_min": 0.0537,
+                "score_median": 0.3518,
+                "score_max": 0.7721
+              }
+            }
+          },
+          "bercak_daun_60": {
+            "sample_size": 60,
+            "accepted": 60,
+            "retention_rate": 1.0,
+            "score_min": 0.7756,
+            "score_median": 0.9619,
+            "score_max": 0.99
+          }
+        },
+        "max_youden_j": {
+          "eval_manifest": {
+            "threshold": 0.37,
+            "total": 82,
+            "tp": 28,
+            "fn": 9,
+            "fp": 23,
+            "tn": 22,
+            "tpr": 0.7568,
+            "fpr": 0.5111,
+            "accuracy": 0.6098,
+            "precision": 0.549,
+            "f1": 0.6364,
+            "per_category": {
+              "maize_common_rust": {
+                "count": 10,
+                "is_maize": true,
+                "accepted": 10,
+                "accuracy": 1.0,
+                "score_min": 0.6007,
+                "score_median": 0.8957,
+                "score_max": 0.9702
+              },
+              "maize_gray_leaf_spot": {
+                "count": 5,
+                "is_maize": true,
+                "accepted": 4,
+                "accuracy": 0.8,
+                "score_min": 0.0779,
+                "score_median": 0.8233,
+                "score_max": 0.9651
+              },
+              "maize_healthy": {
+                "count": 12,
+                "is_maize": true,
+                "accepted": 4,
+                "accuracy": 0.3333,
+                "score_min": 0.0806,
+                "score_median": 0.3518,
+                "score_max": 0.8747
+              },
+              "maize_northern_blight": {
+                "count": 10,
+                "is_maize": true,
+                "accepted": 10,
+                "accuracy": 1.0,
+                "score_min": 0.6928,
+                "score_median": 0.923,
+                "score_max": 0.993
+              },
+              "non_maize_general": {
+                "count": 12,
+                "is_maize": false,
+                "accepted": 5,
+                "accuracy": 0.5833,
+                "score_min": 0.0182,
+                "score_median": 0.2818,
+                "score_max": 0.7898
+              },
+              "non_maize_green_clutter": {
+                "count": 9,
+                "is_maize": false,
+                "accepted": 6,
+                "accuracy": 0.3333,
+                "score_min": 0.1021,
+                "score_median": 0.597,
+                "score_max": 0.8836
+              },
+              "non_maize_monocot_leaves": {
+                "count": 12,
+                "is_maize": false,
+                "accepted": 6,
+                "accuracy": 0.5,
+                "score_min": 0.022,
+                "score_median": 0.359,
+                "score_max": 0.931
+              },
+              "non_maize_other_plants": {
+                "count": 12,
+                "is_maize": false,
+                "accepted": 6,
+                "accuracy": 0.5,
+                "score_min": 0.0537,
+                "score_median": 0.3518,
+                "score_max": 0.7721
+              }
+            }
+          },
+          "bercak_daun_60": {
+            "sample_size": 60,
+            "accepted": 60,
+            "retention_rate": 1.0,
+            "score_min": 0.7756,
+            "score_median": 0.9619,
+            "score_max": 0.99
+          }
+        },
+        "fpr_le_008": {
+          "eval_manifest": {
+            "threshold": 0.445,
+            "total": 82,
+            "tp": 26,
+            "fn": 11,
+            "fp": 18,
+            "tn": 27,
+            "tpr": 0.7027,
+            "fpr": 0.4,
+            "accuracy": 0.6463,
+            "precision": 0.5909,
+            "f1": 0.642,
+            "per_category": {
+              "maize_common_rust": {
+                "count": 10,
+                "is_maize": true,
+                "accepted": 10,
+                "accuracy": 1.0,
+                "score_min": 0.6007,
+                "score_median": 0.8957,
+                "score_max": 0.9702
+              },
+              "maize_gray_leaf_spot": {
+                "count": 5,
+                "is_maize": true,
+                "accepted": 3,
+                "accuracy": 0.6,
+                "score_min": 0.0779,
+                "score_median": 0.8233,
+                "score_max": 0.9651
+              },
+              "maize_healthy": {
+                "count": 12,
+                "is_maize": true,
+                "accepted": 3,
+                "accuracy": 0.25,
+                "score_min": 0.0806,
+                "score_median": 0.3518,
+                "score_max": 0.8747
+              },
+              "maize_northern_blight": {
+                "count": 10,
+                "is_maize": true,
+                "accepted": 10,
+                "accuracy": 1.0,
+                "score_min": 0.6928,
+                "score_median": 0.923,
+                "score_max": 0.993
+              },
+              "non_maize_general": {
+                "count": 12,
+                "is_maize": false,
+                "accepted": 4,
+                "accuracy": 0.6667,
+                "score_min": 0.0182,
+                "score_median": 0.2818,
+                "score_max": 0.7898
+              },
+              "non_maize_green_clutter": {
+                "count": 9,
+                "is_maize": false,
+                "accepted": 5,
+                "accuracy": 0.4444,
+                "score_min": 0.1021,
+                "score_median": 0.597,
+                "score_max": 0.8836
+              },
+              "non_maize_monocot_leaves": {
+                "count": 12,
+                "is_maize": false,
+                "accepted": 5,
+                "accuracy": 0.5833,
+                "score_min": 0.022,
+                "score_median": 0.359,
+                "score_max": 0.931
+              },
+              "non_maize_other_plants": {
+                "count": 12,
+                "is_maize": false,
+                "accepted": 4,
+                "accuracy": 0.6667,
+                "score_min": 0.0537,
+                "score_median": 0.3518,
+                "score_max": 0.7721
+              }
+            }
+          },
+          "bercak_daun_60": {
+            "sample_size": 60,
+            "accepted": 60,
+            "retention_rate": 1.0,
+            "score_min": 0.7756,
+            "score_median": 0.9619,
+            "score_max": 0.99
+          }
+        }
+      }
+    }
+  }
+}

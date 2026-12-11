@@ -1,0 +1,256 @@
+{
+  "split_stats": {
+    "drive": {
+      "Bercak Daun": {
+        "train": 160,
+        "val": 40
+      },
+      "Daun Sehat": {
+        "train": 160,
+        "val": 40
+      },
+      "Hawar Daun": {
+        "train": 160,
+        "val": 40
+      },
+      "Karat Daun": {
+        "train": 160,
+        "val": 40
+      }
+    },
+    "field_train": {
+      "Bercak Daun": {
+        "train": 2,
+        "val": 1
+      },
+      "Daun Sehat": {
+        "train": 32,
+        "val": 8
+      },
+      "Hawar Daun": {
+        "train": 24,
+        "val": 6
+      },
+      "Karat Daun": {
+        "train": 24,
+        "val": 6
+      }
+    },
+    "ood": {
+      "field_non_maize/clutter_and_general": {
+        "train": 40,
+        "val": 10
+      },
+      "field_non_maize/monocots": {
+        "train": 40,
+        "val": 10
+      },
+      "field_non_maize/other_plants": {
+        "train": 40,
+        "val": 10
+      },
+      "data/non_maize": {
+        "train": 635,
+        "val": 159
+      }
+    }
+  },
+  "variants": {
+    "convnext_tiny": {
+      "backbone": "convnext_tiny",
+      "eval_maize_accuracy": 0.4865,
+      "eval_maize_correct": 18,
+      "eval_maize_total": 37,
+      "per_class_recall": {
+        "Bercak Daun": {
+          "correct": 1,
+          "total": 5,
+          "recall": 0.2
+        },
+        "Daun Sehat": {
+          "correct": 3,
+          "total": 12,
+          "recall": 0.25
+        },
+        "Hawar Daun": {
+          "correct": 7,
+          "total": 10,
+          "recall": 0.7
+        },
+        "Karat Daun": {
+          "correct": 7,
+          "total": 10,
+          "recall": 0.7
+        }
+      },
+      "confusion_matrix": {
+        "Bercak Daun": {
+          "Bercak Daun": 1,
+          "Daun Sehat": 2,
+          "Hawar Daun": 1,
+          "Karat Daun": 1
+        },
+        "Daun Sehat": {
+          "Bercak Daun": 3,
+          "Daun Sehat": 3,
+          "Hawar Daun": 3,
+          "Karat Daun": 3
+        },
+        "Hawar Daun": {
+          "Bercak Daun": 0,
+          "Daun Sehat": 2,
+          "Hawar Daun": 7,
+          "Karat Daun": 1
+        },
+        "Karat Daun": {
+          "Bercak Daun": 2,
+          "Daun Sehat": 0,
+          "Hawar Daun": 1,
+          "Karat Daun": 7
+        }
+      },
+      "energy_ood_T": {
+        "temperature": 0.6699,
+        "auroc": 0.7526,
+        "fpr_at_tpr95": 0.7333,
+        "maize_energy_median": -6.1641,
+        "non_maize_energy_median": -2.7229
+      },
+      "energy_ood_T1": {
+        "auroc": 0.7544,
+        "fpr_at_tpr95": 0.7333
+      },
+      "msp_ood": {
+        "auroc": 0.6607,
+        "fpr_at_tpr95": 0.8889,
+        "maize_mean_conf": 0.7071,
+        "non_maize_mean_conf": 0.5744
+      },
+      "confident_fp_gate_060": {
+        "count": 16,
+        "total_non_maize": 45,
+        "rate": 0.3556
+      },
+      "val_calibrated_energy_gate": {
+        "val_neg_e_thresh": 5.834,
+        "eval_maize_pass": "20/37",
+        "eval_non_maize_pass_energy": "8/45",
+        "eval_non_maize_pass_both_energy_and_conf060": "8/45"
+      },
+      "drive_bercak_daun_60": {
+        "accuracy": 0.9833,
+        "correct": 59,
+        "total": 60,
+        "mean_confidence": 0.987
+      },
+      "temp_scaling_val": {
+        "temperature": 0.6699,
+        "pre_nll": 0.1459,
+        "post_nll": 0.1255,
+        "pre_ece": 0.0574,
+        "post_ece": 0.0222
+      },
+      "best_epoch": 13,
+      "lr": 0.0001
+    },
+    "resnet50": {
+      "backbone": "resnet50",
+      "eval_maize_accuracy": 0.5676,
+      "eval_maize_correct": 21,
+      "eval_maize_total": 37,
+      "per_class_recall": {
+        "Bercak Daun": {
+          "correct": 0,
+          "total": 5,
+          "recall": 0.0
+        },
+        "Daun Sehat": {
+          "correct": 8,
+          "total": 12,
+          "recall": 0.6667
+        },
+        "Hawar Daun": {
+          "correct": 7,
+          "total": 10,
+          "recall": 0.7
+        },
+        "Karat Daun": {
+          "correct": 6,
+          "total": 10,
+          "recall": 0.6
+        }
+      },
+      "confusion_matrix": {
+        "Bercak Daun": {
+          "Bercak Daun": 0,
+          "Daun Sehat": 1,
+          "Hawar Daun": 4,
+          "Karat Daun": 0
+        },
+        "Daun Sehat": {
+          "Bercak Daun": 0,
+          "Daun Sehat": 8,
+          "Hawar Daun": 2,
+          "Karat Daun": 2
+        },
+        "Hawar Daun": {
+          "Bercak Daun": 0,
+          "Daun Sehat": 2,
+          "Hawar Daun": 7,
+          "Karat Daun": 1
+        },
+        "Karat Daun": {
+          "Bercak Daun": 1,
+          "Daun Sehat": 0,
+          "Hawar Daun": 3,
+          "Karat Daun": 6
+        }
+      },
+      "energy_ood_T": {
+        "temperature": 0.2502,
+        "auroc": 0.7742,
+        "fpr_at_tpr95": 0.8222,
+        "maize_energy_median": -1.8431,
+        "non_maize_energy_median": -1.3214
+      },
+      "energy_ood_T1": {
+        "auroc": 0.7664,
+        "fpr_at_tpr95": 0.8222
+      },
+      "msp_ood": {
+        "auroc": 0.7345,
+        "fpr_at_tpr95": 1.0,
+        "maize_mean_conf": 0.748,
+        "non_maize_mean_conf": 0.5803
+      },
+      "confident_fp_gate_060": {
+        "count": 18,
+        "total_non_maize": 45,
+        "rate": 0.4
+      },
+      "val_calibrated_energy_gate": {
+        "val_neg_e_thresh": 1.6382,
+        "eval_maize_pass": "25/37",
+        "eval_non_maize_pass_energy": "13/45",
+        "eval_non_maize_pass_both_energy_and_conf060": "10/45"
+      },
+      "drive_bercak_daun_60": {
+        "accuracy": 0.95,
+        "correct": 57,
+        "total": 60,
+        "mean_confidence": 0.9853
+      },
+      "temp_scaling_val": {
+        "temperature": 0.2502,
+        "pre_nll": 0.4691,
+        "post_nll": 0.1498,
+        "pre_ece": 0.2897,
+        "post_ece": 0.0435
+      },
+      "best_epoch": 12,
+      "lr": 0.0002
+    }
+  },
+  "best_variant": "resnet50",
+  "checkpoint_path": "artifacts/exp_b2_best.pt"
+}

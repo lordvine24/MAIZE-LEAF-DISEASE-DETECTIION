@@ -1,0 +1,246 @@
+{
+  "backbone": "resnet50",
+  "best_epoch": 11,
+  "checkpoint_path": "artifacts/final_stage2.pt",
+  "split_stats": {
+    "drive": {
+      "Bercak Daun": {
+        "train": 144,
+        "val": 36
+      },
+      "Daun Sehat": {
+        "train": 144,
+        "val": 36
+      },
+      "Hawar Daun": {
+        "train": 144,
+        "val": 36
+      },
+      "Karat Daun": {
+        "train": 144,
+        "val": 36
+      }
+    },
+    "plantdoc_train_corn": {
+      "Corn Gray leaf spot": {
+        "mapped_to": "Bercak Daun",
+        "train": 46,
+        "val": 12
+      },
+      "Corn leaf blight": {
+        "mapped_to": "Hawar Daun",
+        "train": 143,
+        "val": 36
+      },
+      "Corn rust leaf": {
+        "mapped_to": "Karat Daun",
+        "train": 85,
+        "val": 21
+      }
+    },
+    "field_train_maize": {
+      "Bercak Daun": {
+        "train": 2,
+        "val": 1
+      },
+      "Daun Sehat": {
+        "train": 32,
+        "val": 8
+      },
+      "Hawar Daun": {
+        "train": 24,
+        "val": 6
+      },
+      "Karat Daun": {
+        "train": 24,
+        "val": 6
+      }
+    },
+    "ood": {
+      "plantdoc_train_non_corn": {
+        "train": 241,
+        "val": 49
+      },
+      "field_non_maize/clutter_and_general": {
+        "train": 40,
+        "val": 10
+      },
+      "field_non_maize/monocots": {
+        "train": 40,
+        "val": 10
+      },
+      "field_non_maize/other_plants": {
+        "train": 40,
+        "val": 10
+      }
+    },
+    "leakage_filtered_out": {
+      "drive/Bercak Daun": 66,
+      "plantdoc_train/Corn Gray leaf spot": 6,
+      "plantdoc_train/Corn leaf blight": 1,
+      "plantdoc_train_non_corn": 8
+    }
+  },
+  "temp_scaling_val": {
+    "temperature": 0.2027,
+    "pre_nll": 0.6462,
+    "post_nll": 0.2771,
+    "pre_ece": 0.3489,
+    "post_ece": 0.0341
+  },
+  "val_ood": {
+    "auroc": 0.92,
+    "fpr_at_tpr90": 0.2405,
+    "val_neg_e_thresh_90": 1.2231,
+    "fpr_at_tpr95": 0.443,
+    "val_neg_e_thresh_95": 1.0651
+  },
+  "eval_plantdoc_test": {
+    "maize_accuracy": 0.5,
+    "maize_correct": 13,
+    "maize_total": 26,
+    "per_class_recall": {
+      "Bercak Daun": {
+        "correct": 1,
+        "total": 4,
+        "recall": 0.25
+      },
+      "Daun Sehat": {
+        "correct": 0,
+        "total": 0,
+        "recall": 0.0
+      },
+      "Hawar Daun": {
+        "correct": 4,
+        "total": 12,
+        "recall": 0.3333
+      },
+      "Karat Daun": {
+        "correct": 8,
+        "total": 10,
+        "recall": 0.8
+      }
+    },
+    "confusion_matrix": {
+      "Bercak Daun": {
+        "Bercak Daun": 1,
+        "Daun Sehat": 0,
+        "Hawar Daun": 3,
+        "Karat Daun": 0
+      },
+      "Daun Sehat": {
+        "Bercak Daun": 0,
+        "Daun Sehat": 0,
+        "Hawar Daun": 0,
+        "Karat Daun": 0
+      },
+      "Hawar Daun": {
+        "Bercak Daun": 6,
+        "Daun Sehat": 0,
+        "Hawar Daun": 4,
+        "Karat Daun": 2
+      },
+      "Karat Daun": {
+        "Bercak Daun": 2,
+        "Daun Sehat": 0,
+        "Hawar Daun": 0,
+        "Karat Daun": 8
+      }
+    },
+    "energy_ood": {
+      "auroc": 0.8346,
+      "fpr_at_tpr90": 0.4667,
+      "fpr_at_tpr95": 0.4667,
+      "maize_energy_median": -1.3364,
+      "non_maize_energy_median": -0.9865
+    },
+    "confident_fp_gate_060": {
+      "count": 14,
+      "total_non_maize": 60,
+      "rate": 0.2333
+    },
+    "val_calibrated_energy_gate_tpr90": {
+      "val_neg_e_thresh_90": 1.2231,
+      "maize_pass": "19/26",
+      "non_maize_pass_energy": "13/60",
+      "non_maize_pass_both_energy_and_conf060": "6/60"
+    }
+  },
+  "eval_dataset_manifest": {
+    "maize_accuracy": 0.5676,
+    "maize_correct": 21,
+    "maize_total": 37,
+    "per_class_recall": {
+      "Bercak Daun": {
+        "correct": 1,
+        "total": 5,
+        "recall": 0.2
+      },
+      "Daun Sehat": {
+        "correct": 6,
+        "total": 12,
+        "recall": 0.5
+      },
+      "Hawar Daun": {
+        "correct": 6,
+        "total": 10,
+        "recall": 0.6
+      },
+      "Karat Daun": {
+        "correct": 8,
+        "total": 10,
+        "recall": 0.8
+      }
+    },
+    "confusion_matrix": {
+      "Bercak Daun": {
+        "Bercak Daun": 1,
+        "Daun Sehat": 1,
+        "Hawar Daun": 3,
+        "Karat Daun": 0
+      },
+      "Daun Sehat": {
+        "Bercak Daun": 3,
+        "Daun Sehat": 6,
+        "Hawar Daun": 1,
+        "Karat Daun": 2
+      },
+      "Hawar Daun": {
+        "Bercak Daun": 0,
+        "Daun Sehat": 2,
+        "Hawar Daun": 6,
+        "Karat Daun": 2
+      },
+      "Karat Daun": {
+        "Bercak Daun": 2,
+        "Daun Sehat": 0,
+        "Hawar Daun": 0,
+        "Karat Daun": 8
+      }
+    },
+    "energy_ood": {
+      "auroc": 0.7183,
+      "fpr_at_tpr90": 0.8667,
+      "fpr_at_tpr95": 0.9333,
+      "maize_energy_median": -1.4622,
+      "non_maize_energy_median": -1.0951
+    },
+    "confident_fp_gate_060": {
+      "count": 23,
+      "total_non_maize": 45,
+      "rate": 0.5111
+    },
+    "val_calibrated_energy_gate_tpr90": {
+      "val_neg_e_thresh_90": 1.2231,
+      "maize_pass": "26/37",
+      "non_maize_pass_energy": "13/45",
+      "non_maize_pass_both_energy_and_conf060": "10/45"
+    }
+  },
+  "eval_drive_bercak_daun_60": {
+    "accuracy": 0.9667,
+    "correct": 58,
+    "total": 60,
+    "mean_confidence": 0.9365
+  }
+}

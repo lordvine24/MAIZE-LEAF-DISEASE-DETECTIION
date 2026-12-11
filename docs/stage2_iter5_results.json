@@ -1,0 +1,32 @@
+{
+  "val_acc": 0.945,
+  "temperature": 0.9261,
+  "eval_v2_acc": 0.4474,
+  "per_class_recall": {
+    "Bercak Daun": 0.25,
+    "Daun Sehat": 0.0833,
+    "Hawar Daun": 0.5,
+    "Karat Daun": 0.9
+  },
+  "confusion": {
+    "Bercak Daun": {
+      "Hawar Daun": 3,
+      "Bercak Daun": 1
+    },
+    "Hawar Daun": {
+      "Hawar Daun": 6,
+      "Bercak Daun": 5,
+      "Karat Daun": 1
+    },
+    "Karat Daun": {
+      "Karat Daun": 9,
+      "Hawar Daun": 1
+    },
+    "Daun Sehat": {
+      "Hawar Daun": 5,
+      "Daun Sehat": 1,
+      "Karat Daun": 5,
+      "Bercak Daun": 1
+    }
+  }
+}

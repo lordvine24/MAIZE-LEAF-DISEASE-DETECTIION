@@ -1,0 +1,4100 @@
+{
+  "online_summary": {
+    "total": 82,
+    "tp": 19,
+    "fn": 18,
+    "fp": 13,
+    "tn": 32,
+    "accuracy": 0.622,
+    "precision": 0.5938,
+    "recall": 0.5135,
+    "f1": 0.5507,
+    "fpr": 0.2889,
+    "fnr": 0.4865,
+    "threshold_sweep": [
+      {
+        "threshold": -1.5,
+        "acc": 0.622,
+        "tpr": 0.5135,
+        "fpr": 0.2889
+      },
+      {
+        "threshold": -1.0,
+        "acc": 0.6341,
+        "tpr": 0.4865,
+        "fpr": 0.2444
+      },
+      {
+        "threshold": -0.5,
+        "acc": 0.6341,
+        "tpr": 0.3784,
+        "fpr": 0.1556
+      },
+      {
+        "threshold": -0.1,
+        "acc": 0.6098,
+        "tpr": 0.2703,
+        "fpr": 0.1111
+      },
+      {
+        "threshold": 0.0,
+        "acc": 0.6098,
+        "tpr": 0.2432,
+        "fpr": 0.0889
+      },
+      {
+        "threshold": 0.05,
+        "acc": 0.6098,
+        "tpr": 0.2432,
+        "fpr": 0.0889
+      },
+      {
+        "threshold": 0.2,
+        "acc": 0.622,
+        "tpr": 0.2432,
+        "fpr": 0.0667
+      },
+      {
+        "threshold": 0.5,
+        "acc": 0.622,
+        "tpr": 0.2162,
+        "fpr": 0.0444
+      }
+    ],
+    "by_category": {
+      "maize_common_rust": {
+        "count": 10,
+        "is_maize": true,
+        "accepted_by_gatekeeper": 9,
+        "accepted_and_confident": 6,
+        "score_min": -1.6665,
+        "score_median": -0.342,
+        "score_max": 1.6843,
+        "mean_confidence": 0.6534,
+        "stage2_correct_all": 1,
+        "stage2_correct_passed": 1,
+        "pred_distribution": {
+          "Bercak Daun": 9,
+          "Karat Daun": 1
+        }
+      },
+      "maize_gray_leaf_spot": {
+        "count": 5,
+        "is_maize": true,
+        "accepted_by_gatekeeper": 2,
+        "accepted_and_confident": 1,
+        "score_min": -2.8982,
+        "score_median": -1.681,
+        "score_max": 1.6143,
+        "mean_confidence": 0.6626,
+        "stage2_correct_all": 4,
+        "stage2_correct_passed": 1,
+        "pred_distribution": {
+          "Bercak Daun": 4,
+          "Karat Daun": 1
+        }
+      },
+      "maize_healthy": {
+        "count": 12,
+        "is_maize": true,
+        "accepted_by_gatekeeper": 1,
+        "accepted_and_confident": 0,
+        "score_min": -5.0292,
+        "score_median": -3.4395,
+        "score_max": -0.3211,
+        "mean_confidence": 0.6715,
+        "stage2_correct_all": 0,
+        "stage2_correct_passed": 0,
+        "pred_distribution": {
+          "Bercak Daun": 11,
+          "Karat Daun": 1
+        }
+      },
+      "maize_northern_blight": {
+        "count": 10,
+        "is_maize": true,
+        "accepted_by_gatekeeper": 7,
+        "accepted_and_confident": 6,
+        "score_min": -2.9034,
+        "score_median": -0.4198,
+        "score_max": 1.22,
+        "mean_confidence": 0.7354,
+        "stage2_correct_all": 1,
+        "stage2_correct_passed": 1,
+        "pred_distribution": {
+          "Bercak Daun": 8,
+          "Hawar Daun": 1,
+          "Karat Daun": 1
+        }
+      },
+      "non_maize_general": {
+        "count": 12,
+        "is_maize": false,
+        "accepted_by_gatekeeper": 0,
+        "accepted_and_confident": 0,
+        "score_min": -7.52,
+        "score_median": -3.1157,
+        "score_max": -2.2254,
+        "mean_confidence": 0.6578,
+        "stage2_correct_all": null,
+        "stage2_correct_passed": null,
+        "pred_distribution": {
+          "Bercak Daun": 3,
+          "Hawar Daun": 7,
+          "Daun Sehat": 2
+        }
+      },
+      "non_maize_green_clutter": {
+        "count": 9,
+        "is_maize": false,
+        "accepted_by_gatekeeper": 5,
+        "accepted_and_confident": 4,
+        "score_min": -3.047,
+        "score_median": -0.2691,
+        "score_max": 1.0085,
+        "mean_confidence": 0.7176,
+        "stage2_correct_all": null,
+        "stage2_correct_passed": null,
+        "pred_distribution": {
+          "Hawar Daun": 2,
+          "Bercak Daun": 7
+        }
+      },
+      "non_maize_monocot_leaves": {
+        "count": 12,
+        "is_maize": false,
+        "accepted_by_gatekeeper": 4,
+        "accepted_and_confident": 4,
+        "score_min": -4.3953,
+        "score_median": -1.7999,
+        "score_max": -0.0991,
+        "mean_confidence": 0.7356,
+        "stage2_correct_all": null,
+        "stage2_correct_passed": null,
+        "pred_distribution": {
+          "Bercak Daun": 11,
+          "Karat Daun": 1
+        }
+      },
+      "non_maize_other_plants": {
+        "count": 12,
+        "is_maize": false,
+        "accepted_by_gatekeeper": 4,
+        "accepted_and_confident": 4,
+        "score_min": -5.3406,
+        "score_median": -1.9626,
+        "score_max": 0.0882,
+        "mean_confidence": 0.7474,
+        "stage2_correct_all": null,
+        "stage2_correct_passed": null,
+        "pred_distribution": {
+          "Bercak Daun": 12
+        }
+      }
+    },
+    "stage2_confusion": {
+      "Daun Sehat": {
+        "Bercak Daun": 11,
+        "Karat Daun": 1
+      },
+      "Karat Daun": {
+        "Bercak Daun": 9,
+        "Karat Daun": 1
+      },
+      "Hawar Daun": {
+        "Bercak Daun": 8,
+        "Hawar Daun": 1,
+        "Karat Daun": 1
+      },
+      "Bercak Daun": {
+        "Bercak Daun": 4,
+        "Karat Daun": 1
+      }
+    }
+  },
+  "online_records": [
+    {
+      "category": "maize_healthy",
+      "is_maize": true,
+      "expected_disease": "Daun Sehat",
+      "path": "maize_healthy/000.jpg",
+      "source": "inaturalist",
+      "title": "Zea mays (obs 191060161)",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/335077118/medium.jpeg",
+      "maize_score": -1.9176,
+      "feature_l2_norm": 12.5283,
+      "pred_is_maize": false,
+      "pred_class": "Bercak Daun",
+      "pred_english": "Gray Leaf Spot",
+      "confidence": 0.3306,
+      "is_uncertain": true,
+      "probs": {
+        "Bercak Daun": 0.3306,
+        "Daun Sehat": 0.0648,
+        "Hawar Daun": 0.3128,
+        "Karat Daun": 0.2918
+      },
+      "logits": [
+        0.6543,
+        -0.9751,
+        0.5991,
+        0.5296
+      ]
+    },
+    {
+      "category": "maize_healthy",
+      "is_maize": true,
+      "expected_disease": "Daun Sehat",
+      "path": "maize_healthy/001.jpg",
+      "source": "inaturalist",
+      "title": "Zea mays (obs 19359677)",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/29767647/medium.jpeg",
+      "maize_score": -1.9398,
+      "feature_l2_norm": 13.1517,
+      "pred_is_maize": false,
+      "pred_class": "Bercak Daun",
+      "pred_english": "Gray Leaf Spot",
+      "confidence": 0.8416,
+      "is_uncertain": false,
+      "probs": {
+        "Bercak Daun": 0.8416,
+        "Daun Sehat": 0.0694,
+        "Hawar Daun": 0.0431,
+        "Karat Daun": 0.0459
+      },
+      "logits": [
+        2.1273,
+        -0.3684,
+        -0.8442,
+        -0.7822
+      ]
+    },
+    {
+      "category": "maize_healthy",
+      "is_maize": true,
+      "expected_disease": "Daun Sehat",
+      "path": "maize_healthy/002.jpg",
+      "source": "inaturalist",
+      "title": "Zea mays (obs 66236346)",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/106728041/medium.jpg",
+      "maize_score": -0.3211,
+      "feature_l2_norm": 8.9232,
+      "pred_is_maize": true,
+      "pred_class": "Karat Daun",
+      "pred_english": "Maize Rust",
+      "confidence": 0.4467,
+      "is_uncertain": true,
+      "probs": {
+        "Bercak Daun": 0.3676,
+        "Daun Sehat": 0.0838,
+        "Hawar Daun": 0.1018,
+        "Karat Daun": 0.4467
+      },
+      "logits": [
+        0.7408,
+        -0.7374,
+        -0.5434,
+        0.9356
+      ]
+    },
+    {
+      "category": "maize_healthy",
+      "is_maize": true,
+      "expected_disease": "Daun Sehat",
+      "path": "maize_healthy/003.jpg",
+      "source": "inaturalist",
+      "title": "Zea mays (obs 256971751)",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/460872066/medium.jpg",
+      "maize_score": -3.5595,
+      "feature_l2_norm": 16.3032,
+      "pred_is_maize": false,
+      "pred_class": "Bercak Daun",
+      "pred_english": "Gray Leaf Spot",
+      "confidence": 0.9838,
+      "is_uncertain": false,
+      "probs": {
+        "Bercak Daun": 0.9838,
+        "Daun Sehat": 0.0044,
+        "Hawar Daun": 0.0064,
+        "Karat Daun": 0.0054
+      },
+      "logits": [
+        3.8878,
+        -1.5193,
+        -1.1503,
+        -1.3231
+      ]
+    },
+    {
+      "category": "maize_healthy",
+      "is_maize": true,
+      "expected_disease": "Daun Sehat",
+      "path": "maize_healthy/004.jpg",
+      "source": "inaturalist",
+      "title": "Zea mays (obs 147859438)",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/254504966/medium.jpeg",
+      "maize_score": -5.0292,
+      "feature_l2_norm": 16.2558,
+      "pred_is_maize": false,
+      "pred_class": "Bercak Daun",
+      "pred_english": "Gray Leaf Spot",
+      "confidence": 0.8562,
+      "is_uncertain": false,
+      "probs": {
+        "Bercak Daun": 0.8562,
+        "Daun Sehat": 0.0324,
+        "Hawar Daun": 0.0648,
+        "Karat Daun": 0.0466
+      },
+      "logits": [
+        2.1842,
+        -1.0902,
+        -0.3972,
+        -0.7271
+      ]
+    },
+    {
+      "category": "maize_healthy",
+      "is_maize": true,
+      "expected_disease": "Daun Sehat",
+      "path": "maize_healthy/005.jpg",
+      "source": "inaturalist",
+      "title": "Zea mays (obs 135832901)",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/231734941/medium.jpg",
+      "maize_score": -4.6335,
+      "feature_l2_norm": 15.9749,
+      "pred_is_maize": false,
+      "pred_class": "Bercak Daun",
+      "pred_english": "Gray Leaf Spot",
+      "confidence": 0.6124,
+      "is_uncertain": false,
+      "probs": {
+        "Bercak Daun": 0.6124,
+        "Daun Sehat": 0.1216,
+        "Hawar Daun": 0.1754,
+        "Karat Daun": 0.0906
+      },
+      "logits": [
+        1.2557,
+        -0.3611,
+        0.0057,
+        -0.655
+      ]
+    },
+    {
+      "category": "maize_common_rust",
+      "is_maize": true,
+      "expected_disease": "Karat Daun",
+      "path": "maize_common_rust/000.jpg",
+      "source": "inaturalist",
+      "title": "Puccinia sorghi (obs 234709844)",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/417189840/medium.jpg",
+      "maize_score": -1.6665,
+      "feature_l2_norm": 14.241,
+      "pred_is_maize": false,
+      "pred_class": "Bercak Daun",
+      "pred_english": "Gray Leaf Spot",
+      "confidence": 0.8698,
+      "is_uncertain": false,
+      "probs": {
+        "Bercak Daun": 0.8698,
+        "Daun Sehat": 0.0354,
+        "Hawar Daun": 0.054,
+        "Karat Daun": 0.0408
+      },
+      "logits": [
+        2.238,
+        -0.9628,
+        -0.5414,
+        -0.8219
+      ]
+    },
+    {
+      "category": "maize_common_rust",
+      "is_maize": true,
+      "expected_disease": "Karat Daun",
+      "path": "maize_common_rust/001.jpg",
+      "source": "inaturalist",
+      "title": "Puccinia sorghi (obs 131861229)",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/224464242/medium.jpeg",
+      "maize_score": -0.3524,
+      "feature_l2_norm": 12.0274,
+      "pred_is_maize": true,
+      "pred_class": "Bercak Daun",
+      "pred_english": "Gray Leaf Spot",
+      "confidence": 0.6665,
+      "is_uncertain": false,
+      "probs": {
+        "Bercak Daun": 0.6665,
+        "Daun Sehat": 0.0734,
+        "Hawar Daun": 0.195,
+        "Karat Daun": 0.0651
+      },
+      "logits": [
+        1.4181,
+        -0.7884,
+        0.189,
+        -0.908
+      ]
+    },
+    {
+      "category": "maize_common_rust",
+      "is_maize": true,
+      "expected_disease": "Karat Daun",
+      "path": "maize_common_rust/002.jpg",
+      "source": "inaturalist",
+      "title": "Puccinia sorghi (obs 97639234)",
+      "url": "https://static.inaturalist.org/photos/162416809/medium.jpeg",
+      "maize_score": 1.6355,
+      "feature_l2_norm": 9.453,
+      "pred_is_maize": true,
+      "pred_class": "Bercak Daun",
+      "pred_english": "Gray Leaf Spot",
+      "confidence": 0.7972,
+      "is_uncertain": false,
+      "probs": {
+        "Bercak Daun": 0.7972,
+        "Daun Sehat": 0.0281,
+        "Hawar Daun": 0.0781,
+        "Karat Daun": 0.0965
+      },
+      "logits": [
+        1.9674,
+        -1.3774,
+        -0.3552,
+        -0.1441
+      ]
+    },
+    {
+      "category": "maize_common_rust",
+      "is_maize": true,
+      "expected_disease": "Karat Daun",
+      "path": "maize_common_rust/003.jpg",
+      "source": "inaturalist",
+      "title": "Puccinia sorghi (obs 179573238)",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/312651725/medium.png",
+      "maize_score": 1.6843,
+      "feature_l2_norm": 10.2695,
+      "pred_is_maize": true,
+      "pred_class": "Bercak Daun",
+      "pred_english": "Gray Leaf Spot",
+      "confidence": 0.9209,
+      "is_uncertain": false,
+      "probs": {
+        "Bercak Daun": 0.9209,
+        "Daun Sehat": 0.0186,
+        "Hawar Daun": 0.0232,
+        "Karat Daun": 0.0372
+      },
+      "logits": [
+        2.6631,
+        -1.2395,
+        -1.0173,
+        -0.545
+      ]
+    },
+    {
+      "category": "maize_common_rust",
+      "is_maize": true,
+      "expected_disease": "Karat Daun",
+      "path": "maize_common_rust/004.jpg",
+      "source": "inaturalist",
+      "title": "Puccinia sorghi (obs 125274546)",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/212434635/medium.jpg",
+      "maize_score": -0.3317,
+      "feature_l2_norm": 14.6866,
+      "pred_is_maize": true,
+      "pred_class": "Bercak Daun",
+      "pred_english": "Gray Leaf Spot",
+      "confidence": 0.309,
+      "is_uncertain": true,
+      "probs": {
+        "Bercak Daun": 0.309,
+        "Daun Sehat": 0.1285,
+        "Hawar Daun": 0.3038,
+        "Karat Daun": 0.2587
+      },
+      "logits": [
+        0.4325,
+        -0.4451,
+        0.4157,
+        0.2551
+      ]
+    },
+    {
+      "category": "maize_common_rust",
+      "is_maize": true,
+      "expected_disease": "Karat Daun",
+      "path": "maize_common_rust/005.jpg",
+      "source": "inaturalist",
+      "title": "Puccinia sorghi (obs 200251236)",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/353271487/medium.jpeg",
+      "maize_score": -0.6209,
+      "feature_l2_norm": 12.9194,
+      "pred_is_maize": true,
+      "pred_class": "Bercak Daun",
+      "pred_english": "Gray Leaf Spot",
+      "confidence": 0.4051,
+      "is_uncertain": true,
+      "probs": {
+        "Bercak Daun": 0.4051,
+        "Daun Sehat": 0.2084,
+        "Hawar Daun": 0.2176,
+        "Karat Daun": 0.169
+      },
+      "logits": [
+        0.642,
+        -0.0225,
+        0.0205,
+        -0.2323
+      ]
+    },
+    {
+      "category": "maize_common_rust",
+      "is_maize": true,
+      "expected_disease": "Karat Daun",
+      "path": "maize_common_rust/006.jpg",
+      "source": "inaturalist",
+      "title": "Puccinia sorghi (obs 339978612)",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/618587387/medium.jpg",
+      "maize_score": 0.4867,
+      "feature_l2_norm": 12.5465,
+      "pred_is_maize": true,
+      "pred_class": "Karat Daun",
+      "pred_english": "Maize Rust",
+      "confidence": 0.6091,
+      "is_uncertain": false,
+      "probs": {
+        "Bercak Daun": 0.0912,
+        "Daun Sehat": 0.2305,
+        "Hawar Daun": 0.0692,
+        "Karat Daun": 0.6091
+      },
+      "logits": [
+        -0.4243,
+        0.503,
+        -0.7009,
+        1.4748
+      ]
+    },
+    {
+      "category": "maize_common_rust",
+      "is_maize": true,
+      "expected_disease": "Karat Daun",
+      "path": "maize_common_rust/007.jpg",
+      "source": "inaturalist",
+      "title": "Puccinia sorghi (obs 172408454)",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/299293836/medium.jpg",
+      "maize_score": -1.4709,
+      "feature_l2_norm": 15.1574,
+      "pred_is_maize": true,
+      "pred_class": "Bercak Daun",
+      "pred_english": "Gray Leaf Spot",
+      "confidence": 0.6758,
+      "is_uncertain": false,
+      "probs": {
+        "Bercak Daun": 0.6758,
+        "Daun Sehat": 0.0355,
+        "Hawar Daun": 0.2124,
+        "Karat Daun": 0.0763
+      },
+      "logits": [
+        1.6519,
+        -1.2947,
+        0.4947,
+        -0.5296
+      ]
+    },
+    {
+      "category": "maize_common_rust",
+      "is_maize": true,
+      "expected_disease": "Karat Daun",
+      "path": "maize_common_rust/008.jpg",
+      "source": "inaturalist",
+      "title": "Puccinia sorghi (obs 32088649)",
+      "url": "https://static.inaturalist.org/photos/50294760/medium.jpeg",
+      "maize_score": 0.8034,
+      "feature_l2_norm": 12.9024,
+      "pred_is_maize": true,
+      "pred_class": "Bercak Daun",
+      "pred_english": "Gray Leaf Spot",
+      "confidence": 0.4125,
+      "is_uncertain": true,
+      "probs": {
+        "Bercak Daun": 0.4125,
+        "Daun Sehat": 0.2111,
+        "Hawar Daun": 0.1379,
+        "Karat Daun": 0.2386
+      },
+      "logits": [
+        0.614,
+        -0.056,
+        -0.4813,
+        0.0665
+      ]
+    },
+    {
+      "category": "maize_common_rust",
+      "is_maize": true,
+      "expected_disease": "Karat Daun",
+      "path": "maize_common_rust/009.jpg",
+      "source": "inaturalist",
+      "title": "Puccinia sorghi (obs 308322258)",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/556246366/medium.jpg",
+      "maize_score": -0.5482,
+      "feature_l2_norm": 13.4737,
+      "pred_is_maize": true,
+      "pred_class": "Bercak Daun",
+      "pred_english": "Gray Leaf Spot",
+      "confidence": 0.8677,
+      "is_uncertain": false,
+      "probs": {
+        "Bercak Daun": 0.8677,
+        "Daun Sehat": 0.0113,
+        "Hawar Daun": 0.0541,
+        "Karat Daun": 0.0669
+      },
+      "logits": [
+        2.4622,
+        -1.8761,
+        -0.3132,
+        -0.101
+      ]
+    },
+    {
+      "category": "maize_northern_blight",
+      "is_maize": true,
+      "expected_disease": "Hawar Daun",
+      "path": "maize_northern_blight/000.jpg",
+      "source": "inaturalist",
+      "title": "Exserohilum turcicum (obs 95162906)",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/157951651/medium.jpg",
+      "maize_score": 1.0314,
+      "feature_l2_norm": 13.9401,
+      "pred_is_maize": true,
+      "pred_class": "Bercak Daun",
+      "pred_english": "Gray Leaf Spot",
+      "confidence": 0.8551,
+      "is_uncertain": false,
+      "probs": {
+        "Bercak Daun": 0.8551,
+        "Daun Sehat": 0.0328,
+        "Hawar Daun": 0.0932,
+        "Karat Daun": 0.0189
+      },
+      "logits": [
+        2.3192,
+        -0.9419,
+        0.103,
+        -1.4942
+      ]
+    },
+    {
+      "category": "maize_northern_blight",
+      "is_maize": true,
+      "expected_disease": "Hawar Daun",
+      "path": "maize_northern_blight/001.jpg",
+      "source": "inaturalist",
+      "title": "Exserohilum turcicum (obs 55508761)",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/88393012/medium.jpg",
+      "maize_score": 1.22,
+      "feature_l2_norm": 13.0647,
+      "pred_is_maize": true,
+      "pred_class": "Bercak Daun",
+      "pred_english": "Gray Leaf Spot",
+      "confidence": 0.7802,
+      "is_uncertain": false,
+      "probs": {
+        "Bercak Daun": 0.7802,
+        "Daun Sehat": 0.0507,
+        "Hawar Daun": 0.0938,
+        "Karat Daun": 0.0753
+      },
+      "logits": [
+        1.8231,
+        -0.9098,
+        -0.2958,
+        -0.5155
+      ]
+    },
+    {
+      "category": "maize_northern_blight",
+      "is_maize": true,
+      "expected_disease": "Hawar Daun",
+      "path": "maize_northern_blight/002.jpg",
+      "source": "inaturalist",
+      "title": "Exserohilum turcicum (obs 60438466)",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/96642712/medium.jpg",
+      "maize_score": 0.8759,
+      "feature_l2_norm": 11.2777,
+      "pred_is_maize": true,
+      "pred_class": "Bercak Daun",
+      "pred_english": "Gray Leaf Spot",
+      "confidence": 0.7649,
+      "is_uncertain": false,
+      "probs": {
+        "Bercak Daun": 0.7649,
+        "Daun Sehat": 0.0408,
+        "Hawar Daun": 0.153,
+        "Karat Daun": 0.0413
+      },
+      "logits": [
+        1.875,
+        -1.0553,
+        0.2659,
+        -1.045
+      ]
+    },
+    {
+      "category": "maize_gray_leaf_spot",
+      "is_maize": true,
+      "expected_disease": "Bercak Daun",
+      "path": "maize_gray_leaf_spot/000.jpg",
+      "source": "wikimedia",
+      "title": "File:Conidiophores of corn gray leaf spot fungus.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Conidiophores_of_corn_gray_leaf_spot_fungus.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "maize_score": -1.681,
+      "feature_l2_norm": 12.0501,
+      "pred_is_maize": false,
+      "pred_class": "Bercak Daun",
+      "pred_english": "Gray Leaf Spot",
+      "confidence": 0.4924,
+      "is_uncertain": true,
+      "probs": {
+        "Bercak Daun": 0.4924,
+        "Daun Sehat": 0.3851,
+        "Hawar Daun": 0.022,
+        "Karat Daun": 0.1005
+      },
+      "logits": [
+        1.2477,
+        1.0019,
+        -1.8597,
+        -0.3418
+      ]
+    },
+    {
+      "category": "non_maize_monocot_leaves",
+      "is_maize": false,
+      "expected_disease": null,
+      "path": "non_maize_monocot_leaves/000.jpg",
+      "source": "inaturalist",
+      "title": "Sorghum bicolor verticilliflorum (obs 147459041)",
+      "url": "https://static.inaturalist.org/photos/253743240/medium.jpeg",
+      "maize_score": -2.5983,
+      "feature_l2_norm": 14.8506,
+      "pred_is_maize": false,
+      "pred_class": "Bercak Daun",
+      "pred_english": "Gray Leaf Spot",
+      "confidence": 0.4981,
+      "is_uncertain": true,
+      "probs": {
+        "Bercak Daun": 0.4981,
+        "Daun Sehat": 0.0457,
+        "Hawar Daun": 0.3697,
+        "Karat Daun": 0.0865
+      },
+      "logits": [
+        1.1566,
+        -1.232,
+        0.8584,
+        -0.5938
+      ]
+    },
+    {
+      "category": "non_maize_monocot_leaves",
+      "is_maize": false,
+      "expected_disease": null,
+      "path": "non_maize_monocot_leaves/001.jpg",
+      "source": "inaturalist",
+      "title": "Sorghum bicolor bicolor (obs 251915136)",
+      "url": "https://static.inaturalist.org/photos/450847166/medium.jpg",
+      "maize_score": -0.0991,
+      "feature_l2_norm": 9.5759,
+      "pred_is_maize": true,
+      "pred_class": "Bercak Daun",
+      "pred_english": "Gray Leaf Spot",
+      "confidence": 0.8003,
+      "is_uncertain": false,
+      "probs": {
+        "Bercak Daun": 0.8003,
+        "Daun Sehat": 0.0304,
+        "Hawar Daun": 0.1196,
+        "Karat Daun": 0.0496
+      },
+      "logits": [
+        2.0063,
+        -1.2629,
+        0.1058,
+        -0.7741
+      ]
+    },
+    {
+      "category": "non_maize_monocot_leaves",
+      "is_maize": false,
+      "expected_disease": null,
+      "path": "non_maize_monocot_leaves/002.jpg",
+      "source": "inaturalist",
+      "title": "Sorghum bicolor (obs 315889956)",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/570686112/medium.jpg",
+      "maize_score": -2.942,
+      "feature_l2_norm": 13.2893,
+      "pred_is_maize": false,
+      "pred_class": "Bercak Daun",
+      "pred_english": "Gray Leaf Spot",
+      "confidence": 0.4971,
+      "is_uncertain": true,
+      "probs": {
+        "Bercak Daun": 0.4971,
+        "Daun Sehat": 0.116,
+        "Hawar Daun": 0.2616,
+        "Karat Daun": 0.1253
+      },
+      "logits": [
+        0.8775,
+        -0.5778,
+        0.2354,
+        -0.5004
+      ]
+    },
+    {
+      "category": "non_maize_monocot_leaves",
+      "is_maize": false,
+      "expected_disease": null,
+      "path": "non_maize_monocot_leaves/003.jpg",
+      "source": "inaturalist",
+      "title": "Sorghum bicolor (obs 398191183)",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/730418760/medium.jpg",
+      "maize_score": -3.8607,
+      "feature_l2_norm": 13.9699,
+      "pred_is_maize": false,
+      "pred_class": "Bercak Daun",
+      "pred_english": "Gray Leaf Spot",
+      "confidence": 0.5176,
+      "is_uncertain": true,
+      "probs": {
+        "Bercak Daun": 0.5176,
+        "Daun Sehat": 0.0202,
+        "Hawar Daun": 0.0898,
+        "Karat Daun": 0.3724
+      },
+      "logits": [
+        1.4797,
+        -1.7636,
+        -0.2719,
+        1.1506
+      ]
+    },
+    {
+      "category": "non_maize_monocot_leaves",
+      "is_maize": false,
+      "expected_disease": null,
+      "path": "non_maize_monocot_leaves/004.jpg",
+      "source": "inaturalist",
+      "title": "Sorghum bicolor (obs 352081052)",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/642582893/medium.jpg",
+      "maize_score": -1.9067,
+      "feature_l2_norm": 13.2749,
+      "pred_is_maize": false,
+      "pred_class": "Karat Daun",
+      "pred_english": "Maize Rust",
+      "confidence": 0.6842,
+      "is_uncertain": false,
+      "probs": {
+        "Bercak Daun": 0.2546,
+        "Daun Sehat": 0.0264,
+        "Hawar Daun": 0.0348,
+        "Karat Daun": 0.6842
+      },
+      "logits": [
+        0.9434,
+        -1.3247,
+        -1.0456,
+        1.9317
+      ]
+    },
+    {
+      "category": "non_maize_monocot_leaves",
+      "is_maize": false,
+      "expected_disease": null,
+      "path": "non_maize_monocot_leaves/005.jpg",
+      "source": "inaturalist",
+      "title": "Sorghum bicolor (obs 32676753)",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/51269599/medium.jpeg",
+      "maize_score": -4.3953,
+      "feature_l2_norm": 16.0496,
+      "pred_is_maize": false,
+      "pred_class": "Bercak Daun",
+      "pred_english": "Gray Leaf Spot",
+      "confidence": 0.7888,
+      "is_uncertain": false,
+      "probs": {
+        "Bercak Daun": 0.7888,
+        "Daun Sehat": 0.055,
+        "Hawar Daun": 0.0772,
+        "Karat Daun": 0.0791
+      },
+      "logits": [
+        1.822,
+        -0.8421,
+        -0.5025,
+        -0.4783
+      ]
+    },
+    {
+      "category": "non_maize_monocot_leaves",
+      "is_maize": false,
+      "expected_disease": null,
+      "path": "non_maize_monocot_leaves/006.jpg",
+      "source": "inaturalist",
+      "title": "Saccharum officinarum (obs 35688563)",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/56305397/medium.jpeg",
+      "maize_score": -1.5254,
+      "feature_l2_norm": 11.4684,
+      "pred_is_maize": false,
+      "pred_class": "Bercak Daun",
+      "pred_english": "Gray Leaf Spot",
+      "confidence": 0.7336,
+      "is_uncertain": false,
+      "probs": {
+        "Bercak Daun": 0.7336,
+        "Daun Sehat": 0.1428,
+        "Hawar Daun": 0.0848,
+        "Karat Daun": 0.0388
+      },
+      "logits": [
+        1.7285,
+        0.0916,
+        -0.4291,
+        -1.211
+      ]
+    },
+    {
+      "category": "non_maize_monocot_leaves",
+      "is_maize": false,
+      "expected_disease": null,
+      "path": "non_maize_monocot_leaves/007.jpg",
+      "source": "inaturalist",
+      "title": "Saccharum officinarum (obs 123114389)",
+      "url": "https://static.inaturalist.org/photos/208529312/medium.jpeg",
+      "maize_score": -0.614,
+      "feature_l2_norm": 8.6394,
+      "pred_is_maize": true,
+      "pred_class": "Bercak Daun",
+      "pred_english": "Gray Leaf Spot",
+      "confidence": 0.8782,
+      "is_uncertain": false,
+      "probs": {
+        "Bercak Daun": 0.8782,
+        "Daun Sehat": 0.0413,
+        "Hawar Daun": 0.0403,
+        "Karat Daun": 0.0402
+      },
+      "logits": [
+        2.3024,
+        -0.754,
+        -0.7795,
+        -0.7823
+      ]
+    },
+    {
+      "category": "non_maize_monocot_leaves",
+      "is_maize": false,
+      "expected_disease": null,
+      "path": "non_maize_monocot_leaves/008.jpg",
+      "source": "inaturalist",
+      "title": "Saccharum officinarum (obs 42797785)",
+      "url": "https://static.inaturalist.org/photos/67965375/medium.jpg",
+      "maize_score": -3.9149,
+      "feature_l2_norm": 15.6897,
+      "pred_is_maize": false,
+      "pred_class": "Bercak Daun",
+      "pred_english": "Gray Leaf Spot",
+      "confidence": 0.8794,
+      "is_uncertain": false,
+      "probs": {
+        "Bercak Daun": 0.8794,
+        "Daun Sehat": 0.0315,
+        "Hawar Daun": 0.0668,
+        "Karat Daun": 0.0223
+      },
+      "logits": [
+        2.3836,
+        -0.947,
+        -0.1939,
+        -1.2895
+      ]
+    },
+    {
+      "category": "non_maize_monocot_leaves",
+      "is_maize": false,
+      "expected_disease": null,
+      "path": "non_maize_monocot_leaves/009.jpg",
+      "source": "inaturalist",
+      "title": "Saccharum officinarum (obs 42497421)",
+      "url": "https://static.inaturalist.org/photos/67479325/medium.jpg",
+      "maize_score": -1.693,
+      "feature_l2_norm": 11.3839,
+      "pred_is_maize": false,
+      "pred_class": "Bercak Daun",
+      "pred_english": "Gray Leaf Spot",
+      "confidence": 0.8,
+      "is_uncertain": false,
+      "probs": {
+        "Bercak Daun": 0.8,
+        "Daun Sehat": 0.0969,
+        "Hawar Daun": 0.0455,
+        "Karat Daun": 0.0575
+      },
+      "logits": [
+        1.9096,
+        -0.2009,
+        -0.9562,
+        -0.7227
+      ]
+    },
+    {
+      "category": "non_maize_monocot_leaves",
+      "is_maize": false,
+      "expected_disease": null,
+      "path": "non_maize_monocot_leaves/010.jpg",
+      "source": "inaturalist",
+      "title": "Saccharum officinarum (obs 253428516)",
+      "url": "https://static.inaturalist.org/photos/453770823/medium.jpeg",
+      "maize_score": -0.8766,
+      "feature_l2_norm": 10.803,
+      "pred_is_maize": true,
+      "pred_class": "Bercak Daun",
+      "pred_english": "Gray Leaf Spot",
+      "confidence": 0.8284,
+      "is_uncertain": false,
+      "probs": {
+        "Bercak Daun": 0.8284,
+        "Daun Sehat": 0.0243,
+        "Hawar Daun": 0.0792,
+        "Karat Daun": 0.0681
+      },
+      "logits": [
+        2.1064,
+        -1.4229,
+        -0.2417,
+        -0.3919
+      ]
+    },
+    {
+      "category": "non_maize_monocot_leaves",
+      "is_maize": false,
+      "expected_disease": null,
+      "path": "non_maize_monocot_leaves/011.jpg",
+      "source": "inaturalist",
+      "title": "Oryza sativa (obs 69421399)",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/112632629/medium.jpeg",
+      "maize_score": -0.8222,
+      "feature_l2_norm": 10.0106,
+      "pred_is_maize": true,
+      "pred_class": "Bercak Daun",
+      "pred_english": "Gray Leaf Spot",
+      "confidence": 0.9211,
+      "is_uncertain": false,
+      "probs": {
+        "Bercak Daun": 0.9211,
+        "Daun Sehat": 0.0482,
+        "Hawar Daun": 0.0203,
+        "Karat Daun": 0.0104
+      },
+      "logits": [
+        2.7638,
+        -0.1857,
+        -1.0498,
+        -1.7216
+      ]
+    },
+    {
+      "category": "non_maize_other_plants",
+      "is_maize": false,
+      "expected_disease": null,
+      "path": "non_maize_other_plants/000.jpg",
+      "source": "inaturalist",
+      "title": "Solanum lycopersicum (obs 332963902)",
+      "url": "https://static.inaturalist.org/photos/604393302/medium.jpg",
+      "maize_score": -4.4245,
+      "feature_l2_norm": 14.4668,
+      "pred_is_maize": false,
+      "pred_class": "Bercak Daun",
+      "pred_english": "Gray Leaf Spot",
+      "confidence": 0.8837,
+      "is_uncertain": false,
+      "probs": {
+        "Bercak Daun": 0.8837,
+        "Daun Sehat": 0.0335,
+        "Hawar Daun": 0.0564,
+        "Karat Daun": 0.0264
+      },
+      "logits": [
+        2.3363,
+        -0.9372,
+        -0.4153,
+        -1.1751
+      ]
+    },
+    {
+      "category": "non_maize_other_plants",
+      "is_maize": false,
+      "expected_disease": null,
+      "path": "non_maize_other_plants/001.jpg",
+      "source": "inaturalist",
+      "title": "Solanum lycopersicum (obs 92195245)",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/152615084/medium.jpeg",
+      "maize_score": -2.8226,
+      "feature_l2_norm": 15.6481,
+      "pred_is_maize": false,
+      "pred_class": "Bercak Daun",
+      "pred_english": "Gray Leaf Spot",
+      "confidence": 0.7578,
+      "is_uncertain": false,
+      "probs": {
+        "Bercak Daun": 0.7578,
+        "Daun Sehat": 0.059,
+        "Hawar Daun": 0.1222,
+        "Karat Daun": 0.061
+      },
+      "logits": [
+        1.7141,
+        -0.8386,
+        -0.1108,
+        -0.8062
+      ]
+    },
+    {
+      "category": "non_maize_other_plants",
+      "is_maize": false,
+      "expected_disease": null,
+      "path": "non_maize_other_plants/002.jpg",
+      "source": "inaturalist",
+      "title": "Solanum lycopersicum (obs 64241091)",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/103246800/medium.jpg",
+      "maize_score": -1.4343,
+      "feature_l2_norm": 11.7436,
+      "pred_is_maize": true,
+      "pred_class": "Bercak Daun",
+      "pred_english": "Gray Leaf Spot",
+      "confidence": 0.8961,
+      "is_uncertain": false,
+      "probs": {
+        "Bercak Daun": 0.8961,
+        "Daun Sehat": 0.0175,
+        "Hawar Daun": 0.0363,
+        "Karat Daun": 0.0502
+      },
+      "logits": [
+        2.5456,
+        -1.3925,
+        -0.6611,
+        -0.3371
+      ]
+    },
+    {
+      "category": "non_maize_other_plants",
+      "is_maize": false,
+      "expected_disease": null,
+      "path": "non_maize_other_plants/003.jpg",
+      "source": "inaturalist",
+      "title": "Solanum lycopersicum (obs 8193560)",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/10855791/medium.jpg",
+      "maize_score": -1.4586,
+      "feature_l2_norm": 11.6302,
+      "pred_is_maize": true,
+      "pred_class": "Bercak Daun",
+      "pred_english": "Gray Leaf Spot",
+      "confidence": 0.8709,
+      "is_uncertain": false,
+      "probs": {
+        "Bercak Daun": 0.8709,
+        "Daun Sehat": 0.0158,
+        "Hawar Daun": 0.0478,
+        "Karat Daun": 0.0655
+      },
+      "logits": [
+        2.3959,
+        -1.6163,
+        -0.5058,
+        -0.1915
+      ]
+    },
+    {
+      "category": "non_maize_other_plants",
+      "is_maize": false,
+      "expected_disease": null,
+      "path": "non_maize_other_plants/004.jpg",
+      "source": "inaturalist",
+      "title": "Solanum lycopersicum (obs 148148359)",
+      "url": "https://static.inaturalist.org/photos/255062262/medium.jpeg",
+      "maize_score": 0.0882,
+      "feature_l2_norm": 10.0327,
+      "pred_is_maize": true,
+      "pred_class": "Bercak Daun",
+      "pred_english": "Gray Leaf Spot",
+      "confidence": 0.9228,
+      "is_uncertain": false,
+      "probs": {
+        "Bercak Daun": 0.9228,
+        "Daun Sehat": 0.0238,
+        "Hawar Daun": 0.0165,
+        "Karat Daun": 0.0369
+      },
+      "logits": [
+        2.6881,
+        -0.9683,
+        -1.3378,
+        -0.5318
+      ]
+    },
+    {
+      "category": "non_maize_other_plants",
+      "is_maize": false,
+      "expected_disease": null,
+      "path": "non_maize_other_plants/005.jpg",
+      "source": "inaturalist",
+      "title": "Solanum lycopersicum (obs 152156739)",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/262631349/medium.jpg",
+      "maize_score": -2.7852,
+      "feature_l2_norm": 14.3703,
+      "pred_is_maize": false,
+      "pred_class": "Bercak Daun",
+      "pred_english": "Gray Leaf Spot",
+      "confidence": 0.6831,
+      "is_uncertain": false,
+      "probs": {
+        "Bercak Daun": 0.6831,
+        "Daun Sehat": 0.0867,
+        "Hawar Daun": 0.0761,
+        "Karat Daun": 0.154
+      },
+      "logits": [
+        1.4545,
+        -0.6096,
+        -0.7395,
+        -0.0352
+      ]
+    },
+    {
+      "category": "non_maize_other_plants",
+      "is_maize": false,
+      "expected_disease": null,
+      "path": "non_maize_other_plants/006.jpg",
+      "source": "inaturalist",
+      "title": "Musa acuminata truncata (obs 7127784)",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/9171603/medium.jpg",
+      "maize_score": -1.7031,
+      "feature_l2_norm": 10.4697,
+      "pred_is_maize": false,
+      "pred_class": "Bercak Daun",
+      "pred_english": "Gray Leaf Spot",
+      "confidence": 0.5673,
+      "is_uncertain": true,
+      "probs": {
+        "Bercak Daun": 0.5673,
+        "Daun Sehat": 0.0732,
+        "Hawar Daun": 0.0948,
+        "Karat Daun": 0.2647
+      },
+      "logits": [
+        1.2284,
+        -0.8195,
+        -0.5607,
+        0.4659
+      ]
+    },
+    {
+      "category": "non_maize_other_plants",
+      "is_maize": false,
+      "expected_disease": null,
+      "path": "non_maize_other_plants/007.jpg",
+      "source": "inaturalist",
+      "title": "Musa acuminata (obs 58312090)",
+      "url": "https://static.inaturalist.org/photos/93086422/medium.jpeg",
+      "maize_score": -1.605,
+      "feature_l2_norm": 12.7641,
+      "pred_is_maize": false,
+      "pred_class": "Bercak Daun",
+      "pred_english": "Gray Leaf Spot",
+      "confidence": 0.7456,
+      "is_uncertain": false,
+      "probs": {
+        "Bercak Daun": 0.7456,
+        "Daun Sehat": 0.0528,
+        "Hawar Daun": 0.0652,
+        "Karat Daun": 0.1364
+      },
+      "logits": [
+        1.7357,
+        -0.9116,
+        -0.7009,
+        0.0368
+      ]
+    },
+    {
+      "category": "non_maize_other_plants",
+      "is_maize": false,
+      "expected_disease": null,
+      "path": "non_maize_other_plants/008.jpg",
+      "source": "inaturalist",
+      "title": "Musa \u00d7 paradisiaca (obs 244247701)",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/435666756/medium.jpeg",
+      "maize_score": -3.7486,
+      "feature_l2_norm": 15.8913,
+      "pred_is_maize": false,
+      "pred_class": "Bercak Daun",
+      "pred_english": "Gray Leaf Spot",
+      "confidence": 0.7371,
+      "is_uncertain": false,
+      "probs": {
+        "Bercak Daun": 0.7371,
+        "Daun Sehat": 0.0713,
+        "Hawar Daun": 0.1373,
+        "Karat Daun": 0.0543
+      },
+      "logits": [
+        1.6945,
+        -0.641,
+        0.0138,
+        -0.9137
+      ]
+    },
+    {
+      "category": "non_maize_other_plants",
+      "is_maize": false,
+      "expected_disease": null,
+      "path": "non_maize_other_plants/009.jpg",
+      "source": "inaturalist",
+      "title": "Musa acuminata (obs 116784276)",
+      "url": "https://static.inaturalist.org/photos/197165383/medium.jpg",
+      "maize_score": -0.9867,
+      "feature_l2_norm": 11.4008,
+      "pred_is_maize": true,
+      "pred_class": "Bercak Daun",
+      "pred_english": "Gray Leaf Spot",
+      "confidence": 0.7314,
+      "is_uncertain": false,
+      "probs": {
+        "Bercak Daun": 0.7314,
+        "Daun Sehat": 0.0363,
+        "Hawar Daun": 0.092,
+        "Karat Daun": 0.1402
+      },
+      "logits": [
+        1.7706,
+        -1.2313,
+        -0.3022,
+        0.1186
+      ]
+    },
+    {
+      "category": "non_maize_other_plants",
+      "is_maize": false,
+      "expected_disease": null,
+      "path": "non_maize_other_plants/010.jpg",
+      "source": "inaturalist",
+      "title": "Musa \u00d7 paradisiaca (obs 90623792)",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/149797930/medium.jpg",
+      "maize_score": -2.2221,
+      "feature_l2_norm": 13.9692,
+      "pred_is_maize": false,
+      "pred_class": "Bercak Daun",
+      "pred_english": "Gray Leaf Spot",
+      "confidence": 0.8086,
+      "is_uncertain": false,
+      "probs": {
+        "Bercak Daun": 0.8086,
+        "Daun Sehat": 0.0464,
+        "Hawar Daun": 0.1064,
+        "Karat Daun": 0.0386
+      },
+      "logits": [
+        1.9562,
+        -0.9013,
+        -0.0722,
+        -1.0868
+      ]
+    },
+    {
+      "category": "non_maize_other_plants",
+      "is_maize": false,
+      "expected_disease": null,
+      "path": "non_maize_other_plants/011.jpg",
+      "source": "inaturalist",
+      "title": "Taraxacum officinale (obs 26529018)",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/41201675/medium.jpeg",
+      "maize_score": -5.3406,
+      "feature_l2_norm": 18.6001,
+      "pred_is_maize": false,
+      "pred_class": "Bercak Daun",
+      "pred_english": "Gray Leaf Spot",
+      "confidence": 0.3644,
+      "is_uncertain": true,
+      "probs": {
+        "Bercak Daun": 0.3644,
+        "Daun Sehat": 0.2007,
+        "Hawar Daun": 0.2978,
+        "Karat Daun": 0.1372
+      },
+      "logits": [
+        0.5216,
+        -0.0746,
+        0.3198,
+        -0.4554
+      ]
+    },
+    {
+      "category": "non_maize_green_clutter",
+      "is_maize": false,
+      "expected_disease": null,
+      "path": "non_maize_green_clutter/000.jpg",
+      "source": "wikimedia",
+      "title": "File:Deer tongue grass, close up, md, upper marlboro 2014-06-04-11.40.00 ZS PMax (14360453796).jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Deer_tongue_grass%2C_close_up%2C_md%2C_upper_marlboro_2014-06-04-11.40.00_ZS_PMax_%2814360453796%29.jpg/960px-Deer_tongue_grass%2C_close_up%2C_md%2C_upper_marlboro_2014-06-04-11.40.00_ZS_PMax_%2814360453796%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "maize_score": -0.2691,
+      "feature_l2_norm": 14.4458,
+      "pred_is_maize": true,
+      "pred_class": "Hawar Daun",
+      "pred_english": "Northern Corn Leaf Blight",
+      "confidence": 0.3675,
+      "is_uncertain": true,
+      "probs": {
+        "Bercak Daun": 0.1265,
+        "Daun Sehat": 0.1752,
+        "Hawar Daun": 0.3675,
+        "Karat Daun": 0.3309
+      },
+      "logits": [
+        -0.4729,
+        -0.1469,
+        0.5939,
+        0.489
+      ]
+    },
+    {
+      "category": "non_maize_green_clutter",
+      "is_maize": false,
+      "expected_disease": null,
+      "path": "non_maize_green_clutter/001.jpg",
+      "source": "wikimedia",
+      "title": "File:Tiger striping grass.png",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Tiger_striping_grass.png/960px-Tiger_striping_grass.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "maize_score": -2.2269,
+      "feature_l2_norm": 10.6605,
+      "pred_is_maize": false,
+      "pred_class": "Bercak Daun",
+      "pred_english": "Gray Leaf Spot",
+      "confidence": 0.716,
+      "is_uncertain": false,
+      "probs": {
+        "Bercak Daun": 0.716,
+        "Daun Sehat": 0.1042,
+        "Hawar Daun": 0.0833,
+        "Karat Daun": 0.0965
+      },
+      "logits": [
+        1.4882,
+        -0.4396,
+        -0.6629,
+        -0.5163
+      ]
+    },
+    {
+      "category": "non_maize_green_clutter",
+      "is_maize": false,
+      "expected_disease": null,
+      "path": "non_maize_green_clutter/002.jpg",
+      "source": "wikimedia",
+      "title": "File:Green wall of texture (311512588).jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Green_wall_of_texture_%28311512588%29.jpg/960px-Green_wall_of_texture_%28311512588%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "maize_score": -3.047,
+      "feature_l2_norm": 12.5195,
+      "pred_is_maize": false,
+      "pred_class": "Hawar Daun",
+      "pred_english": "Northern Corn Leaf Blight",
+      "confidence": 0.4957,
+      "is_uncertain": true,
+      "probs": {
+        "Bercak Daun": 0.2306,
+        "Daun Sehat": 0.2599,
+        "Hawar Daun": 0.4957,
+        "Karat Daun": 0.0138
+      },
+      "logits": [
+        0.5907,
+        0.7104,
+        1.3562,
+        -2.2226
+      ]
+    },
+    {
+      "category": "non_maize_green_clutter",
+      "is_maize": false,
+      "expected_disease": null,
+      "path": "non_maize_green_clutter/003.jpg",
+      "source": "wikimedia",
+      "title": "File:Surfaces painted brick in a basement.JPG",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Surfaces_painted_brick_in_a_basement.JPG/960px-Surfaces_painted_brick_in_a_basement.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "maize_score": -1.7713,
+      "feature_l2_norm": 10.823,
+      "pred_is_maize": false,
+      "pred_class": "Bercak Daun",
+      "pred_english": "Gray Leaf Spot",
+      "confidence": 0.5783,
+      "is_uncertain": true,
+      "probs": {
+        "Bercak Daun": 0.5783,
+        "Daun Sehat": 0.1436,
+        "Hawar Daun": 0.1684,
+        "Karat Daun": 0.1097
+      },
+      "logits": [
+        1.099,
+        -0.2939,
+        -0.1344,
+        -0.5635
+      ]
+    },
+    {
+      "category": "non_maize_green_clutter",
+      "is_maize": false,
+      "expected_disease": null,
+      "path": "non_maize_green_clutter/005.jpg",
+      "source": "wikimedia",
+      "title": "File:A close-up texture of green Bryum argenteum, silvergreen bryum moss or silvery thread moss.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/A_close-up_texture_of_green_Bryum_argenteum%2C_silvergreen_bryum_moss_or_silvery_thread_moss.jpg/960px-A_close-up_texture_of_green_Bryum_argenteum%2C_silvergreen_bryum_moss_or_silvery_thread_moss.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "maize_score": -2.2381,
+      "feature_l2_norm": 10.9808,
+      "pred_is_maize": false,
+      "pred_class": "Bercak Daun",
+      "pred_english": "Gray Leaf Spot",
+      "confidence": 0.6683,
+      "is_uncertain": false,
+      "probs": {
+        "Bercak Daun": 0.6683,
+        "Daun Sehat": 0.174,
+        "Hawar Daun": 0.0792,
+        "Karat Daun": 0.0784
+      },
+      "logits": [
+        1.4108,
+        0.0652,
+        -0.7214,
+        -0.7317
+      ]
+    },
+    {
+      "category": "non_maize_green_clutter",
+      "is_maize": false,
+      "expected_disease": null,
+      "path": "non_maize_green_clutter/006.jpg",
+      "source": "wikimedia",
+      "title": "File:A fallen log with green moss.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/A_fallen_log_with_green_moss.jpg/960px-A_fallen_log_with_green_moss.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "maize_score": 1.0085,
+      "feature_l2_norm": 12.5501,
+      "pred_is_maize": true,
+      "pred_class": "Bercak Daun",
+      "pred_english": "Gray Leaf Spot",
+      "confidence": 0.9472,
+      "is_uncertain": false,
+      "probs": {
+        "Bercak Daun": 0.9472,
+        "Daun Sehat": 0.0246,
+        "Hawar Daun": 0.0169,
+        "Karat Daun": 0.0113
+      },
+      "logits": [
+        2.9971,
+        -0.6533,
+        -1.027,
+        -1.434
+      ]
+    },
+    {
+      "category": "non_maize_green_clutter",
+      "is_maize": false,
+      "expected_disease": null,
+      "path": "non_maize_green_clutter/007.jpg",
+      "source": "wikimedia",
+      "title": "File:A moss-covered tree, forest scene.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/A_moss-covered_tree%2C_forest_scene.jpg/960px-A_moss-covered_tree%2C_forest_scene.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "maize_score": -0.1855,
+      "feature_l2_norm": 10.2179,
+      "pred_is_maize": true,
+      "pred_class": "Bercak Daun",
+      "pred_english": "Gray Leaf Spot",
+      "confidence": 0.9659,
+      "is_uncertain": false,
+      "probs": {
+        "Bercak Daun": 0.9659,
+        "Daun Sehat": 0.0094,
+        "Hawar Daun": 0.0148,
+        "Karat Daun": 0.0098
+      },
+      "logits": [
+        3.3133,
+        -1.3188,
+        -0.862,
+        -1.2726
+      ]
+    },
+    {
+      "category": "non_maize_green_clutter",
+      "is_maize": false,
+      "expected_disease": null,
+      "path": "non_maize_green_clutter/008.jpg",
+      "source": "wikimedia",
+      "title": "File:A moss-covered tree trunk.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/A_moss-covered_tree_trunk.jpg/960px-A_moss-covered_tree_trunk.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "maize_score": 0.2988,
+      "feature_l2_norm": 11.2987,
+      "pred_is_maize": true,
+      "pred_class": "Bercak Daun",
+      "pred_english": "Gray Leaf Spot",
+      "confidence": 0.9081,
+      "is_uncertain": false,
+      "probs": {
+        "Bercak Daun": 0.9081,
+        "Daun Sehat": 0.0184,
+        "Hawar Daun": 0.057,
+        "Karat Daun": 0.0165
+      },
+      "logits": [
+        2.6521,
+        -1.2458,
+        -0.1162,
+        -1.3552
+      ]
+    },
+    {
+      "category": "non_maize_green_clutter",
+      "is_maize": false,
+      "expected_disease": null,
+      "path": "non_maize_green_clutter/009.jpg",
+      "source": "wikimedia",
+      "title": "File:Close-up of Tree Bark with Moss and Lichen.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/e/e0/Close-up_of_Tree_Bark_with_Moss_and_Lichen.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "maize_score": 0.7936,
+      "feature_l2_norm": 7.2038,
+      "pred_is_maize": true,
+      "pred_class": "Bercak Daun",
+      "pred_english": "Gray Leaf Spot",
+      "confidence": 0.8115,
+      "is_uncertain": false,
+      "probs": {
+        "Bercak Daun": 0.8115,
+        "Daun Sehat": 0.0646,
+        "Hawar Daun": 0.064,
+        "Karat Daun": 0.0599
+      },
+      "logits": [
+        1.8716,
+        -0.6594,
+        -0.6684,
+        -0.7351
+      ]
+    },
+    {
+      "category": "non_maize_general",
+      "is_maize": false,
+      "expected_disease": null,
+      "path": "non_maize_general/000.jpg",
+      "source": "wikimedia",
+      "title": "File:Araceyi.JPG",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Araceyi.JPG/960px-Araceyi.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "maize_score": -2.2254,
+      "feature_l2_norm": 12.4661,
+      "pred_is_maize": false,
+      "pred_class": "Bercak Daun",
+      "pred_english": "Gray Leaf Spot",
+      "confidence": 0.5361,
+      "is_uncertain": true,
+      "probs": {
+        "Bercak Daun": 0.5361,
+        "Daun Sehat": 0.0521,
+        "Hawar Daun": 0.3377,
+        "Karat Daun": 0.0741
+      },
+      "logits": [
+        1.2099,
+        -1.1212,
+        0.7478,
+        -0.7696
+      ]
+    },
+    {
+      "category": "non_maize_general",
+      "is_maize": false,
+      "expected_disease": null,
+      "path": "non_maize_general/001.jpg",
+      "source": "wikimedia",
+      "title": "File:Hand in hand with dad (Unsplash).jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Hand_in_hand_with_dad_%28Unsplash%29.jpg/960px-Hand_in_hand_with_dad_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "maize_score": -2.4513,
+      "feature_l2_norm": 10.9141,
+      "pred_is_maize": false,
+      "pred_class": "Hawar Daun",
+      "pred_english": "Northern Corn Leaf Blight",
+      "confidence": 0.361,
+      "is_uncertain": true,
+      "probs": {
+        "Bercak Daun": 0.2732,
+        "Daun Sehat": 0.2843,
+        "Hawar Daun": 0.361,
+        "Karat Daun": 0.0815
+      },
+      "logits": [
+        0.2968,
+        0.3364,
+        0.5753,
+        -0.9126
+      ]
+    },
+    {
+      "category": "non_maize_general",
+      "is_maize": false,
+      "expected_disease": null,
+      "path": "non_maize_general/002.jpg",
+      "source": "wikimedia",
+      "title": "File:Ibuprofen tablets in palm of hand.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Ibuprofen_tablets_in_palm_of_hand.jpg/960px-Ibuprofen_tablets_in_palm_of_hand.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "maize_score": -7.52,
+      "feature_l2_norm": 20.3035,
+      "pred_is_maize": false,
+      "pred_class": "Hawar Daun",
+      "pred_english": "Northern Corn Leaf Blight",
+      "confidence": 0.5074,
+      "is_uncertain": true,
+      "probs": {
+        "Bercak Daun": 0.1514,
+        "Daun Sehat": 0.2259,
+        "Hawar Daun": 0.5074,
+        "Karat Daun": 0.1154
+      },
+      "logits": [
+        -0.2139,
+        0.1865,
+        0.9958,
+        -0.4851
+      ]
+    },
+    {
+      "category": "non_maize_general",
+      "is_maize": false,
+      "expected_disease": null,
+      "path": "non_maize_general/003.jpg",
+      "source": "wikimedia",
+      "title": "File:JfHands0004aPalmsfvf.JPG",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/JfHands0004aPalmsfvf.JPG/960px-JfHands0004aPalmsfvf.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "maize_score": -3.8452,
+      "feature_l2_norm": 15.737,
+      "pred_is_maize": false,
+      "pred_class": "Hawar Daun",
+      "pred_english": "Northern Corn Leaf Blight",
+      "confidence": 0.9056,
+      "is_uncertain": false,
+      "probs": {
+        "Bercak Daun": 0.0506,
+        "Daun Sehat": 0.0307,
+        "Hawar Daun": 0.9056,
+        "Karat Daun": 0.0132
+      },
+      "logits": [
+        -0.1226,
+        -0.6229,
+        2.7629,
+        -1.4643
+      ]
+    },
+    {
+      "category": "non_maize_general",
+      "is_maize": false,
+      "expected_disease": null,
+      "path": "non_maize_general/004.jpg",
+      "source": "wikimedia",
+      "title": "File:JfHands0005closefvf.JPG",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/JfHands0005closefvf.JPG/960px-JfHands0005closefvf.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "maize_score": -3.5638,
+      "feature_l2_norm": 15.6398,
+      "pred_is_maize": false,
+      "pred_class": "Hawar Daun",
+      "pred_english": "Northern Corn Leaf Blight",
+      "confidence": 0.6604,
+      "is_uncertain": false,
+      "probs": {
+        "Bercak Daun": 0.2625,
+        "Daun Sehat": 0.0561,
+        "Hawar Daun": 0.6604,
+        "Karat Daun": 0.021
+      },
+      "logits": [
+        0.8137,
+        -0.7299,
+        1.7363,
+        -1.7122
+      ]
+    },
+    {
+      "category": "non_maize_general",
+      "is_maize": false,
+      "expected_disease": null,
+      "path": "non_maize_general/005.jpg",
+      "source": "wikimedia",
+      "title": "File:Dirt.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Dirt.jpg/960px-Dirt.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "maize_score": -3.2969,
+      "feature_l2_norm": 9.3993,
+      "pred_is_maize": false,
+      "pred_class": "Hawar Daun",
+      "pred_english": "Northern Corn Leaf Blight",
+      "confidence": 0.3599,
+      "is_uncertain": true,
+      "probs": {
+        "Bercak Daun": 0.3049,
+        "Daun Sehat": 0.305,
+        "Hawar Daun": 0.3599,
+        "Karat Daun": 0.0302
+      },
+      "logits": [
+        0.6156,
+        0.616,
+        0.7816,
+        -1.6956
+      ]
+    },
+    {
+      "category": "non_maize_general",
+      "is_maize": false,
+      "expected_disease": null,
+      "path": "non_maize_general/006.jpg",
+      "source": "wikimedia",
+      "title": "File:Ground079L 8K-PNG AmbientOcclusion.png",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Ground079L_8K-PNG_AmbientOcclusion.png/960px-Ground079L_8K-PNG_AmbientOcclusion.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "maize_score": -2.9344,
+      "feature_l2_norm": 8.2091,
+      "pred_is_maize": false,
+      "pred_class": "Bercak Daun",
+      "pred_english": "Gray Leaf Spot",
+      "confidence": 0.4008,
+      "is_uncertain": true,
+      "probs": {
+        "Bercak Daun": 0.4008,
+        "Daun Sehat": 0.36,
+        "Hawar Daun": 0.0578,
+        "Karat Daun": 0.1814
+      },
+      "logits": [
+        0.7935,
+        0.686,
+        -1.1436,
+        0.0007
+      ]
+    },
+    {
+      "category": "non_maize_general",
+      "is_maize": false,
+      "expected_disease": null,
+      "path": "non_maize_general/007.jpg",
+      "source": "wikimedia",
+      "title": "File:Ground079L 8K-PNG Color.png",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Ground079L_8K-PNG_Color.png/960px-Ground079L_8K-PNG_Color.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "maize_score": -2.7729,
+      "feature_l2_norm": 7.6817,
+      "pred_is_maize": false,
+      "pred_class": "Hawar Daun",
+      "pred_english": "Northern Corn Leaf Blight",
+      "confidence": 0.9773,
+      "is_uncertain": false,
+      "probs": {
+        "Bercak Daun": 0.0078,
+        "Daun Sehat": 0.0089,
+        "Hawar Daun": 0.9773,
+        "Karat Daun": 0.006
+      },
+      "logits": [
+        -0.8517,
+        -0.7157,
+        3.9776,
+        -1.122
+      ]
+    },
+    {
+      "category": "non_maize_general",
+      "is_maize": false,
+      "expected_disease": null,
+      "path": "non_maize_general/008.jpg",
+      "source": "wikimedia",
+      "title": "File:Ground079L 8K-PNG Displacement.png",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Ground079L_8K-PNG_Displacement.png/960px-Ground079L_8K-PNG_Displacement.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "maize_score": -3.3848,
+      "feature_l2_norm": 6.3093,
+      "pred_is_maize": false,
+      "pred_class": "Daun Sehat",
+      "pred_english": "Healthy Leaf",
+      "confidence": 0.9337,
+      "is_uncertain": false,
+      "probs": {
+        "Bercak Daun": 0.0359,
+        "Daun Sehat": 0.9337,
+        "Hawar Daun": 0.0236,
+        "Karat Daun": 0.0067
+      },
+      "logits": [
+        -0.2073,
+        3.0499,
+        -0.6264,
+        -1.8925
+      ]
+    },
+    {
+      "category": "non_maize_general",
+      "is_maize": false,
+      "expected_disease": null,
+      "path": "non_maize_general/009.jpg",
+      "source": "wikimedia",
+      "title": "File:Ground079L 8K-PNG NormalGL.png",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Ground079L_8K-PNG_NormalGL.png/960px-Ground079L_8K-PNG_NormalGL.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "maize_score": -2.48,
+      "feature_l2_norm": 6.8817,
+      "pred_is_maize": false,
+      "pred_class": "Daun Sehat",
+      "pred_english": "Healthy Leaf",
+      "confidence": 0.7242,
+      "is_uncertain": false,
+      "probs": {
+        "Bercak Daun": 0.1725,
+        "Daun Sehat": 0.7242,
+        "Hawar Daun": 0.0704,
+        "Karat Daun": 0.0329
+      },
+      "logits": [
+        0.3636,
+        1.7984,
+        -0.5326,
+        -1.2941
+      ]
+    },
+    {
+      "category": "non_maize_general",
+      "is_maize": false,
+      "expected_disease": null,
+      "path": "non_maize_general/010.jpg",
+      "source": "wikimedia",
+      "title": "File:1128-1\u8a5e\u5178\u5efa\u7f6e\u6703\u8b70.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/1128-1%E8%A9%9E%E5%85%B8%E5%BB%BA%E7%BD%AE%E6%9C%83%E8%AD%B0.jpg/960px-1128-1%E8%A9%9E%E5%85%B8%E5%BB%BA%E7%BD%AE%E6%9C%83%E8%AD%B0.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "maize_score": -2.8566,
+      "feature_l2_norm": 13.2573,
+      "pred_is_maize": false,
+      "pred_class": "Bercak Daun",
+      "pred_english": "Gray Leaf Spot",
+      "confidence": 0.9382,
+      "is_uncertain": false,
+      "probs": {
+        "Bercak Daun": 0.9382,
+        "Daun Sehat": 0.0091,
+        "Hawar Daun": 0.0278,
+        "Karat Daun": 0.0249
+      },
+      "logits": [
+        2.9655,
+        -1.6706,
+        -0.5522,
+        -0.6652
+      ]
+    },
+    {
+      "category": "non_maize_general",
+      "is_maize": false,
+      "expected_disease": null,
+      "path": "non_maize_general/011.jpg",
+      "source": "wikimedia",
+      "title": "File:Aerial view of woman using computer laptop and a smartphone on wooden table (40640189245).jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Aerial_view_of_woman_using_computer_laptop_and_a_smartphone_on_wooden_table_%2840640189245%29.jpg/960px-Aerial_view_of_woman_using_computer_laptop_and_a_smartphone_on_wooden_table_%2840640189245%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "maize_score": -5.9472,
+      "feature_l2_norm": 18.0456,
+      "pred_is_maize": false,
+      "pred_class": "Hawar Daun",
+      "pred_english": "Northern Corn Leaf Blight",
+      "confidence": 0.5887,
+      "is_uncertain": true,
+      "probs": {
+        "Bercak Daun": 0.2538,
+        "Daun Sehat": 0.0569,
+        "Hawar Daun": 0.5887,
+        "Karat Daun": 0.1006
+      },
+      "logits": [
+        0.4824,
+        -1.0135,
+        1.3237,
+        -0.4434
+      ]
+    },
+    {
+      "category": "maize_healthy",
+      "is_maize": true,
+      "expected_disease": "Daun Sehat",
+      "path": "maize_healthy/006.jpg",
+      "source": "wikimedia",
+      "title": "File:13-Stack 199 Maize 10x obj leaf print.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/13-Stack_199_Maize_10x_obj_leaf_print.jpg/960px-13-Stack_199_Maize_10x_obj_leaf_print.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "maize_score": -3.1429,
+      "feature_l2_norm": 11.4895,
+      "pred_is_maize": false,
+      "pred_class": "Bercak Daun",
+      "pred_english": "Gray Leaf Spot",
+      "confidence": 0.3634,
+      "is_uncertain": true,
+      "probs": {
+        "Bercak Daun": 0.3634,
+        "Daun Sehat": 0.1954,
+        "Hawar Daun": 0.2445,
+        "Karat Daun": 0.1968
+      },
+      "logits": [
+        0.4186,
+        -0.202,
+        0.0225,
+        -0.1948
+      ]
+    },
+    {
+      "category": "maize_healthy",
+      "is_maize": true,
+      "expected_disease": "Daun Sehat",
+      "path": "maize_healthy/007.jpg",
+      "source": "wikimedia",
+      "title": "File:13-Stack 200 Maize 40x obj leaf print.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/13-Stack_200_Maize_40x_obj_leaf_print.jpg/960px-13-Stack_200_Maize_40x_obj_leaf_print.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "maize_score": -3.3467,
+      "feature_l2_norm": 12.701,
+      "pred_is_maize": false,
+      "pred_class": "Bercak Daun",
+      "pred_english": "Gray Leaf Spot",
+      "confidence": 0.7812,
+      "is_uncertain": false,
+      "probs": {
+        "Bercak Daun": 0.7812,
+        "Daun Sehat": 0.1226,
+        "Hawar Daun": 0.0396,
+        "Karat Daun": 0.0566
+      },
+      "logits": [
+        1.8412,
+        -0.0107,
+        -1.1413,
+        -0.7837
+      ]
+    },
+    {
+      "category": "maize_healthy",
+      "is_maize": true,
+      "expected_disease": "Daun Sehat",
+      "path": "maize_healthy/008.jpg",
+      "source": "wikimedia",
+      "title": "File:Angiosperm Morphology Bulliform Cells in Zea Leaf (37473345411).jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Angiosperm_Morphology_Bulliform_Cells_in_Zea_Leaf_%2837473345411%29.jpg/960px-Angiosperm_Morphology_Bulliform_Cells_in_Zea_Leaf_%2837473345411%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "maize_score": -3.5004,
+      "feature_l2_norm": 13.4155,
+      "pred_is_maize": false,
+      "pred_class": "Bercak Daun",
+      "pred_english": "Gray Leaf Spot",
+      "confidence": 0.7891,
+      "is_uncertain": false,
+      "probs": {
+        "Bercak Daun": 0.7891,
+        "Daun Sehat": 0.0515,
+        "Hawar Daun": 0.0533,
+        "Karat Daun": 0.1061
+      },
+      "logits": [
+        1.8608,
+        -0.8687,
+        -0.8337,
+        -0.1458
+      ]
+    },
+    {
+      "category": "maize_healthy",
+      "is_maize": true,
+      "expected_disease": "Daun Sehat",
+      "path": "maize_healthy/009.jpg",
+      "source": "wikimedia",
+      "title": "File:Angiosperm Morphology Bundle Sheaths in Zea Leaf (36808119403).jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Angiosperm_Morphology_Bundle_Sheaths_in_Zea_Leaf_%2836808119403%29.jpg/960px-Angiosperm_Morphology_Bundle_Sheaths_in_Zea_Leaf_%2836808119403%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "maize_score": -4.2858,
+      "feature_l2_norm": 14.5458,
+      "pred_is_maize": false,
+      "pred_class": "Bercak Daun",
+      "pred_english": "Gray Leaf Spot",
+      "confidence": 0.5901,
+      "is_uncertain": true,
+      "probs": {
+        "Bercak Daun": 0.5901,
+        "Daun Sehat": 0.0629,
+        "Hawar Daun": 0.08,
+        "Karat Daun": 0.267
+      },
+      "logits": [
+        1.2809,
+        -0.9579,
+        -0.7167,
+        0.4878
+      ]
+    },
+    {
+      "category": "maize_healthy",
+      "is_maize": true,
+      "expected_disease": "Daun Sehat",
+      "path": "maize_healthy/010.jpg",
+      "source": "wikimedia",
+      "title": "File:Angiosperm Morphology Epidermal Trichome in Zea Leaf (37215761090).jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Angiosperm_Morphology_Epidermal_Trichome_in_Zea_Leaf_%2837215761090%29.jpg/960px-Angiosperm_Morphology_Epidermal_Trichome_in_Zea_Leaf_%2837215761090%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "maize_score": -3.3787,
+      "feature_l2_norm": 13.486,
+      "pred_is_maize": false,
+      "pred_class": "Bercak Daun",
+      "pred_english": "Gray Leaf Spot",
+      "confidence": 0.7376,
+      "is_uncertain": false,
+      "probs": {
+        "Bercak Daun": 0.7376,
+        "Daun Sehat": 0.0655,
+        "Hawar Daun": 0.0833,
+        "Karat Daun": 0.1135
+      },
+      "logits": [
+        1.6593,
+        -0.7621,
+        -0.5213,
+        -0.212
+      ]
+    },
+    {
+      "category": "maize_healthy",
+      "is_maize": true,
+      "expected_disease": "Daun Sehat",
+      "path": "maize_healthy/011.jpg",
+      "source": "wikimedia",
+      "title": "File:Angiosperm Morphology Substomatal Chambers in Zea Leaf (37216538000).jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Angiosperm_Morphology_Substomatal_Chambers_in_Zea_Leaf_%2837216538000%29.jpg/960px-Angiosperm_Morphology_Substomatal_Chambers_in_Zea_Leaf_%2837216538000%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "maize_score": -3.8051,
+      "feature_l2_norm": 13.4345,
+      "pred_is_maize": false,
+      "pred_class": "Bercak Daun",
+      "pred_english": "Gray Leaf Spot",
+      "confidence": 0.7254,
+      "is_uncertain": false,
+      "probs": {
+        "Bercak Daun": 0.7254,
+        "Daun Sehat": 0.0547,
+        "Hawar Daun": 0.0504,
+        "Karat Daun": 0.1695
+      },
+      "logits": [
+        1.6888,
+        -0.8954,
+        -0.9776,
+        0.2347
+      ]
+    },
+    {
+      "category": "maize_northern_blight",
+      "is_maize": true,
+      "expected_disease": "Hawar Daun",
+      "path": "maize_northern_blight/003.jpg",
+      "source": "wikimedia",
+      "title": "File:Northern corn leaf blight.JPG",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Northern_corn_leaf_blight.JPG/960px-Northern_corn_leaf_blight.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "maize_score": -1.9856,
+      "feature_l2_norm": 11.1443,
+      "pred_is_maize": false,
+      "pred_class": "Bercak Daun",
+      "pred_english": "Gray Leaf Spot",
+      "confidence": 0.918,
+      "is_uncertain": false,
+      "probs": {
+        "Bercak Daun": 0.918,
+        "Daun Sehat": 0.0276,
+        "Hawar Daun": 0.0244,
+        "Karat Daun": 0.03
+      },
+      "logits": [
+        2.6554,
+        -0.8478,
+        -0.9714,
+        -0.7665
+      ]
+    },
+    {
+      "category": "maize_northern_blight",
+      "is_maize": true,
+      "expected_disease": "Hawar Daun",
+      "path": "maize_northern_blight/005.jpg",
+      "source": "wikimedia",
+      "title": "File:Conidiophore of Exerohilum turcicum2.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/d/da/Conidiophore_of_Exerohilum_turcicum2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "maize_score": -2.9034,
+      "feature_l2_norm": 12.885,
+      "pred_is_maize": false,
+      "pred_class": "Bercak Daun",
+      "pred_english": "Gray Leaf Spot",
+      "confidence": 0.5516,
+      "is_uncertain": true,
+      "probs": {
+        "Bercak Daun": 0.5516,
+        "Daun Sehat": 0.2674,
+        "Hawar Daun": 0.1026,
+        "Karat Daun": 0.0784
+      },
+      "logits": [
+        1.1686,
+        0.4446,
+        -0.5134,
+        -0.7822
+      ]
+    },
+    {
+      "category": "maize_northern_blight",
+      "is_maize": true,
+      "expected_disease": "Hawar Daun",
+      "path": "maize_northern_blight/006.jpg",
+      "source": "wikimedia",
+      "title": "File:Exserohilum turcicum a1 (1).jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Exserohilum_turcicum_a1_%281%29.jpg/960px-Exserohilum_turcicum_a1_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "maize_score": 0.8414,
+      "feature_l2_norm": 13.2714,
+      "pred_is_maize": true,
+      "pred_class": "Hawar Daun",
+      "pred_english": "Northern Corn Leaf Blight",
+      "confidence": 0.4555,
+      "is_uncertain": true,
+      "probs": {
+        "Bercak Daun": 0.304,
+        "Daun Sehat": 0.1418,
+        "Hawar Daun": 0.4555,
+        "Karat Daun": 0.0987
+      },
+      "logits": [
+        0.4322,
+        -0.3303,
+        0.8367,
+        -0.6923
+      ]
+    },
+    {
+      "category": "maize_northern_blight",
+      "is_maize": true,
+      "expected_disease": "Hawar Daun",
+      "path": "maize_northern_blight/007.jpg",
+      "source": "wikimedia",
+      "title": "File:Exserohilum turcicum a1 (2).jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Exserohilum_turcicum_a1_%282%29.jpg/960px-Exserohilum_turcicum_a1_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "maize_score": -0.6301,
+      "feature_l2_norm": 14.8001,
+      "pred_is_maize": true,
+      "pred_class": "Bercak Daun",
+      "pred_english": "Gray Leaf Spot",
+      "confidence": 0.8297,
+      "is_uncertain": false,
+      "probs": {
+        "Bercak Daun": 0.8297,
+        "Daun Sehat": 0.0498,
+        "Hawar Daun": 0.0415,
+        "Karat Daun": 0.079
+      },
+      "logits": [
+        2.0496,
+        -0.7638,
+        -0.9447,
+        -0.3019
+      ]
+    },
+    {
+      "category": "maize_northern_blight",
+      "is_maize": true,
+      "expected_disease": "Hawar Daun",
+      "path": "maize_northern_blight/008.jpg",
+      "source": "wikimedia",
+      "title": "File:Exserohilum turcicum on Zea mays.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/1/10/Exserohilum_turcicum_on_Zea_mays.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "maize_score": -0.9539,
+      "feature_l2_norm": 13.2621,
+      "pred_is_maize": true,
+      "pred_class": "Karat Daun",
+      "pred_english": "Maize Rust",
+      "confidence": 0.8344,
+      "is_uncertain": false,
+      "probs": {
+        "Bercak Daun": 0.0846,
+        "Daun Sehat": 0.062,
+        "Hawar Daun": 0.0191,
+        "Karat Daun": 0.8344
+      },
+      "logits": [
+        -0.0535,
+        -0.3643,
+        -1.5433,
+        2.2356
+      ]
+    },
+    {
+      "category": "maize_northern_blight",
+      "is_maize": true,
+      "expected_disease": "Hawar Daun",
+      "path": "maize_northern_blight/009.jpg",
+      "source": "wikimedia",
+      "title": "File:Helmintosporioza li\u015bci kukurydzy.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Helmintosporioza_li%C5%9Bci_kukurydzy.jpg/960px-Helmintosporioza_li%C5%9Bci_kukurydzy.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "maize_score": -0.2095,
+      "feature_l2_norm": 14.7985,
+      "pred_is_maize": true,
+      "pred_class": "Bercak Daun",
+      "pred_english": "Gray Leaf Spot",
+      "confidence": 0.8135,
+      "is_uncertain": false,
+      "probs": {
+        "Bercak Daun": 0.8135,
+        "Daun Sehat": 0.0438,
+        "Hawar Daun": 0.1096,
+        "Karat Daun": 0.0331
+      },
+      "logits": [
+        2.0246,
+        -0.898,
+        0.0204,
+        -1.1769
+      ]
+    },
+    {
+      "category": "maize_northern_blight",
+      "is_maize": true,
+      "expected_disease": "Hawar Daun",
+      "path": "maize_northern_blight/011.jpg",
+      "source": "wikimedia",
+      "title": "File:Conidiophore of Exerohilum turcicum2.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/d/da/Conidiophore_of_Exerohilum_turcicum2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "maize_score": -2.9034,
+      "feature_l2_norm": 12.885,
+      "pred_is_maize": false,
+      "pred_class": "Bercak Daun",
+      "pred_english": "Gray Leaf Spot",
+      "confidence": 0.5516,
+      "is_uncertain": true,
+      "probs": {
+        "Bercak Daun": 0.5516,
+        "Daun Sehat": 0.2674,
+        "Hawar Daun": 0.1026,
+        "Karat Daun": 0.0784
+      },
+      "logits": [
+        1.1686,
+        0.4446,
+        -0.5134,
+        -0.7822
+      ]
+    },
+    {
+      "category": "maize_gray_leaf_spot",
+      "is_maize": true,
+      "expected_disease": "Bercak Daun",
+      "path": "maize_gray_leaf_spot/001.jpg",
+      "source": "wikimedia",
+      "title": "File:Disease Cycle Corn Grey Leaf Spot.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/9/9d/Disease_Cycle_Corn_Grey_Leaf_Spot.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "maize_score": -2.8982,
+      "feature_l2_norm": 12.2459,
+      "pred_is_maize": false,
+      "pred_class": "Bercak Daun",
+      "pred_english": "Gray Leaf Spot",
+      "confidence": 0.6328,
+      "is_uncertain": false,
+      "probs": {
+        "Bercak Daun": 0.6328,
+        "Daun Sehat": 0.1563,
+        "Hawar Daun": 0.0853,
+        "Karat Daun": 0.1255
+      },
+      "logits": [
+        1.3183,
+        -0.08,
+        -0.6854,
+        -0.2998
+      ]
+    },
+    {
+      "category": "maize_gray_leaf_spot",
+      "is_maize": true,
+      "expected_disease": "Bercak Daun",
+      "path": "maize_gray_leaf_spot/002.jpg",
+      "source": "wikimedia",
+      "title": "File:Gray leaf spot Cercospora zeae-maydis 5465607.png",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/1/12/Gray_leaf_spot_Cercospora_zeae-maydis_5465607.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "maize_score": 1.6143,
+      "feature_l2_norm": 11.3597,
+      "pred_is_maize": true,
+      "pred_class": "Bercak Daun",
+      "pred_english": "Gray Leaf Spot",
+      "confidence": 0.9587,
+      "is_uncertain": false,
+      "probs": {
+        "Bercak Daun": 0.9587,
+        "Daun Sehat": 0.007,
+        "Hawar Daun": 0.0193,
+        "Karat Daun": 0.0151
+      },
+      "logits": [
+        3.2374,
+        -1.6847,
+        -0.6677,
+        -0.9163
+      ]
+    },
+    {
+      "category": "maize_gray_leaf_spot",
+      "is_maize": true,
+      "expected_disease": "Bercak Daun",
+      "path": "maize_gray_leaf_spot/003.jpg",
+      "source": "wikimedia",
+      "title": "File:A naturalist's wanderings in the Eastern archipelago; a narrative of travel and exploration from 1878 to 1883 (1885) (14782680414).jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/A_naturalist%27s_wanderings_in_the_Eastern_archipelago%3B_a_narrative_of_travel_and_exploration_from_1878_to_1883_%281885%29_%2814782680414%29.jpg/960px-A_naturalist%27s_wanderings_in_the_Eastern_archipelago%3B_a_narrative_of_travel_and_exploration_from_1878_to_1883_%281885%29_%2814782680414%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "maize_score": -2.3942,
+      "feature_l2_norm": 13.1202,
+      "pred_is_maize": false,
+      "pred_class": "Bercak Daun",
+      "pred_english": "Gray Leaf Spot",
+      "confidence": 0.8493,
+      "is_uncertain": false,
+      "probs": {
+        "Bercak Daun": 0.8493,
+        "Daun Sehat": 0.027,
+        "Hawar Daun": 0.0777,
+        "Karat Daun": 0.046
+      },
+      "logits": [
+        2.2055,
+        -1.2412,
+        -0.1866,
+        -0.7102
+      ]
+    },
+    {
+      "category": "maize_gray_leaf_spot",
+      "is_maize": true,
+      "expected_disease": "Bercak Daun",
+      "path": "maize_gray_leaf_spot/004.jpg",
+      "source": "wikimedia",
+      "title": "File:Bipolaris zeicola Northern leaf spot of maize UGA0176078.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/a3/Bipolaris_zeicola_Northern_leaf_spot_of_maize_UGA0176078.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "maize_score": -0.0499,
+      "feature_l2_norm": 11.6084,
+      "pred_is_maize": true,
+      "pred_class": "Karat Daun",
+      "pred_english": "Maize Rust",
+      "confidence": 0.3796,
+      "is_uncertain": true,
+      "probs": {
+        "Bercak Daun": 0.2973,
+        "Daun Sehat": 0.0338,
+        "Hawar Daun": 0.2892,
+        "Karat Daun": 0.3796
+      },
+      "logits": [
+        0.579,
+        -1.5951,
+        0.5514,
+        0.8235
+      ]
+    }
+  ],
+  "drive_summary": {
+    "total": 60,
+    "tp": 60,
+    "fn": 0,
+    "fp": 0,
+    "tn": 0,
+    "accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "fpr": 0.0,
+    "fnr": 0.0,
+    "threshold_sweep": [
+      {
+        "threshold": -1.5,
+        "acc": 1.0,
+        "tpr": 1.0,
+        "fpr": 0.0
+      },
+      {
+        "threshold": -1.0,
+        "acc": 1.0,
+        "tpr": 1.0,
+        "fpr": 0.0
+      },
+      {
+        "threshold": -0.5,
+        "acc": 1.0,
+        "tpr": 1.0,
+        "fpr": 0.0
+      },
+      {
+        "threshold": -0.1,
+        "acc": 1.0,
+        "tpr": 1.0,
+        "fpr": 0.0
+      },
+      {
+        "threshold": 0.0,
+        "acc": 1.0,
+        "tpr": 1.0,
+        "fpr": 0.0
+      },
+      {
+        "threshold": 0.05,
+        "acc": 1.0,
+        "tpr": 1.0,
+        "fpr": 0.0
+      },
+      {
+        "threshold": 0.2,
+        "acc": 0.9833,
+        "tpr": 0.9833,
+        "fpr": 0.0
+      },
+      {
+        "threshold": 0.5,
+        "acc": 0.9667,
+        "tpr": 0.9667,
+        "fpr": 0.0
+      }
+    ],
+    "by_category": {
+      "drive_Bercak Daun": {
+        "count": 60,
+        "is_maize": true,
+        "accepted_by_gatekeeper": 60,
+        "accepted_and_confident": 59,
+        "score_min": 0.1656,
+        "score_median": 2.3289,
+        "score_max": 4.2989,
+        "mean_confidence": 0.9122,
+        "stage2_correct_all": 60,
+        "stage2_correct_passed": 60,
+        "pred_distribution": {
+          "Bercak Daun": 60
+        }
+      }
+    },
+    "stage2_confusion": {
+      "Bercak Daun": {
+        "Bercak Daun": 60
+      }
+    }
+  },
+  "drive_records": [
+    {
+      "category": "drive_Bercak Daun",
+      "is_maize": true,
+      "expected_disease": "Bercak Daun",
+      "path": "data/maize dataset/Bercak Daun/Corn_Gray_Spot (1).jpg",
+      "maize_score": 0.6923,
+      "feature_l2_norm": 9.3975,
+      "pred_is_maize": true,
+      "pred_class": "Bercak Daun",
+      "pred_english": "Gray Leaf Spot",
+      "confidence": 0.568,
+      "is_uncertain": true,
+      "probs": {
+        "Bercak Daun": 0.568,
+        "Daun Sehat": 0.203,
+        "Hawar Daun": 0.0751,
+        "Karat Daun": 0.154
+      },
+      "logits": [
+        1.1128,
+        0.0839,
+        -0.9102,
+        -0.1926
+      ]
+    },
+    {
+      "category": "drive_Bercak Daun",
+      "is_maize": true,
+      "expected_disease": "Bercak Daun",
+      "path": "data/maize dataset/Bercak Daun/Corn_Gray_Spot (106).JPG",
+      "maize_score": 2.2205,
+      "feature_l2_norm": 12.5027,
+      "pred_is_maize": true,
+      "pred_class": "Bercak Daun",
+      "pred_english": "Gray Leaf Spot",
+      "confidence": 0.9216,
+      "is_uncertain": false,
+      "probs": {
+        "Bercak Daun": 0.9216,
+        "Daun Sehat": 0.0288,
+        "Hawar Daun": 0.0263,
+        "Karat Daun": 0.0234
+      },
+      "logits": [
+        2.6508,
+        -0.8149,
+        -0.9066,
+        -1.024
+      ]
+    },
+    {
+      "category": "drive_Bercak Daun",
+      "is_maize": true,
+      "expected_disease": "Bercak Daun",
+      "path": "data/maize dataset/Bercak Daun/Corn_Gray_Spot (113).jpg",
+      "maize_score": 2.4677,
+      "feature_l2_norm": 9.227,
+      "pred_is_maize": true,
+      "pred_class": "Bercak Daun",
+      "pred_english": "Gray Leaf Spot",
+      "confidence": 0.8867,
+      "is_uncertain": false,
+      "probs": {
+        "Bercak Daun": 0.8867,
+        "Daun Sehat": 0.0232,
+        "Hawar Daun": 0.0345,
+        "Karat Daun": 0.0556
+      },
+      "logits": [
+        2.3787,
+        -1.2641,
+        -0.8668,
+        -0.3907
+      ]
+    },
+    {
+      "category": "drive_Bercak Daun",
+      "is_maize": true,
+      "expected_disease": "Bercak Daun",
+      "path": "data/maize dataset/Bercak Daun/Corn_Gray_Spot (120).JPG",
+      "maize_score": 2.4896,
+      "feature_l2_norm": 10.7618,
+      "pred_is_maize": true,
+      "pred_class": "Bercak Daun",
+      "pred_english": "Gray Leaf Spot",
+      "confidence": 0.9071,
+      "is_uncertain": false,
+      "probs": {
+        "Bercak Daun": 0.9071,
+        "Daun Sehat": 0.0291,
+        "Hawar Daun": 0.0348,
+        "Karat Daun": 0.029
+      },
+      "logits": [
+        2.5345,
+        -0.905,
+        -0.7248,
+        -0.9085
+      ]
+    },
+    {
+      "category": "drive_Bercak Daun",
+      "is_maize": true,
+      "expected_disease": "Bercak Daun",
+      "path": "data/maize dataset/Bercak Daun/Corn_Gray_Spot (128).JPG",
+      "maize_score": 1.5808,
+      "feature_l2_norm": 14.1055,
+      "pred_is_maize": true,
+      "pred_class": "Bercak Daun",
+      "pred_english": "Gray Leaf Spot",
+      "confidence": 0.9581,
+      "is_uncertain": false,
+      "probs": {
+        "Bercak Daun": 0.9581,
+        "Daun Sehat": 0.0153,
+        "Hawar Daun": 0.0143,
+        "Karat Daun": 0.0122
+      },
+      "logits": [
+        3.1258,
+        -1.0085,
+        -1.0782,
+        -1.2338
+      ]
+    },
+    {
+      "category": "drive_Bercak Daun",
+      "is_maize": true,
+      "expected_disease": "Bercak Daun",
+      "path": "data/maize dataset/Bercak Daun/Corn_Gray_Spot (135).JPG",
+      "maize_score": 2.8048,
+      "feature_l2_norm": 12.5843,
+      "pred_is_maize": true,
+      "pred_class": "Bercak Daun",
+      "pred_english": "Gray Leaf Spot",
+      "confidence": 0.9647,
+      "is_uncertain": false,
+      "probs": {
+        "Bercak Daun": 0.9647,
+        "Daun Sehat": 0.0142,
+        "Hawar Daun": 0.0119,
+        "Karat Daun": 0.0092
+      },
+      "logits": [
+        3.2703,
+        -0.9485,
+        -1.1261,
+        -1.3807
+      ]
+    },
+    {
+      "category": "drive_Bercak Daun",
+      "is_maize": true,
+      "expected_disease": "Bercak Daun",
+      "path": "data/maize dataset/Bercak Daun/Corn_Gray_Spot (142).JPG",
+      "maize_score": 3.4546,
+      "feature_l2_norm": 13.19,
+      "pred_is_maize": true,
+      "pred_class": "Bercak Daun",
+      "pred_english": "Gray Leaf Spot",
+      "confidence": 0.9582,
+      "is_uncertain": false,
+      "probs": {
+        "Bercak Daun": 0.9582,
+        "Daun Sehat": 0.0143,
+        "Hawar Daun": 0.0148,
+        "Karat Daun": 0.0126
+      },
+      "logits": [
+        3.1728,
+        -1.0306,
+        -0.9944,
+        -1.1548
+      ]
+    },
+    {
+      "category": "drive_Bercak Daun",
+      "is_maize": true,
+      "expected_disease": "Bercak Daun",
+      "path": "data/maize dataset/Bercak Daun/Corn_Gray_Spot (15).jpg",
+      "maize_score": 1.5178,
+      "feature_l2_norm": 11.768,
+      "pred_is_maize": true,
+      "pred_class": "Bercak Daun",
+      "pred_english": "Gray Leaf Spot",
+      "confidence": 0.7885,
+      "is_uncertain": false,
+      "probs": {
+        "Bercak Daun": 0.7885,
+        "Daun Sehat": 0.1456,
+        "Hawar Daun": 0.0127,
+        "Karat Daun": 0.0532
+      },
+      "logits": [
+        2.156,
+        0.4667,
+        -1.9723,
+        -0.5399
+      ]
+    },
+    {
+      "category": "drive_Bercak Daun",
+      "is_maize": true,
+      "expected_disease": "Bercak Daun",
+      "path": "data/maize dataset/Bercak Daun/augmented_Corn_Gray_Spot (153).JPG",
+      "maize_score": 2.6855,
+      "feature_l2_norm": 9.2886,
+      "pred_is_maize": true,
+      "pred_class": "Bercak Daun",
+      "pred_english": "Gray Leaf Spot",
+      "confidence": 0.8804,
+      "is_uncertain": false,
+      "probs": {
+        "Bercak Daun": 0.8804,
+        "Daun Sehat": 0.0389,
+        "Hawar Daun": 0.0369,
+        "Karat Daun": 0.0437
+      },
+      "logits": [
+        2.3176,
+        -0.8009,
+        -0.8542,
+        -0.6845
+      ]
+    },
+    {
+      "category": "drive_Bercak Daun",
+      "is_maize": true,
+      "expected_disease": "Bercak Daun",
+      "path": "data/maize dataset/Bercak Daun/augmented_Corn_Gray_Spot (161).JPG",
+      "maize_score": 2.1602,
+      "feature_l2_norm": 11.6828,
+      "pred_is_maize": true,
+      "pred_class": "Bercak Daun",
+      "pred_english": "Gray Leaf Spot",
+      "confidence": 0.9384,
+      "is_uncertain": false,
+      "probs": {
+        "Bercak Daun": 0.9384,
+        "Daun Sehat": 0.0191,
+        "Hawar Daun": 0.0232,
+        "Karat Daun": 0.0193
+      },
+      "logits": [
+        2.8052,
+        -1.0902,
+        -0.8954,
+        -1.0792
+      ]
+    },
+    {
+      "category": "drive_Bercak Daun",
+      "is_maize": true,
+      "expected_disease": "Bercak Daun",
+      "path": "data/maize dataset/Bercak Daun/augmented_Corn_Gray_Spot (169).JPG",
+      "maize_score": 1.1803,
+      "feature_l2_norm": 15.0697,
+      "pred_is_maize": true,
+      "pred_class": "Bercak Daun",
+      "pred_english": "Gray Leaf Spot",
+      "confidence": 0.9558,
+      "is_uncertain": false,
+      "probs": {
+        "Bercak Daun": 0.9558,
+        "Daun Sehat": 0.0154,
+        "Hawar Daun": 0.0135,
+        "Karat Daun": 0.0153
+      },
+      "logits": [
+        3.0996,
+        -1.0256,
+        -1.1609,
+        -1.0344
+      ]
+    },
+    {
+      "category": "drive_Bercak Daun",
+      "is_maize": true,
+      "expected_disease": "Bercak Daun",
+      "path": "data/maize dataset/Bercak Daun/augmented_Corn_Gray_Spot (177).JPG",
+      "maize_score": 3.6812,
+      "feature_l2_norm": 10.7757,
+      "pred_is_maize": true,
+      "pred_class": "Bercak Daun",
+      "pred_english": "Gray Leaf Spot",
+      "confidence": 0.9428,
+      "is_uncertain": false,
+      "probs": {
+        "Bercak Daun": 0.9428,
+        "Daun Sehat": 0.0142,
+        "Hawar Daun": 0.0248,
+        "Karat Daun": 0.0182
+      },
+      "logits": [
+        2.9002,
+        -1.2954,
+        -0.7364,
+        -1.0481
+      ]
+    },
+    {
+      "category": "drive_Bercak Daun",
+      "is_maize": true,
+      "expected_disease": "Bercak Daun",
+      "path": "data/maize dataset/Bercak Daun/augmented_Corn_Gray_Spot (185).JPG",
+      "maize_score": 4.2989,
+      "feature_l2_norm": 11.3627,
+      "pred_is_maize": true,
+      "pred_class": "Bercak Daun",
+      "pred_english": "Gray Leaf Spot",
+      "confidence": 0.9322,
+      "is_uncertain": false,
+      "probs": {
+        "Bercak Daun": 0.9322,
+        "Daun Sehat": 0.0221,
+        "Hawar Daun": 0.0216,
+        "Karat Daun": 0.0241
+      },
+      "logits": [
+        2.7224,
+        -1.0181,
+        -1.0406,
+        -0.9344
+      ]
+    },
+    {
+      "category": "drive_Bercak Daun",
+      "is_maize": true,
+      "expected_disease": "Bercak Daun",
+      "path": "data/maize dataset/Bercak Daun/augmented_Corn_Gray_Spot (193).JPG",
+      "maize_score": 1.4385,
+      "feature_l2_norm": 10.3583,
+      "pred_is_maize": true,
+      "pred_class": "Bercak Daun",
+      "pred_english": "Gray Leaf Spot",
+      "confidence": 0.8854,
+      "is_uncertain": false,
+      "probs": {
+        "Bercak Daun": 0.8854,
+        "Daun Sehat": 0.0372,
+        "Hawar Daun": 0.0295,
+        "Karat Daun": 0.0479
+      },
+      "logits": [
+        2.4048,
+        -0.7643,
+        -0.9963,
+        -0.5123
+      ]
+    },
+    {
+      "category": "drive_Bercak Daun",
+      "is_maize": true,
+      "expected_disease": "Bercak Daun",
+      "path": "data/maize dataset/Bercak Daun/augmented_Corn_Gray_Spot (202).JPG",
+      "maize_score": 2.1812,
+      "feature_l2_norm": 12.7468,
+      "pred_is_maize": true,
+      "pred_class": "Bercak Daun",
+      "pred_english": "Gray Leaf Spot",
+      "confidence": 0.9222,
+      "is_uncertain": false,
+      "probs": {
+        "Bercak Daun": 0.9222,
+        "Daun Sehat": 0.0297,
+        "Hawar Daun": 0.0313,
+        "Karat Daun": 0.0168
+      },
+      "logits": [
+        2.6838,
+        -0.7523,
+        -0.6992,
+        -1.3189
+      ]
+    },
+    {
+      "category": "drive_Bercak Daun",
+      "is_maize": true,
+      "expected_disease": "Bercak Daun",
+      "path": "data/maize dataset/Bercak Daun/augmented_Corn_Gray_Spot (210).JPG",
+      "maize_score": 2.8778,
+      "feature_l2_norm": 11.0212,
+      "pred_is_maize": true,
+      "pred_class": "Bercak Daun",
+      "pred_english": "Gray Leaf Spot",
+      "confidence": 0.9189,
+      "is_uncertain": false,
+      "probs": {
+        "Bercak Daun": 0.9189,
+        "Daun Sehat": 0.0265,
+        "Hawar Daun": 0.033,
+        "Karat Daun": 0.0216
+      },
+      "logits": [
+        2.6368,
+        -0.9103,
+        -0.69,
+        -1.1144
+      ]
+    },
+    {
+      "category": "drive_Bercak Daun",
+      "is_maize": true,
+      "expected_disease": "Bercak Daun",
+      "path": "data/maize dataset/Bercak Daun/augmented_Corn_Gray_Spot (218).JPG",
+      "maize_score": 2.2223,
+      "feature_l2_norm": 14.1098,
+      "pred_is_maize": true,
+      "pred_class": "Bercak Daun",
+      "pred_english": "Gray Leaf Spot",
+      "confidence": 0.9638,
+      "is_uncertain": false,
+      "probs": {
+        "Bercak Daun": 0.9638,
+        "Daun Sehat": 0.0138,
+        "Hawar Daun": 0.0132,
+        "Karat Daun": 0.0092
+      },
+      "logits": [
+        3.2224,
+        -1.0213,
+        -1.0689,
+        -1.4315
+      ]
+    },
+    {
+      "category": "drive_Bercak Daun",
+      "is_maize": true,
+      "expected_disease": "Bercak Daun",
+      "path": "data/maize dataset/Bercak Daun/augmented_Corn_Gray_Spot (226).JPG",
+      "maize_score": 1.7692,
+      "feature_l2_norm": 12.1611,
+      "pred_is_maize": true,
+      "pred_class": "Bercak Daun",
+      "pred_english": "Gray Leaf Spot",
+      "confidence": 0.875,
+      "is_uncertain": false,
+      "probs": {
+        "Bercak Daun": 0.875,
+        "Daun Sehat": 0.0555,
+        "Hawar Daun": 0.043,
+        "Karat Daun": 0.0265
+      },
+      "logits": [
+        2.3215,
+        -0.4367,
+        -0.6915,
+        -1.1754
+      ]
+    },
+    {
+      "category": "drive_Bercak Daun",
+      "is_maize": true,
+      "expected_disease": "Bercak Daun",
+      "path": "data/maize dataset/Bercak Daun/augmented_Corn_Gray_Spot (234).JPG",
+      "maize_score": 1.759,
+      "feature_l2_norm": 13.3698,
+      "pred_is_maize": true,
+      "pred_class": "Bercak Daun",
+      "pred_english": "Gray Leaf Spot",
+      "confidence": 0.8712,
+      "is_uncertain": false,
+      "probs": {
+        "Bercak Daun": 0.8712,
+        "Daun Sehat": 0.0425,
+        "Hawar Daun": 0.041,
+        "Karat Daun": 0.0452
+      },
+      "logits": [
+        2.2268,
+        -0.7933,
+        -0.8293,
+        -0.731
+      ]
+    },
+    {
+      "category": "drive_Bercak Daun",
+      "is_maize": true,
+      "expected_disease": "Bercak Daun",
+      "path": "data/maize dataset/Bercak Daun/augmented_Corn_Gray_Spot (242).JPG",
+      "maize_score": 0.9102,
+      "feature_l2_norm": 14.6875,
+      "pred_is_maize": true,
+      "pred_class": "Bercak Daun",
+      "pred_english": "Gray Leaf Spot",
+      "confidence": 0.9139,
+      "is_uncertain": false,
+      "probs": {
+        "Bercak Daun": 0.9139,
+        "Daun Sehat": 0.0426,
+        "Hawar Daun": 0.0254,
+        "Karat Daun": 0.0181
+      },
+      "logits": [
+        2.6026,
+        -0.4623,
+        -0.9799,
+        -1.3217
+      ]
+    },
+    {
+      "category": "drive_Bercak Daun",
+      "is_maize": true,
+      "expected_disease": "Bercak Daun",
+      "path": "data/maize dataset/Bercak Daun/augmented_Corn_Gray_Spot (250).JPG",
+      "maize_score": 3.2126,
+      "feature_l2_norm": 11.5339,
+      "pred_is_maize": true,
+      "pred_class": "Bercak Daun",
+      "pred_english": "Gray Leaf Spot",
+      "confidence": 0.9519,
+      "is_uncertain": false,
+      "probs": {
+        "Bercak Daun": 0.9519,
+        "Daun Sehat": 0.0162,
+        "Hawar Daun": 0.0159,
+        "Karat Daun": 0.0159
+      },
+      "logits": [
+        3.0433,
+        -1.0292,
+        -1.0483,
+        -1.047
+      ]
+    },
+    {
+      "category": "drive_Bercak Daun",
+      "is_maize": true,
+      "expected_disease": "Bercak Daun",
+      "path": "data/maize dataset/Bercak Daun/augmented_Corn_Gray_Spot (258).JPG",
+      "maize_score": 2.3095,
+      "feature_l2_norm": 13.8906,
+      "pred_is_maize": true,
+      "pred_class": "Bercak Daun",
+      "pred_english": "Gray Leaf Spot",
+      "confidence": 0.9369,
+      "is_uncertain": false,
+      "probs": {
+        "Bercak Daun": 0.9369,
+        "Daun Sehat": 0.0252,
+        "Hawar Daun": 0.0169,
+        "Karat Daun": 0.0209
+      },
+      "logits": [
+        2.809,
+        -0.8055,
+        -1.2045,
+        -0.9931
+      ]
+    },
+    {
+      "category": "drive_Bercak Daun",
+      "is_maize": true,
+      "expected_disease": "Bercak Daun",
+      "path": "data/maize dataset/Bercak Daun/augmented_Corn_Gray_Spot (266).JPG",
+      "maize_score": 1.6556,
+      "feature_l2_norm": 14.1087,
+      "pred_is_maize": true,
+      "pred_class": "Bercak Daun",
+      "pred_english": "Gray Leaf Spot",
+      "confidence": 0.8944,
+      "is_uncertain": false,
+      "probs": {
+        "Bercak Daun": 0.8944,
+        "Daun Sehat": 0.0383,
+        "Hawar Daun": 0.0368,
+        "Karat Daun": 0.0305
+      },
+      "logits": [
+        2.3902,
+        -0.7592,
+        -0.8014,
+        -0.9882
+      ]
+    },
+    {
+      "category": "drive_Bercak Daun",
+      "is_maize": true,
+      "expected_disease": "Bercak Daun",
+      "path": "data/maize dataset/Bercak Daun/augmented_Corn_Gray_Spot (274).JPG",
+      "maize_score": 2.5306,
+      "feature_l2_norm": 11.5349,
+      "pred_is_maize": true,
+      "pred_class": "Bercak Daun",
+      "pred_english": "Gray Leaf Spot",
+      "confidence": 0.9212,
+      "is_uncertain": false,
+      "probs": {
+        "Bercak Daun": 0.9212,
+        "Daun Sehat": 0.0237,
+        "Hawar Daun": 0.0252,
+        "Karat Daun": 0.03
+      },
+      "logits": [
+        2.6835,
+        -0.9775,
+        -0.916,
+        -0.742
+      ]
+    },
+    {
+      "category": "drive_Bercak Daun",
+      "is_maize": true,
+      "expected_disease": "Bercak Daun",
+      "path": "data/maize dataset/Bercak Daun/augmented_Corn_Gray_Spot (282).JPG",
+      "maize_score": 1.5207,
+      "feature_l2_norm": 14.2431,
+      "pred_is_maize": true,
+      "pred_class": "Bercak Daun",
+      "pred_english": "Gray Leaf Spot",
+      "confidence": 0.9197,
+      "is_uncertain": false,
+      "probs": {
+        "Bercak Daun": 0.9197,
+        "Daun Sehat": 0.0251,
+        "Hawar Daun": 0.0352,
+        "Karat Daun": 0.02
+      },
+      "logits": [
+        2.6097,
+        -0.9928,
+        -0.6543,
+        -1.2163
+      ]
+    },
+    {
+      "category": "drive_Bercak Daun",
+      "is_maize": true,
+      "expected_disease": "Bercak Daun",
+      "path": "data/maize dataset/Bercak Daun/augmented_Corn_Gray_Spot (290).JPG",
+      "maize_score": 2.7588,
+      "feature_l2_norm": 13.3274,
+      "pred_is_maize": true,
+      "pred_class": "Bercak Daun",
+      "pred_english": "Gray Leaf Spot",
+      "confidence": 0.9503,
+      "is_uncertain": false,
+      "probs": {
+        "Bercak Daun": 0.9503,
+        "Daun Sehat": 0.0186,
+        "Hawar Daun": 0.0221,
+        "Karat Daun": 0.009
+      },
+      "logits": [
+        3.0599,
+        -0.8735,
+        -0.7032,
+        -1.6003
+      ]
+    },
+    {
+      "category": "drive_Bercak Daun",
+      "is_maize": true,
+      "expected_disease": "Bercak Daun",
+      "path": "data/maize dataset/Bercak Daun/augmented_Corn_Gray_Spot (298).JPG",
+      "maize_score": 4.2098,
+      "feature_l2_norm": 11.0983,
+      "pred_is_maize": true,
+      "pred_class": "Bercak Daun",
+      "pred_english": "Gray Leaf Spot",
+      "confidence": 0.9356,
+      "is_uncertain": false,
+      "probs": {
+        "Bercak Daun": 0.9356,
+        "Daun Sehat": 0.0243,
+        "Hawar Daun": 0.0215,
+        "Karat Daun": 0.0185
+      },
+      "logits": [
+        2.7971,
+        -0.8536,
+        -0.9745,
+        -1.1253
+      ]
+    },
+    {
+      "category": "drive_Bercak Daun",
+      "is_maize": true,
+      "expected_disease": "Bercak Daun",
+      "path": "data/maize dataset/Bercak Daun/augmented_Corn_Gray_Spot (306).JPG",
+      "maize_score": 2.1239,
+      "feature_l2_norm": 10.5799,
+      "pred_is_maize": true,
+      "pred_class": "Bercak Daun",
+      "pred_english": "Gray Leaf Spot",
+      "confidence": 0.9259,
+      "is_uncertain": false,
+      "probs": {
+        "Bercak Daun": 0.9259,
+        "Daun Sehat": 0.0266,
+        "Hawar Daun": 0.0263,
+        "Karat Daun": 0.0211
+      },
+      "logits": [
+        2.7312,
+        -0.8176,
+        -0.8296,
+        -1.0483
+      ]
+    },
+    {
+      "category": "drive_Bercak Daun",
+      "is_maize": true,
+      "expected_disease": "Bercak Daun",
+      "path": "data/maize dataset/Bercak Daun/augmented_Corn_Gray_Spot (314).JPG",
+      "maize_score": 0.1656,
+      "feature_l2_norm": 15.6314,
+      "pred_is_maize": true,
+      "pred_class": "Bercak Daun",
+      "pred_english": "Gray Leaf Spot",
+      "confidence": 0.8823,
+      "is_uncertain": false,
+      "probs": {
+        "Bercak Daun": 0.8823,
+        "Daun Sehat": 0.0364,
+        "Hawar Daun": 0.0432,
+        "Karat Daun": 0.0381
+      },
+      "logits": [
+        2.3259,
+        -0.861,
+        -0.6912,
+        -0.8163
+      ]
+    },
+    {
+      "category": "drive_Bercak Daun",
+      "is_maize": true,
+      "expected_disease": "Bercak Daun",
+      "path": "data/maize dataset/Bercak Daun/augmented_Corn_Gray_Spot (322).JPG",
+      "maize_score": 3.1988,
+      "feature_l2_norm": 11.7513,
+      "pred_is_maize": true,
+      "pred_class": "Bercak Daun",
+      "pred_english": "Gray Leaf Spot",
+      "confidence": 0.9593,
+      "is_uncertain": false,
+      "probs": {
+        "Bercak Daun": 0.9593,
+        "Daun Sehat": 0.0133,
+        "Hawar Daun": 0.0153,
+        "Karat Daun": 0.0121
+      },
+      "logits": [
+        3.1161,
+        -1.1593,
+        -1.0244,
+        -1.2562
+      ]
+    },
+    {
+      "category": "drive_Bercak Daun",
+      "is_maize": true,
+      "expected_disease": "Bercak Daun",
+      "path": "data/maize dataset/Bercak Daun/augmented_Corn_Gray_Spot (330).JPG",
+      "maize_score": 1.4861,
+      "feature_l2_norm": 13.9193,
+      "pred_is_maize": true,
+      "pred_class": "Bercak Daun",
+      "pred_english": "Gray Leaf Spot",
+      "confidence": 0.9601,
+      "is_uncertain": false,
+      "probs": {
+        "Bercak Daun": 0.9601,
+        "Daun Sehat": 0.0159,
+        "Hawar Daun": 0.0162,
+        "Karat Daun": 0.0079
+      },
+      "logits": [
+        3.1977,
+        -0.9061,
+        -0.8821,
+        -1.6078
+      ]
+    },
+    {
+      "category": "drive_Bercak Daun",
+      "is_maize": true,
+      "expected_disease": "Bercak Daun",
+      "path": "data/maize dataset/Bercak Daun/augmented_Corn_Gray_Spot (338).JPG",
+      "maize_score": 4.2372,
+      "feature_l2_norm": 12.0995,
+      "pred_is_maize": true,
+      "pred_class": "Bercak Daun",
+      "pred_english": "Gray Leaf Spot",
+      "confidence": 0.9287,
+      "is_uncertain": false,
+      "probs": {
+        "Bercak Daun": 0.9287,
+        "Daun Sehat": 0.0274,
+        "Hawar Daun": 0.0125,
+        "Karat Daun": 0.0314
+      },
+      "logits": [
+        2.8359,
+        -0.687,
+        -1.4734,
+        -0.5522
+      ]
+    },
+    {
+      "category": "drive_Bercak Daun",
+      "is_maize": true,
+      "expected_disease": "Bercak Daun",
+      "path": "data/maize dataset/Bercak Daun/augmented_Corn_Gray_Spot (346).JPG",
+      "maize_score": 4.0168,
+      "feature_l2_norm": 11.2156,
+      "pred_is_maize": true,
+      "pred_class": "Bercak Daun",
+      "pred_english": "Gray Leaf Spot",
+      "confidence": 0.9007,
+      "is_uncertain": false,
+      "probs": {
+        "Bercak Daun": 0.9007,
+        "Daun Sehat": 0.0401,
+        "Hawar Daun": 0.0304,
+        "Karat Daun": 0.0288
+      },
+      "logits": [
+        2.4957,
+        -0.6153,
+        -0.8945,
+        -0.9465
+      ]
+    },
+    {
+      "category": "drive_Bercak Daun",
+      "is_maize": true,
+      "expected_disease": "Bercak Daun",
+      "path": "data/maize dataset/Bercak Daun/augmented_Corn_Gray_Spot (354).JPG",
+      "maize_score": 2.4705,
+      "feature_l2_norm": 11.617,
+      "pred_is_maize": true,
+      "pred_class": "Bercak Daun",
+      "pred_english": "Gray Leaf Spot",
+      "confidence": 0.9309,
+      "is_uncertain": false,
+      "probs": {
+        "Bercak Daun": 0.9309,
+        "Daun Sehat": 0.0211,
+        "Hawar Daun": 0.0324,
+        "Karat Daun": 0.0155
+      },
+      "logits": [
+        2.8061,
+        -0.9795,
+        -0.5517,
+        -1.288
+      ]
+    },
+    {
+      "category": "drive_Bercak Daun",
+      "is_maize": true,
+      "expected_disease": "Bercak Daun",
+      "path": "data/maize dataset/Bercak Daun/augmented_Corn_Gray_Spot (362).jpg",
+      "maize_score": 2.8571,
+      "feature_l2_norm": 13.6298,
+      "pred_is_maize": true,
+      "pred_class": "Bercak Daun",
+      "pred_english": "Gray Leaf Spot",
+      "confidence": 0.9031,
+      "is_uncertain": false,
+      "probs": {
+        "Bercak Daun": 0.9031,
+        "Daun Sehat": 0.0301,
+        "Hawar Daun": 0.0421,
+        "Karat Daun": 0.0247
+      },
+      "logits": [
+        2.4208,
+        -0.9798,
+        -0.6438,
+        -1.18
+      ]
+    },
+    {
+      "category": "drive_Bercak Daun",
+      "is_maize": true,
+      "expected_disease": "Bercak Daun",
+      "path": "data/maize dataset/Bercak Daun/augmented_Corn_Gray_Spot (370).JPG",
+      "maize_score": 3.5617,
+      "feature_l2_norm": 11.572,
+      "pred_is_maize": true,
+      "pred_class": "Bercak Daun",
+      "pred_english": "Gray Leaf Spot",
+      "confidence": 0.9178,
+      "is_uncertain": false,
+      "probs": {
+        "Bercak Daun": 0.9178,
+        "Daun Sehat": 0.0292,
+        "Hawar Daun": 0.0273,
+        "Karat Daun": 0.0257
+      },
+      "logits": [
+        2.6419,
+        -0.8066,
+        -0.8716,
+        -0.933
+      ]
+    },
+    {
+      "category": "drive_Bercak Daun",
+      "is_maize": true,
+      "expected_disease": "Bercak Daun",
+      "path": "data/maize dataset/Bercak Daun/augmented_Corn_Gray_Spot (378).JPG",
+      "maize_score": 1.1202,
+      "feature_l2_norm": 15.5082,
+      "pred_is_maize": true,
+      "pred_class": "Bercak Daun",
+      "pred_english": "Gray Leaf Spot",
+      "confidence": 0.851,
+      "is_uncertain": false,
+      "probs": {
+        "Bercak Daun": 0.851,
+        "Daun Sehat": 0.0473,
+        "Hawar Daun": 0.049,
+        "Karat Daun": 0.0528
+      },
+      "logits": [
+        2.1407,
+        -0.7497,
+        -0.7146,
+        -0.6401
+      ]
+    },
+    {
+      "category": "drive_Bercak Daun",
+      "is_maize": true,
+      "expected_disease": "Bercak Daun",
+      "path": "data/maize dataset/Bercak Daun/augmented_Corn_Gray_Spot (386).JPG",
+      "maize_score": 2.9271,
+      "feature_l2_norm": 10.0039,
+      "pred_is_maize": true,
+      "pred_class": "Bercak Daun",
+      "pred_english": "Gray Leaf Spot",
+      "confidence": 0.9199,
+      "is_uncertain": false,
+      "probs": {
+        "Bercak Daun": 0.9199,
+        "Daun Sehat": 0.0236,
+        "Hawar Daun": 0.0184,
+        "Karat Daun": 0.038
+      },
+      "logits": [
+        2.7022,
+        -0.9612,
+        -1.2072,
+        -0.4832
+      ]
+    },
+    {
+      "category": "drive_Bercak Daun",
+      "is_maize": true,
+      "expected_disease": "Bercak Daun",
+      "path": "data/maize dataset/Bercak Daun/augmented_Corn_Gray_Spot (394).JPG",
+      "maize_score": 2.4246,
+      "feature_l2_norm": 13.4841,
+      "pred_is_maize": true,
+      "pred_class": "Bercak Daun",
+      "pred_english": "Gray Leaf Spot",
+      "confidence": 0.9207,
+      "is_uncertain": false,
+      "probs": {
+        "Bercak Daun": 0.9207,
+        "Daun Sehat": 0.0199,
+        "Hawar Daun": 0.0304,
+        "Karat Daun": 0.029
+      },
+      "logits": [
+        2.682,
+        -1.1531,
+        -0.7296,
+        -0.7751
+      ]
+    },
+    {
+      "category": "drive_Bercak Daun",
+      "is_maize": true,
+      "expected_disease": "Bercak Daun",
+      "path": "data/maize dataset/Bercak Daun/augmented_Corn_Gray_Spot (402).JPG",
+      "maize_score": 2.6833,
+      "feature_l2_norm": 14.2416,
+      "pred_is_maize": true,
+      "pred_class": "Bercak Daun",
+      "pred_english": "Gray Leaf Spot",
+      "confidence": 0.9593,
+      "is_uncertain": false,
+      "probs": {
+        "Bercak Daun": 0.9593,
+        "Daun Sehat": 0.0184,
+        "Hawar Daun": 0.0156,
+        "Karat Daun": 0.0067
+      },
+      "logits": [
+        3.2124,
+        -0.7441,
+        -0.9082,
+        -1.7458
+      ]
+    },
+    {
+      "category": "drive_Bercak Daun",
+      "is_maize": true,
+      "expected_disease": "Bercak Daun",
+      "path": "data/maize dataset/Bercak Daun/augmented_Corn_Gray_Spot (410).JPG",
+      "maize_score": 2.6789,
+      "feature_l2_norm": 11.9038,
+      "pred_is_maize": true,
+      "pred_class": "Bercak Daun",
+      "pred_english": "Gray Leaf Spot",
+      "confidence": 0.9734,
+      "is_uncertain": false,
+      "probs": {
+        "Bercak Daun": 0.9734,
+        "Daun Sehat": 0.0087,
+        "Hawar Daun": 0.0138,
+        "Karat Daun": 0.0041
+      },
+      "logits": [
+        3.566,
+        -1.1502,
+        -0.691,
+        -1.9075
+      ]
+    },
+    {
+      "category": "drive_Bercak Daun",
+      "is_maize": true,
+      "expected_disease": "Bercak Daun",
+      "path": "data/maize dataset/Bercak Daun/augmented_Corn_Gray_Spot (418).JPG",
+      "maize_score": 3.4771,
+      "feature_l2_norm": 11.0512,
+      "pred_is_maize": true,
+      "pred_class": "Bercak Daun",
+      "pred_english": "Gray Leaf Spot",
+      "confidence": 0.9413,
+      "is_uncertain": false,
+      "probs": {
+        "Bercak Daun": 0.9413,
+        "Daun Sehat": 0.0178,
+        "Hawar Daun": 0.0213,
+        "Karat Daun": 0.0196
+      },
+      "logits": [
+        2.863,
+        -1.1071,
+        -0.9258,
+        -1.0066
+      ]
+    },
+    {
+      "category": "drive_Bercak Daun",
+      "is_maize": true,
+      "expected_disease": "Bercak Daun",
+      "path": "data/maize dataset/Bercak Daun/augmented_Corn_Gray_Spot (426).JPG",
+      "maize_score": 1.6881,
+      "feature_l2_norm": 13.3411,
+      "pred_is_maize": true,
+      "pred_class": "Bercak Daun",
+      "pred_english": "Gray Leaf Spot",
+      "confidence": 0.9632,
+      "is_uncertain": false,
+      "probs": {
+        "Bercak Daun": 0.9632,
+        "Daun Sehat": 0.0138,
+        "Hawar Daun": 0.0135,
+        "Karat Daun": 0.0095
+      },
+      "logits": [
+        3.2077,
+        -1.0348,
+        -1.0607,
+        -1.4112
+      ]
+    },
+    {
+      "category": "drive_Bercak Daun",
+      "is_maize": true,
+      "expected_disease": "Bercak Daun",
+      "path": "data/maize dataset/Bercak Daun/augmented_Corn_Gray_Spot (434).JPG",
+      "maize_score": 1.4999,
+      "feature_l2_norm": 12.0145,
+      "pred_is_maize": true,
+      "pred_class": "Bercak Daun",
+      "pred_english": "Gray Leaf Spot",
+      "confidence": 0.9217,
+      "is_uncertain": false,
+      "probs": {
+        "Bercak Daun": 0.9217,
+        "Daun Sehat": 0.0261,
+        "Hawar Daun": 0.025,
+        "Karat Daun": 0.0272
+      },
+      "logits": [
+        2.6422,
+        -0.9235,
+        -0.9636,
+        -0.88
+      ]
+    },
+    {
+      "category": "drive_Bercak Daun",
+      "is_maize": true,
+      "expected_disease": "Bercak Daun",
+      "path": "data/maize dataset/Bercak Daun/augmented_Corn_Gray_Spot (442).JPG",
+      "maize_score": 1.1482,
+      "feature_l2_norm": 16.0441,
+      "pred_is_maize": true,
+      "pred_class": "Bercak Daun",
+      "pred_english": "Gray Leaf Spot",
+      "confidence": 0.965,
+      "is_uncertain": false,
+      "probs": {
+        "Bercak Daun": 0.965,
+        "Daun Sehat": 0.0173,
+        "Hawar Daun": 0.0123,
+        "Karat Daun": 0.0054
+      },
+      "logits": [
+        3.3582,
+        -0.6625,
+        -1.0012,
+        -1.8321
+      ]
+    },
+    {
+      "category": "drive_Bercak Daun",
+      "is_maize": true,
+      "expected_disease": "Bercak Daun",
+      "path": "data/maize dataset/Bercak Daun/augmented_Corn_Gray_Spot (450).JPG",
+      "maize_score": 2.5506,
+      "feature_l2_norm": 13.0353,
+      "pred_is_maize": true,
+      "pred_class": "Bercak Daun",
+      "pred_english": "Gray Leaf Spot",
+      "confidence": 0.9153,
+      "is_uncertain": false,
+      "probs": {
+        "Bercak Daun": 0.9153,
+        "Daun Sehat": 0.0277,
+        "Hawar Daun": 0.0356,
+        "Karat Daun": 0.0215
+      },
+      "logits": [
+        2.5599,
+        -0.9387,
+        -0.6871,
+        -1.1926
+      ]
+    },
+    {
+      "category": "drive_Bercak Daun",
+      "is_maize": true,
+      "expected_disease": "Bercak Daun",
+      "path": "data/maize dataset/Bercak Daun/augmented_Corn_Gray_Spot (458).JPG",
+      "maize_score": 3.3862,
+      "feature_l2_norm": 13.5792,
+      "pred_is_maize": true,
+      "pred_class": "Bercak Daun",
+      "pred_english": "Gray Leaf Spot",
+      "confidence": 0.9053,
+      "is_uncertain": false,
+      "probs": {
+        "Bercak Daun": 0.9053,
+        "Daun Sehat": 0.0583,
+        "Hawar Daun": 0.0153,
+        "Karat Daun": 0.0211
+      },
+      "logits": [
+        2.7041,
+        -0.0376,
+        -1.3791,
+        -1.0528
+      ]
+    },
+    {
+      "category": "drive_Bercak Daun",
+      "is_maize": true,
+      "expected_disease": "Bercak Daun",
+      "path": "data/maize dataset/Bercak Daun/augmented_Corn_Gray_Spot (466).JPG",
+      "maize_score": 1.7131,
+      "feature_l2_norm": 15.587,
+      "pred_is_maize": true,
+      "pred_class": "Bercak Daun",
+      "pred_english": "Gray Leaf Spot",
+      "confidence": 0.9425,
+      "is_uncertain": false,
+      "probs": {
+        "Bercak Daun": 0.9425,
+        "Daun Sehat": 0.021,
+        "Hawar Daun": 0.0201,
+        "Karat Daun": 0.0163
+      },
+      "logits": [
+        2.9147,
+        -0.8883,
+        -0.9308,
+        -1.1417
+      ]
+    },
+    {
+      "category": "drive_Bercak Daun",
+      "is_maize": true,
+      "expected_disease": "Bercak Daun",
+      "path": "data/maize dataset/Bercak Daun/augmented_Corn_Gray_Spot (474).jpg",
+      "maize_score": 0.7761,
+      "feature_l2_norm": 14.0019,
+      "pred_is_maize": true,
+      "pred_class": "Bercak Daun",
+      "pred_english": "Gray Leaf Spot",
+      "confidence": 0.6335,
+      "is_uncertain": false,
+      "probs": {
+        "Bercak Daun": 0.6335,
+        "Daun Sehat": 0.0366,
+        "Hawar Daun": 0.2896,
+        "Karat Daun": 0.0403
+      },
+      "logits": [
+        1.5601,
+        -1.2901,
+        0.7774,
+        -1.1951
+      ]
+    },
+    {
+      "category": "drive_Bercak Daun",
+      "is_maize": true,
+      "expected_disease": "Bercak Daun",
+      "path": "data/maize dataset/Bercak Daun/augmented_Corn_Gray_Spot (482).JPG",
+      "maize_score": 2.1408,
+      "feature_l2_norm": 14.9152,
+      "pred_is_maize": true,
+      "pred_class": "Bercak Daun",
+      "pred_english": "Gray Leaf Spot",
+      "confidence": 0.9012,
+      "is_uncertain": false,
+      "probs": {
+        "Bercak Daun": 0.9012,
+        "Daun Sehat": 0.0378,
+        "Hawar Daun": 0.0285,
+        "Karat Daun": 0.0324
+      },
+      "logits": [
+        2.4902,
+        -0.6812,
+        -0.9634,
+        -0.8339
+      ]
+    },
+    {
+      "category": "drive_Bercak Daun",
+      "is_maize": true,
+      "expected_disease": "Bercak Daun",
+      "path": "data/maize dataset/Bercak Daun/augmented_Corn_Gray_Spot (490).JPG",
+      "maize_score": 1.3283,
+      "feature_l2_norm": 14.452,
+      "pred_is_maize": true,
+      "pred_class": "Bercak Daun",
+      "pred_english": "Gray Leaf Spot",
+      "confidence": 0.8958,
+      "is_uncertain": false,
+      "probs": {
+        "Bercak Daun": 0.8958,
+        "Daun Sehat": 0.0422,
+        "Hawar Daun": 0.0281,
+        "Karat Daun": 0.034
+      },
+      "logits": [
+        2.4661,
+        -0.5902,
+        -0.9976,
+        -0.8061
+      ]
+    },
+    {
+      "category": "drive_Bercak Daun",
+      "is_maize": true,
+      "expected_disease": "Bercak Daun",
+      "path": "data/maize dataset/Bercak Daun/augmented_Corn_Gray_Spot (498).JPG",
+      "maize_score": 2.8394,
+      "feature_l2_norm": 9.7264,
+      "pred_is_maize": true,
+      "pred_class": "Bercak Daun",
+      "pred_english": "Gray Leaf Spot",
+      "confidence": 0.9353,
+      "is_uncertain": false,
+      "probs": {
+        "Bercak Daun": 0.9353,
+        "Daun Sehat": 0.025,
+        "Hawar Daun": 0.0196,
+        "Karat Daun": 0.0201
+      },
+      "logits": [
+        2.7989,
+        -0.8241,
+        -1.0653,
+        -1.0433
+      ]
+    },
+    {
+      "category": "drive_Bercak Daun",
+      "is_maize": true,
+      "expected_disease": "Bercak Daun",
+      "path": "data/maize dataset/Bercak Daun/augmented_Corn_Gray_Spot (506).JPG",
+      "maize_score": 0.2529,
+      "feature_l2_norm": 14.5558,
+      "pred_is_maize": true,
+      "pred_class": "Bercak Daun",
+      "pred_english": "Gray Leaf Spot",
+      "confidence": 0.9028,
+      "is_uncertain": false,
+      "probs": {
+        "Bercak Daun": 0.9028,
+        "Daun Sehat": 0.0336,
+        "Hawar Daun": 0.0383,
+        "Karat Daun": 0.0253
+      },
+      "logits": [
+        2.443,
+        -0.8475,
+        -0.7183,
+        -1.1303
+      ]
+    },
+    {
+      "category": "drive_Bercak Daun",
+      "is_maize": true,
+      "expected_disease": "Bercak Daun",
+      "path": "data/maize dataset/Bercak Daun/augmented_Corn_Gray_Spot (514).JPG",
+      "maize_score": 2.9886,
+      "feature_l2_norm": 12.9968,
+      "pred_is_maize": true,
+      "pred_class": "Bercak Daun",
+      "pred_english": "Gray Leaf Spot",
+      "confidence": 0.9365,
+      "is_uncertain": false,
+      "probs": {
+        "Bercak Daun": 0.9365,
+        "Daun Sehat": 0.0197,
+        "Hawar Daun": 0.0244,
+        "Karat Daun": 0.0194
+      },
+      "logits": [
+        2.8149,
+        -1.0489,
+        -0.8312,
+        -1.0594
+      ]
+    },
+    {
+      "category": "drive_Bercak Daun",
+      "is_maize": true,
+      "expected_disease": "Bercak Daun",
+      "path": "data/maize dataset/Bercak Daun/augmented_Corn_Gray_Spot (522).jpg",
+      "maize_score": 2.258,
+      "feature_l2_norm": 11.3423,
+      "pred_is_maize": true,
+      "pred_class": "Bercak Daun",
+      "pred_english": "Gray Leaf Spot",
+      "confidence": 0.9226,
+      "is_uncertain": false,
+      "probs": {
+        "Bercak Daun": 0.9226,
+        "Daun Sehat": 0.0284,
+        "Hawar Daun": 0.0273,
+        "Karat Daun": 0.0217
+      },
+      "logits": [
+        2.6584,
+        -0.8221,
+        -0.8628,
+        -1.0928
+      ]
+    },
+    {
+      "category": "drive_Bercak Daun",
+      "is_maize": true,
+      "expected_disease": "Bercak Daun",
+      "path": "data/maize dataset/Bercak Daun/augmented_Corn_Gray_Spot (530).JPG",
+      "maize_score": 1.6343,
+      "feature_l2_norm": 14.4298,
+      "pred_is_maize": true,
+      "pred_class": "Bercak Daun",
+      "pred_english": "Gray Leaf Spot",
+      "confidence": 0.9268,
+      "is_uncertain": false,
+      "probs": {
+        "Bercak Daun": 0.9268,
+        "Daun Sehat": 0.0265,
+        "Hawar Daun": 0.0247,
+        "Karat Daun": 0.0221
+      },
+      "logits": [
+        2.7362,
+        -0.8198,
+        -0.8894,
+        -1.0
+      ]
+    },
+    {
+      "category": "drive_Bercak Daun",
+      "is_maize": true,
+      "expected_disease": "Bercak Daun",
+      "path": "data/maize dataset/Bercak Daun/augmented_Corn_Gray_Spot (538).JPG",
+      "maize_score": 2.4194,
+      "feature_l2_norm": 13.4917,
+      "pred_is_maize": true,
+      "pred_class": "Bercak Daun",
+      "pred_english": "Gray Leaf Spot",
+      "confidence": 0.8992,
+      "is_uncertain": false,
+      "probs": {
+        "Bercak Daun": 0.8992,
+        "Daun Sehat": 0.0382,
+        "Hawar Daun": 0.0258,
+        "Karat Daun": 0.0368
+      },
+      "logits": [
+        2.4626,
+        -0.6958,
+        -1.0876,
+        -0.7345
+      ]
+    },
+    {
+      "category": "drive_Bercak Daun",
+      "is_maize": true,
+      "expected_disease": "Bercak Daun",
+      "path": "data/maize dataset/Bercak Daun/augmented_Corn_Gray_Spot (546).jpg",
+      "maize_score": 2.3482,
+      "feature_l2_norm": 11.211,
+      "pred_is_maize": true,
+      "pred_class": "Bercak Daun",
+      "pred_english": "Gray Leaf Spot",
+      "confidence": 0.9287,
+      "is_uncertain": false,
+      "probs": {
+        "Bercak Daun": 0.9287,
+        "Daun Sehat": 0.0268,
+        "Hawar Daun": 0.0251,
+        "Karat Daun": 0.0194
+      },
+      "logits": [
+        2.7278,
+        -0.8194,
+        -0.8817,
+        -1.1418
+      ]
+    },
+    {
+      "category": "drive_Bercak Daun",
+      "is_maize": true,
+      "expected_disease": "Bercak Daun",
+      "path": "data/maize dataset/Bercak Daun/augmented_Corn_Gray_Spot (554).JPG",
+      "maize_score": 3.0119,
+      "feature_l2_norm": 11.0921,
+      "pred_is_maize": true,
+      "pred_class": "Bercak Daun",
+      "pred_english": "Gray Leaf Spot",
+      "confidence": 0.9464,
+      "is_uncertain": false,
+      "probs": {
+        "Bercak Daun": 0.9464,
+        "Daun Sehat": 0.0198,
+        "Hawar Daun": 0.0171,
+        "Karat Daun": 0.0168
+      },
+      "logits": [
+        2.9578,
+        -0.9111,
+        -1.0579,
+        -1.0739
+      ]
+    },
+    {
+      "category": "drive_Bercak Daun",
+      "is_maize": true,
+      "expected_disease": "Bercak Daun",
+      "path": "data/maize dataset/Bercak Daun/augmented_Corn_Gray_Spot (562).jpg",
+      "maize_score": 1.423,
+      "feature_l2_norm": 12.7463,
+      "pred_is_maize": true,
+      "pred_class": "Bercak Daun",
+      "pred_english": "Gray Leaf Spot",
+      "confidence": 0.9538,
+      "is_uncertain": false,
+      "probs": {
+        "Bercak Daun": 0.9538,
+        "Daun Sehat": 0.0165,
+        "Hawar Daun": 0.0182,
+        "Karat Daun": 0.0115
+      },
+      "logits": [
+        3.0764,
+        -0.9823,
+        -0.8826,
+        -1.3424
+      ]
+    }
+  ]
+}
