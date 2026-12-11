@@ -10,9 +10,18 @@ import 'app.dart';
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   try {
-    await Firebase.initializeApp(
-      options: DefaultFirebaseOptions.currentPlatform,
-    );
+    if (Firebase.apps.isEmpty) {
+      await Firebase.initializeApp(
+        options: DefaultFirebaseOptions.currentPlatform,
+      );
+    }
+  } on FirebaseException catch (error, stackTrace) {
+    if (error.code != 'duplicate-app') {
+      debugPrint('[Startup] Firebase initialization failed: $error');
+      debugPrintStack(stackTrace: stackTrace);
+      runApp(FirebaseStartupErrorApp(error: error.toString()));
+      return;
+    }
   } catch (error, stackTrace) {
     debugPrint('[Startup] Firebase initialization failed: $error');
     debugPrintStack(stackTrace: stackTrace);
