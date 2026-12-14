@@ -52,6 +52,18 @@ void main() {
     expect(input[2 * planeSize], closeTo((0 - 0.406) / 0.225, 1e-6));
   });
 
+  test('normalizes NHWC TFLite input as interleaved RGB floats', () {
+    final image = img.Image(width: 224, height: 224);
+    img.fill(image, color: img.ColorRgb8(255, 128, 0));
+
+    final input = preprocessTfliteNhwcInput(image);
+
+    expect(input, hasLength(224 * 224 * 3));
+    expect(input[0], closeTo((1 - 0.485) / 0.229, 1e-6));
+    expect(input[1], closeTo((128 / 255 - 0.456) / 0.224, 1e-6));
+    expect(input[2], closeTo((0 - 0.406) / 0.225, 1e-6));
+  });
+
   test('isolates a diagonal leaf from a soil background', () {
     final image = img.Image(width: 220, height: 180);
     img.fill(image, color: img.ColorRgb8(120, 75, 35));

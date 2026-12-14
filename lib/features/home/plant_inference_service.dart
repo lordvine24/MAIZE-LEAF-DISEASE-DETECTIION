@@ -3,7 +3,6 @@ import 'dart:typed_data';
 
 import 'package:flutter/foundation.dart' show compute, debugPrint, kDebugMode;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:image/image.dart' as img;
 import 'package:tflite_flutter/tflite_flutter.dart'
     if (dart.library.html) 'tflite_flutter_stub.dart'
     as tflite;
@@ -112,24 +111,38 @@ class PlantInferenceService {
   late final tflite.IsolateInterpreter _classifierWorker;
   Future<void>? _loadFuture;
 
+  Future<void> warmup() => _ensureLoaded();
+
   Future<void> _ensureLoaded() => _loadFuture ??= _load();
 
   Future<void> _load() async {
     final timer = Stopwatch()..start();
-    _gatekeeper = await tflite.Interpreter.fromAsset(_gatekeeperAsset);
-    _gatekeeperWorker = await tflite.IsolateInterpreter.create(
-      address: _gatekeeper.address,
-    );
-    _classifier = await tflite.Interpreter.fromAsset(_classifierAsset);
-    _classifierWorker = await tflite.IsolateInterpreter.create(
-      address: _classifier.address,
-    );
+    final options = tflite.InterpreterOptions()..threads = 4;
+    try {
+      _gatekeeper = await tflite.Interpreter.fromAsset(
+        _gatekeeperAsset,
+        options: options,
+      );
+      _gatekeeperWorker = await tflite.IsolateInterpreter.create(
+        address: _gatekeeper.address,
+      );
+      _classifier = await tflite.Interpreter.fromAsset(
+        _classifierAsset,
+        options: options,
+      );
+      _classifierWorker = await tflite.IsolateInterpreter.create(
+        address: _classifier.address,
+      );
+    } finally {
+      options.delete();
+    }
     timer.stop();
     _logTiming('Load gatekeeper and classifier models', timer);
   }
 
   Future<PlantInferenceResult> classify(Uint8List imageBytes) async {
     final totalTimer = Stopwatch()..start();
+    final loadFuture = _ensureLoaded();
     final decodeTimer = Stopwatch()..start();
     final preparation = await compute(isolateMaizeLeaf, imageBytes);
     final sourceGreenRatio = preparation['sourceGreenRatio']! as double;
@@ -183,28 +196,14 @@ class PlantInferenceService {
 
     final preparedBytes = preparation['imageBytes']! as Uint8List;
     final greenRatio = preparation['candidateGreenRatio']! as double;
-    final decoded = img.decodeImage(preparedBytes);
-    if (decoded == null) {
-      throw const FormatException(
-        'The isolated leaf image could not be opened.',
-      );
-    }
-    final resized = img.copyResize(
-      decoded,
-      width: 224,
-      height: 224,
-      interpolation: img.Interpolation.linear,
-    );
+    final nhwcInput = preparation['nhwcInput']! as Float32List;
     decodeTimer.stop();
-    _logTiming('Isolate leaf and resize model input', decodeTimer);
+    _logTiming('Isolate leaf and prepare model input', decodeTimer);
 
-    await _ensureLoaded();
+    await loadFuture;
     _logTiming('Wait for gatekeeper and classifier models', totalTimer);
 
-    final preprocessTimer = Stopwatch()..start();
-    final input = _preprocess(resized);
-    preprocessTimer.stop();
-    _logTiming('Prepare model input', preprocessTimer);
+    final input = nhwcInput.reshape([1, 224, 224, 3]);
 
     final gatekeeperOutput = <List<double>>[List<double>.filled(1, 0)];
     final gatekeeperTimer = Stopwatch()..start();
@@ -310,25 +309,6 @@ class PlantInferenceService {
     if (kDebugMode) {
       debugPrint('[Scan timing] $label: ${timer.elapsedMilliseconds} ms');
     }
-  }
-
-  List<List<List<List<double>>>> _preprocess(img.Image image) {
-    const means = [0.485, 0.456, 0.406];
-    const standardDeviations = [0.229, 0.224, 0.225];
-
-    return [
-      List.generate(
-        224,
-        (y) => List.generate(224, (x) {
-          final pixel = image.getPixel(x, y);
-          return [
-            (pixel.r / 255 - means[0]) / standardDeviations[0],
-            (pixel.g / 255 - means[1]) / standardDeviations[1],
-            (pixel.b / 255 - means[2]) / standardDeviations[2],
-          ];
-        }),
-      ),
-    ];
   }
 
   List<double> _softmax(List<double> logits) {

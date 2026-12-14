@@ -60,6 +60,7 @@ class _ScanPageState extends ConsumerState<ScanPage>
       vsync: this,
       duration: const Duration(milliseconds: 1500),
     )..repeat(reverse: true);
+    unawaited(ref.read(plantInferenceServiceProvider).warmup());
 
     final image = widget.initialImage;
     if (image != null) {

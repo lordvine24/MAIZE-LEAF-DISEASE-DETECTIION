@@ -183,12 +183,37 @@ Map<String, Object> isolateMaizeLeaf(Uint8List bytes) {
     };
   }
 
+  final resizedForModel = img.copyResize(
+    cropped,
+    width: 224,
+    height: 224,
+    interpolation: img.Interpolation.linear,
+  );
+
   return <String, Object>{
     'accepted': true,
     'sourceGreenRatio': greenRatio,
     'candidateGreenRatio': candidateGreenRatio,
     'imageBytes': Uint8List.fromList(img.encodeJpg(cropped, quality: 95)),
+    'nhwcInput': preprocessTfliteNhwcInput(resizedForModel),
   };
+}
+
+Float32List preprocessTfliteNhwcInput(img.Image image) {
+  const means = [0.485, 0.456, 0.406];
+  const standardDeviations = [0.229, 0.224, 0.225];
+  final buffer = Float32List(image.width * image.height * 3);
+  var index = 0;
+
+  for (var y = 0; y < image.height; y++) {
+    for (var x = 0; x < image.width; x++) {
+      final pixel = image.getPixel(x, y);
+      buffer[index++] = (pixel.r / 255 - means[0]) / standardDeviations[0];
+      buffer[index++] = (pixel.g / 255 - means[1]) / standardDeviations[1];
+      buffer[index++] = (pixel.b / 255 - means[2]) / standardDeviations[2];
+    }
+  }
+  return buffer;
 }
 
 Float32List preprocessMaizeDetectorInput(img.Image image) {
