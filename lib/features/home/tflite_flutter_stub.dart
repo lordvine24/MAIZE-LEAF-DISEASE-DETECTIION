@@ -1,5 +1,14 @@
+class InterpreterOptions {
+  int threads = 1;
+
+  void delete() {}
+}
+
 class Interpreter {
-  static Future<Interpreter> fromAsset(String assetName) async {
+  static Future<Interpreter> fromAsset(
+    String assetName, {
+    InterpreterOptions? options,
+  }) async {
     throw UnsupportedError('On-device model scanning is not available on web.');
   }
 
@@ -28,4 +37,9 @@ class IsolateInterpreter {
   }
 
   Future<void> close() async {}
+}
+
+extension ListShape on List {
+  List reshape(List<int> shape) =>
+      throw UnsupportedError('On-device model scanning is not available on web.');
 }

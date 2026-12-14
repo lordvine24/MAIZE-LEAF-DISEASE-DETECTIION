@@ -1,0 +1,41 @@
+{
+  "efficientnet_v2_s": {
+    "arch": "efficientnet_v2_s",
+    "val_acc": 0.9403,
+    "temperature": 0.6247,
+    "eval_v2_single_acc": 0.5526,
+    "eval_v2_tta_acc": 0.5526,
+    "per_class_single": {
+      "Bercak Daun": 0.25,
+      "Daun Sehat": 0.25,
+      "Hawar Daun": 0.6667,
+      "Karat Daun": 0.9
+    },
+    "per_class_tta": {
+      "Bercak Daun": 0.25,
+      "Daun Sehat": 0.3333,
+      "Hawar Daun": 0.6667,
+      "Karat Daun": 0.8
+    }
+  },
+  "resnet50": {
+    "arch": "resnet50",
+    "val_acc": 0.9303,
+    "temperature": 0.2489,
+    "eval_v2_single_acc": 0.5789,
+    "eval_v2_tta_acc": 0.5789,
+    "per_class_single": {
+      "Bercak Daun": 0.25,
+      "Daun Sehat": 0.5,
+      "Hawar Daun": 0.5,
+      "Karat Daun": 0.9
+    },
+    "per_class_tta": {
+      "Bercak Daun": 0.25,
+      "Daun Sehat": 0.5,
+      "Hawar Daun": 0.5,
+      "Karat Daun": 0.9
+    }
+  },
+  "winner": "resnet50"
+}
